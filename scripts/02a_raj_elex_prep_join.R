@@ -27,7 +27,7 @@ source(here("scripts/00_utils.R"))
 ## crosswalk per election pair. What stays here is this study's sample: no Baran, and
 ## the MNREGA rollout phase of each district.
 study_panel <- function(file, years) {
-     panel <- read_parquet(raj_path(file)) %>%
+     panel <- read_parquet(raj_path(file)) |>
           filter(district_std_2010 != "BARAN")
      for (year in years) {
           caste <- panel[[paste0("reserved_caste_", year)]]
@@ -36,7 +36,7 @@ study_panel <- function(file, years) {
           panel[[paste0("caste_res_", year)]] <- caste
           panel[[paste0("reservation_", year)]] <- paste0(caste, ifelse(woman == 1, "W", ""))
      }
-     panel %>%
+     panel |>
           mutate(dist_name_new_2010 = tolower(district_std_2010),
                  samiti_name_new_2010 = samiti_std_2010,
                  gp_new_2010 = gp_std_2010,
@@ -51,14 +51,14 @@ study_panel <- function(file, years) {
                  phase_2 = dist_name_new_2010 %in% c("barmer", "chittaurgarh", "jaisalmer", "jalor", "sawai madhopur", "tonk"))
 }
 
-elex_raj_05_10 <- study_panel("data/release/linkage/sarpanch_2005_2010.parquet", c(2005, 2010)) %>%
+elex_raj_05_10 <- study_panel("data/release/linkage/sarpanch_2005_2010.parquet", c(2005, 2010)) |>
      mutate(case = paste0(female_res_2005, female_res_2010, sep = "_"))
 stopifnot(!anyDuplicated(elex_raj_05_10$match_name))
 
 write_parquet(elex_raj_05_10, sink = here("data/raj/elex_raj_05_10.parquet"))
 
 # 05_10_15_20
-elex_raj_05_20 <- study_panel("data/release/linkage/sarpanch_2005_2020.parquet", c(2005, 2010, 2015, 2020)) %>%
+elex_raj_05_20 <- study_panel("data/release/linkage/sarpanch_2005_2020.parquet", c(2005, 2010, 2015, 2020)) |>
      mutate(case = paste(female_res_2005, female_res_2010, female_res_2015, female_res_2020, sep = "_"),
             sex_2015 = winner_woman_2015,
             dist_name_new_2015 = district_std_2015,

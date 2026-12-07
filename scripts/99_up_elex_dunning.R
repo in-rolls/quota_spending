@@ -10,7 +10,7 @@ library(fixest)
 # Load dat
 dta_files <- list.files(path = here("data/up/dunning/by_district/"), pattern = "\\.dta$", full.names = TRUE)
 data_list <- lapply(dta_files, read_dta)
-up_05_10_d <- bind_rows(data_list) %>% clean_names()
+up_05_10_d <- bind_rows(data_list) |> clean_names()
 
 
 #a <- read_dta("data/up/dunning/Uttar Pradesh_panchayats.dta")
@@ -22,7 +22,7 @@ up_05_10_d <- bind_rows(data_list) %>% clean_names()
 # Phase II Districts: Ambedkar Nagar, Bahraich, Ballia, Balrampur, Basti, Budaun, Etah, Farrukhabad, Gonda, Jhansi, Maharajganj, Mau, Ramabai Nagar (Kanpur Dehat), Sant Kabir Nagar,  Shrawasti, Siddharth Nagar, Sultanpur
 # Phase III Districts: Bijnor, Moradabad, Rampur, Saharanpur, Muzaffarnagar, Meerut, Ghaziabad, Bulandshahar, Aligarh, Mathura, Agra, Firozabad, Mainpuri, Bareilly, Pilibhit, Shahjahanpur, Lucknow, Kanpur Nagar, Allahabad, Faizabad, Deoria, Etawah, Ghazipur, Varanasi, Gautam Buddha Nagar, Baghpat, Hathras, Kannauj, Jyotiba Phule Nagar, Auraiya, Sant Ravidas Nagar, Kanshiram Nagar
 
-up_05_10_d <- up_05_10_d %>% mutate(
+up_05_10_d <- up_05_10_d |> mutate(
      key = tolower(paste(districtname, block_name, village_panchayatname)),
      phase_1 = tolower(districtname) %in% c("barabanki", "chitrakoot", "fatehpur", "hardoi", "kheri"),
      phase_2 = tolower(districtname) %in% c("ambedkar nagar", "basti", "etah", "jhansi"),
@@ -36,7 +36,7 @@ up_05_10_d <- up_05_10_d %>% mutate(
 )
 
 # Validation
-validation <- up_05_10 %>% 
+validation <- up_05_10 |> 
      inner_join(up_05_10_d, by = c("eng_key_2005" = "key"))
 # 73 of 1052 mismatch
 print(validation[validation$female_res_2005 != validation$female_reserved_05, 
@@ -62,7 +62,7 @@ with(up_05_10_d[up_05_10_d$phase_2 == 1, ], summary(lm(female_reserved_10 ~ fema
 # and so we use data from FY 2011–12 to FY 2013–14.
 
 # Join long data to MNREGA
-up_05_10_mnrega_r6 <- up_05_10_d %>%
+up_05_10_mnrega_r6 <- up_05_10_d |>
      inner_join(mnrega_r6_wide, by = "key")
 
 nrow(up_05_10_mnrega_r6[up_05_10_mnrega_r6$phase_1 == 1, ])
@@ -72,8 +72,8 @@ with(up_05_10_mnrega_r6[up_05_10_mnrega_r6$phase_1 == 1, ], summary(lm(female_re
 with(up_05_10_mnrega_r6[up_05_10_mnrega_r6$phase_2 == 1, ], summary(lm(female_reserved_10 ~ female_reserved_05)))
 
 ## Replicate Table 1
-up_05_10_mnrega_r6 %>% 
-     filter(phase_1 == 1) %>% 
+up_05_10_mnrega_r6 |> 
+     filter(phase_1 == 1) |> 
      summarize(meanf_reserved_05 = mean(female_reserved_05), 
                meanf_reserved_10 = mean(female_reserved_10, na.rm = T), 
                share_female = mean(tot_population_female/total_population, na.rm = T), 
@@ -81,8 +81,8 @@ up_05_10_mnrega_r6 %>%
                share_scf = mean(scheduled_caste_population_femal/total_population, na.rm = T),
                n = n())
 
-up_05_10_mnrega_r6 %>% 
-     filter(phase_2 == 1) %>% 
+up_05_10_mnrega_r6 |> 
+     filter(phase_2 == 1) |> 
      summarize(meanf_reserved_05 = mean(female_reserved_05, na.rm = T), 
                meanf_reserved_10 = mean(female_reserved_10, na.rm = T), 
                share_female = mean(tot_population_female/total_population, na.rm = T), 
@@ -97,12 +97,12 @@ up_05_10_mnrega_r6 %>%
 # with(up_05_10_mnrega_r6, range(total_population, na.rm = T))
 # [1]    11 29212
 
-up_05_10_mnrega_r1 <- up_05_10_d %>%
+up_05_10_mnrega_r1 <- up_05_10_d |>
      inner_join(mnrega_r1, by = "key")
 
-up_05_10_mnrega_r1 %>%
-     filter(phase_1 == 1) %>%
-     group_by(female_reserved_05) %>%
+up_05_10_mnrega_r1 |>
+     filter(phase_1 == 1) |>
+     group_by(female_reserved_05) |>
      summarize(job_cards = mean(tot_job_cards_issued_11_14),
                se = sqrt(var(tot_job_cards_issued_11_14))/sqrt(n()),
                total_women = mean(tot_reg_women_11_14))

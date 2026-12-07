@@ -36,12 +36,12 @@ get_p_value <- function(df) {
      return(p_value)
 }
 
-p_values <- mnrega_elex_raj_05_10 %>%
-     group_by(dist_name_new_2010) %>%
-     summarize(p_value = get_p_value(pick(everything()))) %>%
+p_values <- mnrega_elex_raj_05_10 |>
+     group_by(dist_name_new_2010) |>
+     summarize(p_value = get_p_value(pick(everything()))) |>
      ungroup()
 
-count_below_threshold <- p_values %>%
+count_below_threshold <- p_values |>
      summarize(count = sum(p_value < 0.05))
 
 custom_stargazer(list(rand_or_not, rand_or_not_fe, rand_or_not_p1),

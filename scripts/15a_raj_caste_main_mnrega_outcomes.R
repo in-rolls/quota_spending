@@ -28,7 +28,7 @@ bases <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad"
 components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
 column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
 
-mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
+mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 |>
      mutate(
           # Create columns for the 2011 to 2014 range
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
@@ -46,7 +46,7 @@ mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
                   })
      )
 
-mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict %>%
+mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
                   ~ {
@@ -56,7 +56,7 @@ mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict %>%
                   })
      )
 
-mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
+mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_23")), 
                   ~ {
@@ -88,7 +88,7 @@ mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
      )
 
 # Year wise
-mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  %>%
+mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_13")), 
                   ~ {
@@ -98,7 +98,7 @@ mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  %>%
                   })
      )
 
-mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  %>%
+mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_16_18")), 
                   ~ {
@@ -108,7 +108,7 @@ mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  %>%
                   })
      )
 
-mnrega_elex_raj_20_strict <- mnrega_elex_raj_20_strict  %>%
+mnrega_elex_raj_20_strict <- mnrega_elex_raj_20_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_21_23")), 
                   ~ {
@@ -131,15 +131,15 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_14")
 
 # Just a dist/sam fe model to see how much variance it explains
-#dist_sam_models <- set_names(mod_cols, mod_cols) %>% 
+#dist_sam_models <- set_names(mod_cols, mod_cols) |> 
 #     map(~ lm(as.formula(paste(.x, "~ dist_sam")), data = mnrega_elex_raj_05_10))
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ caste_res_2005 + caste_res_2010")), data = mnrega_elex_raj_05_10))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 

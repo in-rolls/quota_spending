@@ -20,7 +20,7 @@ coalesce_columns <- function(df) {
                coalesced_col <- coalesce(!!!df[colnames(df) == colname])
                tibble(!!colname := coalesced_col)
           } else {
-               df %>% select(!!colname)
+               df |> select(!!colname)
           }
      })
 
@@ -67,9 +67,9 @@ cleanup_function <- function(df, to_clean_name, new_name, type) {
           stop(paste("Column", to_clean_name, "does not exist in the dataframe."))
      }
 
-     temp <- df %>%
-          select(any_of(to_clean_name)) %>%
-          mutate(across(everything(), ~ gsub("  ", " ", .))) %>%
+     temp <- df |>
+          select(any_of(to_clean_name)) |>
+          mutate(across(everything(), ~ gsub("  ", " ", .))) |>
           as.data.frame()
 
      print(to_clean_name)
@@ -82,7 +82,7 @@ cleanup_function <- function(df, to_clean_name, new_name, type) {
      split_df <- as.data.frame(split_cols)
      colnames(split_df) <- c(paste(new_name, type, "project", sep = "_"), paste(new_name, type, "expenditure", sep = "_"))
 
-     split_df <- split_df %>%
+     split_df <- split_df |>
           mutate(across(everything(), as.numeric))
 
      return(split_df)

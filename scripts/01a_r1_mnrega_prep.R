@@ -15,23 +15,23 @@ process_r1_files <- function(file_path) {
      
      year <- as.numeric(sub(".*/r1-all-(\\d{4})\\.csv\\.gz", "\\1", file_path))
 
-     df <- read_csv(file_path) %>%
-          filter(state %in% c("UTTAR PRADESH", "RAJASTHAN")) %>%
-          clean_names() %>%
+     df <- read_csv(file_path) |>
+          filter(state %in% c("UTTAR PRADESH", "RAJASTHAN")) |>
+          clean_names() |>
           dplyr::rename(panchayat = panchayats)
      
      if ("blocks" %in% names(df)) {
-          df <- df %>%
+          df <- df |>
                mutate(block = coalesce(block, blocks),
                       district = coalesce(district, district))
      }
 
-     df <- df %>% mutate(
+     df <- df |> mutate(
               year = year,
               key = normalize_string(paste(district, block, panchayat)),
-              state_key =  normalize_string(paste(state, district, block, panchayat))) %>%
-          drop_na(district, block, panchayat) %>%
-          filter(!(duplicated(state_key) | duplicated(state_key, fromLast = TRUE))) %>%
+              state_key =  normalize_string(paste(state, district, block, panchayat))) |>
+          drop_na(district, block, panchayat) |>
+          filter(!(duplicated(state_key) | duplicated(state_key, fromLast = TRUE))) |>
           remove_na_columns()
      
      return(df)
@@ -46,10 +46,10 @@ data_list <- Map(process_r1_files, files)
 mnrega_r1_long <- bind_rows(data_list)
 
 # Wide
-mnrega_r1_wide <- mnrega_r1_long %>%
-     group_by(state_key) %>%
-     filter(n() == length(unique(year))) %>%
-     ungroup() %>%
+mnrega_r1_wide <- mnrega_r1_long |>
+     group_by(state_key) |>
+     filter(n() == length(unique(year))) |>
+     ungroup() |>
      pivot_wider(id_cols = c(state_key, state, district, block, panchayat),
                  names_from = year, 
                  values_from = c(number_of_jobcards_applied_for:active_workers_women),

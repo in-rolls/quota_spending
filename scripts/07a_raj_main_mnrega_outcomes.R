@@ -28,7 +28,7 @@ bases <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad"
 components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
 column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
 
-mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
+mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 |>
      mutate(
           # Create columns for the 2011 to 2014 range
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
@@ -47,7 +47,7 @@ mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
           ds_bl = paste(dist_name_2005, samiti_name_2010)
      )
 
-mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict %>%
+mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
                   ~ {
@@ -57,7 +57,7 @@ mnrega_elex_raj_05_10_strict <- mnrega_elex_raj_05_10_strict %>%
                   })
      )
 
-mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
+mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_23")), 
                   ~ {
@@ -89,7 +89,7 @@ mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
      )
 
 # Year wise
-mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  %>%
+mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_13")), 
                   ~ {
@@ -99,7 +99,7 @@ mnrega_elex_raj_10_strict <- mnrega_elex_raj_10_strict  %>%
                   })
           )
 
-mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  %>%
+mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_16_18")), 
                   ~ {
@@ -109,7 +109,7 @@ mnrega_elex_raj_15_strict <- mnrega_elex_raj_15_strict  %>%
                   })
           )
 
-mnrega_elex_raj_20_strict <- mnrega_elex_raj_20_strict  %>%
+mnrega_elex_raj_20_strict <- mnrega_elex_raj_20_strict  |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_21_23")), 
                   ~ {
@@ -132,15 +132,15 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_14")
 
 # Just a dist/sam fe model to see how much variance it explains
-#dist_sam_models <- set_names(mod_cols, mod_cols) %>% 
+#dist_sam_models <- set_names(mod_cols, mod_cols) |> 
 #     map(~ lm(as.formula(paste(.x, "~ dist_sam")), data = dist_name_2010))
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = mnrega_elex_raj_05_10))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 
@@ -212,7 +212,7 @@ custom_stargazer(comp_expenditure_models,
 # Women's seats are drawn within caste-reservation strata, so women's and caste
 # reservation are correlated by construction; condition on both years' caste
 # category (GEN/OBC/SC/ST).
-caste_models <- set_names(mod_cols, mod_cols) %>%
+caste_models <- set_names(mod_cols, mod_cols) |>
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010 + factor(caste_res_2005) + factor(caste_res_2010)")),
               data = mnrega_elex_raj_05_10))
 
@@ -252,11 +252,11 @@ custom_stargazer(caste_models[names(caste_models) %in% comp_expenditure],
 ## Let's do district/block FE
 
 # Actual 
-fe_models <- set_names(mod_cols, mod_cols) %>% 
+fe_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010 + ds_bl")), data = mnrega_elex_raj_05_10))
 
 # Print
-map(fe_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(fe_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(fe_models, glance)
 
 # Number of completed projects
@@ -278,7 +278,7 @@ custom_stargazer(n_comp_fe_models,
                  out = here("tabs/mnrega_raj_05_10_main_fe.tex"))
 
 ## Interaction
-int_models <- set_names(mod_cols, mod_cols)  %>% 
+int_models <- set_names(mod_cols, mod_cols)  |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005*female_res_2010")), data = mnrega_elex_raj_05_10))
 
 # Tidy and Glance
@@ -300,10 +300,10 @@ custom_stargazer(n_comp_int_models,
           out = here("tabs/mnrega_raj_05_10_main_interaction.tex"))
 
 ## Limit to Phase 1 and 2
-raj_p12 <- mnrega_elex_raj_05_10 %>%
+raj_p12 <- mnrega_elex_raj_05_10 |>
      filter(phase_1 == 1 | phase_2 == 1)
 
-p12_models <- set_names(mod_cols, mod_cols) %>% 
+p12_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = raj_p12))
 
 # Tidy and Glance
@@ -326,11 +326,11 @@ custom_stargazer(n_comp_p12_mods,
           out = here("tabs/mnrega_raj_05_10_main_phase_1_2.tex"))
 
 ### Limit to ST
-raj_st = mnrega_elex_raj_05_10 %>%
+raj_st = mnrega_elex_raj_05_10 |>
      filter(reservation_2005 %in% c("ST", "STW") | reservation_2010 %in% c("ST", "STW"))
 
 # Apply the model fitting function across all specified column groups
-st_models <- set_names(mod_cols, mod_cols) %>% 
+st_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = raj_st))
 
 # Tidy and Glance
@@ -350,7 +350,7 @@ custom_stargazer(n_comp_st_models,
           out = here("tabs/mnrega_raj_05_10_main_st.tex"))
 
 ## Limit to Strict
-strict_models <- set_names(mod_cols, mod_cols) %>% 
+strict_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = mnrega_elex_raj_05_10_strict))
 
 # Tidy and Glance
@@ -370,7 +370,7 @@ custom_stargazer(n_comp_strict_models,
           out = here("tabs/mnrega_raj_05_10_main_strict.tex"))
 
 ### Extreme
-raj_extreme <- mnrega_elex_raj_05_20 %>%
+raj_extreme <- mnrega_elex_raj_05_20 |>
      filter(case == '1_1_1_1' | case == '0_0_0_0')
 
 # Model Names
@@ -378,7 +378,7 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_21_23")
 
 # Apply the model fitting function across all specified column groups
-extreme_models <- set_names(mod_cols, mod_cols) %>% 
+extreme_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ case")), data = raj_extreme))
 
 # Tidy and Glance
@@ -406,7 +406,7 @@ custom_stargazer(n_comp_extreme_models,
 model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_21_23")
 
-all_models <- set_names(mod_cols, mod_cols)  %>% 
+all_models <- set_names(mod_cols, mod_cols)  |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005*female_res_2010*female_res_2015*female_res_2020")), data = mnrega_elex_raj_05_20))
 
 # Tidy and Glance
@@ -431,14 +431,14 @@ custom_stargazer(n_comp_all_models,
           out = here("tabs/mnrega_raj_05_20_main_all.tex"))
 
 ### Dosage
-mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
-     mutate(female_res_sum = rowSums(select(., female_res_2005, female_res_2010, female_res_2015, female_res_2020)),
+mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 |>
+     mutate(female_res_sum = rowSums(pick(female_res_2005, female_res_2010, female_res_2015, female_res_2020)),
             female_res_sum_factor = factor(female_res_sum, levels = 0:max(female_res_sum)))
 # Model Names
 model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_21_23")
 
-dosage_models <- set_names(mod_cols, mod_cols)  %>% 
+dosage_models <- set_names(mod_cols, mod_cols)  |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_sum_factor")), data = mnrega_elex_raj_05_20))
 
 # Tidy and Glance
@@ -459,7 +459,7 @@ custom_stargazer(n_comp_dosage_models,
           out = here("tabs/mnrega_raj_05_20_main_dosage.tex"))
 
 # Regular additive across years
-add_models <- set_names(mod_cols, mod_cols)  %>% 
+add_models <- set_names(mod_cols, mod_cols)  |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010 + female_res_2015 + female_res_2020")), data = mnrega_elex_raj_05_20))
 
 # Tidy and Glance
@@ -486,15 +486,15 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_13")
 
 # Just a dist/sam fe model to see how much variance it explains
-#dist_sam_models <- set_names(mod_cols, mod_cols) %>% 
+#dist_sam_models <- set_names(mod_cols, mod_cols) |> 
 #     map(~ lm(as.formula(paste(.x, "~ dist_sam")), data = mnrega_elex_raj_05_10))
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2010")), data = mnrega_elex_raj_05_20))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 
@@ -522,15 +522,15 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_16_18")
 
 # Just a dist/sam fe model to see how much variance it explains
-#dist_sam_models <- set_names(mod_cols, mod_cols) %>% 
+#dist_sam_models <- set_names(mod_cols, mod_cols) |> 
 #     map(~ lm(as.formula(paste(.x, "~ dist_sam")), data = mnrega_elex_raj_05_10))
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2015")), data = mnrega_elex_raj_05_20))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 
@@ -559,15 +559,15 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_21_23")
 
 # Just a dist/sam fe model to see how much variance it explains
-#dist_sam_models <- set_names(mod_cols, mod_cols) %>% 
+#dist_sam_models <- set_names(mod_cols, mod_cols) |> 
 #     map(~ lm(as.formula(paste(.x, "~ dist_sam")), data = mnrega_elex_raj_05_10))
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2020")), data = mnrega_elex_raj_05_20))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 

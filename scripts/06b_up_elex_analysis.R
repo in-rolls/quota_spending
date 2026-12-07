@@ -18,8 +18,8 @@ up_all <- read_parquet(here("data/up/up_05_21.parquet"))
 
 # District
 
-up_dist_wise_transition <- up_05_10 %>%
-  group_by(district_name_eng_2010) %>%
+up_dist_wise_transition <- up_05_10 |>
+  group_by(district_name_eng_2010) |>
   summarise(
     prop_1 = mean(female_res_2005 == 1),
     prop_11 = mean(female_res_2005 == 1 & female_res_2010 == 1),
@@ -27,7 +27,7 @@ up_dist_wise_transition <- up_05_10 %>%
     prop_10 = mean(female_res_2005 == 1 & female_res_2010 == 0),
     prop_00 = mean(female_res_2005 == 0 & female_res_2010 == 0),
     size = n()
-  ) %>%
+  ) |>
   arrange(desc(prop_10))
 print(up_dist_wise_transition, n = 100)
 write_csv(up_dist_wise_transition, file = here("data/up/up_dist_wise_05_10transition.csv"))
@@ -49,7 +49,7 @@ p_values <- mnrega_up_05_10 |>
   filter(term == "female_res_2005TRUE") |>
   ungroup()
 
-count_below_threshold <- p_values %>%
+count_below_threshold <- p_values |>
   summarize(count = sum(p.value < 0.05, na.rm = TRUE))
 
 count_below_threshold / nrow(p_values)

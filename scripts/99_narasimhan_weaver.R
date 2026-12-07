@@ -15,21 +15,21 @@ up_10 <- read_dta(ref_path("nw_election10.dta.gz"))
 up_15_20 <- read_dta(ref_path("nw_elections_analysis.dta.gz"))
 up_nregs <- read_dta(ref_path("nw_up_nregs.dta.gz"))
 
-up_15_20r <- up_15_20 %>%
-     filter(gp_code_lgd21 != "") %>%
+up_15_20r <- up_15_20 |>
+     filter(gp_code_lgd21 != "") |>
      distinct(gp_code_lgd21, .keep_all = TRUE)
 
-up_nregsr <- up_nregs %>%
+up_nregsr <- up_nregs |>
      filter(as.character(gp_code_lgd21) != "")
 
-up_15_50_nregs <- up_15_20r %>% 
+up_15_50_nregs <- up_15_20r |> 
      inner_join(up_nregs, by = "gp_code_lgd21")
 
-up_15_50_nregs %>%
-     summarise(n = n(), .by = c(gp_code_lgd21, year)) %>%
+up_15_50_nregs |>
+     summarise(n = n(), .by = c(gp_code_lgd21, year)) |>
      filter(n > 1L)
 
-up_15_50_nregs_wide <- up_15_50_nregs %>%
+up_15_50_nregs_wide <- up_15_50_nregs |>
      pivot_wider(
           id_cols = c(gp_code_lgd21),
           names_from = year,

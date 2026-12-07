@@ -33,7 +33,7 @@ ay <- read_csv(
   col_types = cols(.default = col_double(), shrid2 = col_character())
 )
 
-raj_elex_ay <- raj_elex_shrug %>%
+raj_elex_ay <- raj_elex_shrug |>
   inner_join(ay, by = "shrid2", relationship = "one-to-one")
 
 ## Antyodya
@@ -42,8 +42,8 @@ raj_elex_ay <- raj_elex_shrug %>%
 
 
 # Let's create a GP Level dataset
-raj_elex_ay_total <- raj_elex_ay %>%
-  group_by(local_body_code, female_res_2005, female_res_2010) %>%
+raj_elex_ay_total <- raj_elex_ay |>
+  group_by(local_body_code, female_res_2005, female_res_2010) |>
   summarise(across(
     .cols = all_of(names(school_var)),
     .fns = sum,
@@ -52,7 +52,7 @@ raj_elex_ay_total <- raj_elex_ay %>%
 
 # Model Names
 model_names <- paste0("lm_", names(school_var))
-models <- set_names(names(school_var), names(school_var)) %>%
+models <- set_names(names(school_var), names(school_var)) |>
   map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = raj_elex_ay_total))
 
 # Tidy and Glance

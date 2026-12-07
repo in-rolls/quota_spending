@@ -17,7 +17,7 @@ column_groups <- c("number_of_jobcards_issued",
                    "registered_workers_total_workers",
                    "registered_workers_women")
 
-mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
+mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
                   ~ {
@@ -37,7 +37,7 @@ mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
 model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_14")
 
-models <- set_names(mod_cols, mod_cols) %>% 
+models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = mnrega_elex_raj_05_10))
 
 # Tidy and Glance/Editor view
@@ -52,7 +52,7 @@ selected_model_names <- paste0(c("number_of_jobcards_issued",
 selected_models <- models[names(models) %in% selected_model_names]
 
 # Get the logged DV
-log_models <- set_names(mod_cols, mod_cols) %>% 
+log_models <- set_names(mod_cols, mod_cols) |> 
      map(~ {
           # Fit the linear model with the log-transformed dependent variable
           lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
@@ -85,7 +85,7 @@ custom_stargazer(list(selected_models, selected_log_models),
                  float.env = "sidewaystable")
 
 # Let's study jobcards/workers
-clean_data <- mnrega_elex_raj_05_10 %>% 
+clean_data <- mnrega_elex_raj_05_10 |> 
      filter(
           is.finite(jobcard_ratio_mean_11_14),
           is.finite(female_res_2005),
@@ -95,10 +95,10 @@ clean_data <- mnrega_elex_raj_05_10 %>%
 summary(lm(jobcard_ratio_mean_11_14 ~ female_res_2005 + female_res_2010, data = clean_data))
 
 # Let's assume where registered workers is 0 is fake news so filter those out and re-estimate
-clean_data <- mnrega_elex_raj_05_10 %>% 
+clean_data <- mnrega_elex_raj_05_10 |> 
      filter(registered_workers_total_workers_tot_11_14 != 0)
 
-models <- set_names(mod_cols, mod_cols) %>% 
+models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = clean_data))
 
 # Tidy and Glance/Editor view
@@ -113,7 +113,7 @@ selected_model_names <- paste0(c("number_of_jobcards_issued",
 selected_models <- models[names(models) %in% selected_model_names]
 
 # Get the logged DV
-log_models <- set_names(mod_cols, mod_cols) %>% 
+log_models <- set_names(mod_cols, mod_cols) |> 
      map(~ {
           # Fit the linear model with the log-transformed dependent variable
           lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 

@@ -42,8 +42,8 @@ secc <- read_csv(
   col_types = cols(.default = col_double(), shrid2 = col_character())
 )
 
-up_elex_ay <- up_elex_shrug %>%
-  inner_join(ay, by = "shrid2", relationship = "one-to-one") %>%
+up_elex_ay <- up_elex_shrug |>
+  inner_join(ay, by = "shrid2", relationship = "one-to-one") |>
   inner_join(secc, by = "shrid2", relationship = "one-to-one")
 
 ## Antyodya
@@ -59,8 +59,8 @@ up_elex_ay <- up_elex_shrug %>%
 
 
 # Let's create a GP Level dataset
-up_elex_ay_total <- up_elex_ay %>%
-  group_by(local_body_code, female_res_2005, female_res_2010) %>%
+up_elex_ay_total <- up_elex_ay |>
+  group_by(local_body_code, female_res_2005, female_res_2010) |>
   summarise(across(
     .cols = all_of(names(children_var)),
     .fns = sum,
@@ -80,7 +80,7 @@ fit_model_for_group <- function(column_name, data) {
 }
 
 # Apply the model fitting function across all specified column groups
-models <- set_names(names(children_var), names(children_var)) %>%
+models <- set_names(names(children_var), names(children_var)) |>
   map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = up_elex_ay_total))
 
 # Tidy and Glance

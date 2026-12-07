@@ -2,8 +2,9 @@ data/reds/
 data/shrug/
 .DS_Store
 data/rajasthan/background/pdfs/91-Municipal General Election Book-2021.pdf
-.Rproj.user
-.Rhistory
+**/.Rproj.user/
+**/.Rhistory*
+Rplots.pdf
 data/census/*
 data/mnrega/2023-csv/*
 .RData

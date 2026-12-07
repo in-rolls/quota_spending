@@ -25,7 +25,7 @@ source(here("scripts/00_utils.R"))
 raj_elex_shrug <- read_parquet(here("data/raj/shrug_lgd_raj_elex_05_10.parquet"))
 vd_01 <- read_csv(shrug_path("shrug-vd01-csv/pc01_vd_clean_shrid.csv.zip"))
 
-raj_elex_vd_01 <- raj_elex_shrug %>% 
+raj_elex_vd_01 <- raj_elex_shrug |> 
      inner_join(vd_01, by = "shrid2", relationship = "one-to-one")
 
 # Notes
@@ -53,7 +53,7 @@ balance_vars <- list(
      #"pc01_vd_app_pr" = "Approach - paved road"
 )
 
-raj_elex_vd_01 <- raj_elex_vd_01 %>%
+raj_elex_vd_01 <- raj_elex_vd_01 |>
      mutate(treat = factor(
                  paste(as.integer(female_res_2005), as.integer(female_res_2010), sep = "-"),
                  levels = c("1-1", "1-0", "0-1", "0-0"),
@@ -61,9 +61,9 @@ raj_elex_vd_01 <- raj_elex_vd_01 %>%
             ), cluster_id = local_body_code)
 
 # GP Level
-raj_elex_vd_01_gp <- raj_elex_vd_01 %>%
-     group_by(cluster_id, treat) %>%
-     summarise(across(all_of(names(balance_vars)), ~ sum(., na.rm = TRUE)), .groups = "drop") %>%
+raj_elex_vd_01_gp <- raj_elex_vd_01 |>
+     group_by(cluster_id, treat) |>
+     summarise(across(all_of(names(balance_vars)), ~ sum(., na.rm = TRUE)), .groups = "drop") |>
      ungroup()
 
 calculate_f_stat_feols <- function(var, df) {
@@ -99,15 +99,15 @@ calculate_ri_p_value <- function(var, df, n_permutations = 1000) {
 set.seed(31415)
 f_stats <- map_dbl(names(balance_vars), ~ calculate_ri_p_value(.x, raj_elex_vd_01_gp))
 
-balance_wide <- raj_elex_vd_01_gp %>%
-     group_by(treat) %>%
+balance_wide <- raj_elex_vd_01_gp |>
+     group_by(treat) |>
      summarise(across(all_of(names(balance_vars)), ~ round(mean(., na.rm = TRUE), 2)),
                N = n())
 
-balance_long <- balance_wide %>%
-     pivot_longer(cols = -treat, names_to = "Variable", values_to = "Value") %>%
-     pivot_wider(names_from = treat, values_from = Value) %>%
-     mutate(f_stat = c(round(f_stats, 2), "")) %>%
+balance_long <- balance_wide |>
+     pivot_longer(cols = -treat, names_to = "Variable", values_to = "Value") |>
+     pivot_wider(names_from = treat, values_from = Value) |>
+     mutate(f_stat = c(round(f_stats, 2), "")) |>
      mutate(Variable = recode(Variable, !!!balance_vars))
 
 # Omnibus F-stat
@@ -120,18 +120,18 @@ dev_diff <- null_model$deviance - full_model$deviance
 df_diff <- full_model$edf - null_model$edf
 p_value <- 1 - pchisq(dev_diff, df_diff)
 
-bal_table <- balance_long %>%
-     mutate(across(where(is.numeric), ~ ifelse(Variable == "N", formatC(., format = "f", digits = 0), .))) %>%
+bal_table <- balance_long |>
+     mutate(across(where(is.numeric), ~ ifelse(Variable == "N", formatC(., format = "f", digits = 0), .))) |>
      kable("latex", 
            booktabs = TRUE, 
            col.names = c("Variable", "T-T", "T-C", "C-T", "C-C", "\\textit{p}(F-stat.)"), 
            caption = "Summary statistics and p-value of the F-statistics for variables.", 
            label = "balance_table_raj",
            escape = FALSE,
-           align = c("l", "r", "r", "r", "r", "r")) %>%
-     kable_styling(latex_options = c("hold_position", "scale_down")) %>%
-     add_header_above(c(" " = 1, "Means by Group" = 4, " " = 1)) %>%
-     row_spec(0, bold = TRUE) %>%
+           align = c("l", "r", "r", "r", "r", "r")) |>
+     kable_styling(latex_options = c("hold_position", "scale_down")) |>
+     add_header_above(c(" " = 1, "Means by Group" = 4, " " = 1)) |>
+     row_spec(0, bold = TRUE) |>
      footnote(general = sprintf("T denotes GPs that were reserved for women and C denotes other GPs. All the covariates were taken from the 2001 Census Village Directory.
             N indicates the number of Gram Panchayats. The p-value of the F-statistic is derived from regressions using randomization inference. 
             We also fit a null model and a multinomial model that used all the above covariates to predict the assigned reservation sequence, e.g., T-T, T-C, etc. 

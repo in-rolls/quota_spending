@@ -24,7 +24,7 @@ components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_
 column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
 
 
-mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
+mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_23")), 
                   ~ {
@@ -61,18 +61,18 @@ mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
 time_periods <- c("11_13", "16_18", "21_23")
 
 # Filter columns for the same area and calculate correlations
-correlation_results <- bases %>%
+correlation_results <- bases |>
      map_df(~ {
           # Select columns matching the base name across time periods
           columns_to_select <- paste0(.x, "_ongoing_project_tot_", time_periods)
           
           # Filter the relevant columns
-          selected_data <- mnrega_elex_raj_05_20 %>%
-               select(all_of(columns_to_select)) %>%
+          selected_data <- mnrega_elex_raj_05_20 |>
+               select(all_of(columns_to_select)) |>
                drop_na()  # Remove rows with NAs
           
           # Remove constant columns (zero standard deviation)
-          selected_data <- selected_data %>%
+          selected_data <- selected_data |>
                select(where(~ sd(.x, na.rm = TRUE) > 0))
           
           # If fewer than 2 columns remain, skip correlation calculation
@@ -88,8 +88,8 @@ correlation_results <- bases %>%
           cor_upper[lower.tri(cor_upper, diag = TRUE)] <- NA
           
           # Convert the upper triangle into a tidy format
-          cor_tidy <- as.data.frame(as.table(cor_upper)) %>%
-               filter(!is.na(Freq)) %>%
+          cor_tidy <- as.data.frame(as.table(cor_upper)) |>
+               filter(!is.na(Freq)) |>
                mutate(base = .x)
           
           return(cor_tidy)
@@ -120,29 +120,29 @@ label_dict <- c(
 )
 
 # Transform the correlation results
-formatted_corr <- correlation_results %>%
+formatted_corr <- correlation_results |>
      mutate(
           Var1 = label_dict[Var1],
           Var2 = label_dict[Var2],
           group_label = base
-     ) %>%
-     arrange(base, desc(Freq)) %>%
-     mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+     ) |>
+     arrange(base, desc(Freq)) |>
+     mutate(across(where(is.numeric), ~ round(.x, 2))) |>
      select(-group_label, -base)
 
-formatted_corr %>% 
+formatted_corr |> 
      kable(
           caption = "Correlation of Ongoing Projects Across Different Time Periods", 
           col.names = c("Variable 1", "Variable 2", "Correlation"), 
           format = "latex", 
           booktabs = TRUE,
           digits = 3
-     ) %>% 
+     ) |> 
      kable_styling(
           position = "center",
           latex_options = c("hold_position"),
           font_size = 6
-     ) %>%
+     ) |>
      save_kable(here("tabs/mnrega_corr_over_time.tex"))
 
 
@@ -151,19 +151,19 @@ time_periods <- c("11_13", "16_18", "21_23")
 components <- c("ongoing_project_tot", "comp_expenditure_tot", "comp_project_tot")
 
 # Filter columns for the same area and calculate correlations
-correlation_results <- bases %>%
+correlation_results <- bases |>
      map_df(~ {
           # Generate all combinations of components and time periods
           columns_to_select <- as.vector(outer(components, time_periods, paste, sep = "_"))
           columns_to_select <- paste0(.x, "_", columns_to_select) # Prepend the base name
           
           # Filter the relevant columns
-          selected_data <- mnrega_elex_raj_05_20 %>%
-               select(all_of(columns_to_select)) %>%
+          selected_data <- mnrega_elex_raj_05_20 |>
+               select(all_of(columns_to_select)) |>
                drop_na()  # Remove rows with NAs
           
           # Remove constant columns (zero standard deviation)
-          selected_data <- selected_data %>%
+          selected_data <- selected_data |>
                select(where(~ sd(.x, na.rm = TRUE) > 0))
           
           # If fewer than 2 columns remain, skip correlation calculation
@@ -179,8 +179,8 @@ correlation_results <- bases %>%
           cor_upper[lower.tri(cor_upper, diag = TRUE)] <- NA
           
           # Convert the upper triangle into a tidy format
-          cor_tidy <- as.data.frame(as.table(cor_upper)) %>%
-               filter(!is.na(Freq)) %>%
+          cor_tidy <- as.data.frame(as.table(cor_upper)) |>
+               filter(!is.na(Freq)) |>
                mutate(base = .x)
           
           return(cor_tidy)

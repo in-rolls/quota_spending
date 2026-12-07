@@ -15,7 +15,7 @@ source(here("scripts/00_utils.R"))
 # Load dat
 mnrega_elex_up_05_10 <- read_parquet(here("data/up/mnrega_elex_up_05_10.parquet"))
 
-mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 %>% 
+mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 |> 
      mutate(female_res_2005 = grepl("Female", gp_res_status_fin_eng_2005),
             female_res_2010 = grepl("Female", gp_res_status_fin_eng_2010)
      )
@@ -28,7 +28,7 @@ column_groups_append <- c(column_groups, c("number_of_jobcards_issued",
                                            "registered_workers_total_workers",
                                            "registered_workers_women"))
 
-mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 %>%
+mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 |>
      mutate(
           map_dfc(set_names(column_groups_append, paste0(column_groups_append, "_tot_11_14")), 
                   ~ {
@@ -43,7 +43,7 @@ model_names <- paste0("lm_", column_groups_append)
 mod_cols <- paste0(column_groups_append, "_tot_11_14")
 
 # Apply the model fitting function across all specified column groups
-models <- set_names(mod_cols, mod_cols) %>% 
+models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = mnrega_elex_up_05_10))
 
 # Tidy and Glance
@@ -60,7 +60,7 @@ selected_model_names <- paste0(c("number_of_jobcards_issued",
 selected_models <- models[names(models) %in% selected_model_names]
 
 # Get the logged DV
-models <- set_names(mod_cols, mod_cols) %>% 
+models <- set_names(mod_cols, mod_cols) |> 
      map(~ {
           # Fit the linear model with the log-transformed dependent variable
           lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
@@ -93,12 +93,12 @@ custom_stargazer(list(selected_models, selected_log_models),
           float.env = "sidewaystable")
 
 # Limit to BD Phase 1 districts
-p1_bd <- mnrega_elex_up_05_10 %>%
+p1_bd <- mnrega_elex_up_05_10 |>
           filter(phase_1_bose_2005 == 1)
-p2_bd <- mnrega_elex_up_05_10 %>%
+p2_bd <- mnrega_elex_up_05_10 |>
      filter(phase_2_bose_2005 == 1)
 
-p1_models <- set_names(mod_cols, mod_cols) %>% 
+p1_models <- set_names(mod_cols, mod_cols) |> 
      map(~ {
           # Fit the linear model with the log-transformed dependent variable
           lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
@@ -110,7 +110,7 @@ map(p1_models, glance)
 
 selected_p1_models <- p1_models[names(p1_models) %in% selected_log_model_names]
 
-p2_models <-  set_names(mod_cols, mod_cols) %>% 
+p2_models <-  set_names(mod_cols, mod_cols) |> 
      map(~ {
           # Fit the linear model with the log-transformed dependent variable
           lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 

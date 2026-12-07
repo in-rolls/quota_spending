@@ -34,15 +34,15 @@ ay <- read_csv(
   col_types = cols(.default = col_double(), shrid2 = col_character())
 )
 
-up_elex_ay <- up_elex_shrug %>%
+up_elex_ay <- up_elex_shrug |>
   inner_join(ay, by = "shrid2", relationship = "one-to-one")
 
 ## Antyodya
 
 
 # Let's create a GP Level dataset
-up_elex_ay_total <- up_elex_ay %>%
-  group_by(local_body_code, female_res_2005, female_res_2010) %>%
+up_elex_ay_total <- up_elex_ay |>
+  group_by(local_body_code, female_res_2005, female_res_2010) |>
   summarise(across(
     .cols = all_of(names(children_var)),
     .fns = sum,
@@ -62,7 +62,7 @@ fit_model_for_group <- function(column_name, data) {
 }
 
 # Apply the model fitting function across all specified column groups
-models <- set_names(names(children_var), names(children_var)) %>%
+models <- set_names(names(children_var), names(children_var)) |>
   map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = up_elex_ay_total))
 
 # Tidy and Glance
@@ -77,10 +77,10 @@ custom_stargazer(models,
   label = "up_shrug_children_05_10",
   notes = paste(cons_term, "The outcome variables are from Antyodaya Survey from 2019.
                    The village level outcomes have been aggregated to a GP level. The outcomes are:
-                   (i) Immunized: Percent of 0--3 year old children who are immunized.
-                   (ii) Underweight: Percent underweight children under 6.
-                   (iii) Truant: Percent children not attending school.
-                   (iv) Anganwadi: Percent of children under 6 registered in Anganwadis.
+                   (i) Immunized: The number of 0--3 year old children who are immunized;
+                   (ii) Underweight: The number of underweight children under 6;
+                   (iii) Truant: The number of children not attending school;
+                   (iv) Anganwadi: The number of children under 6 registered in Anganwadis;
                    (v) SC/ST: Number of SC/ST/OBC/minority children getting scholarship."),
   out = here("tabs/shrug_up_05_10_children.tex")
 )

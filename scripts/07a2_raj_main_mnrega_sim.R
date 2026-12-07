@@ -19,7 +19,7 @@ bases <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad"
 components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
 column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
 
-mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 %>%
+mnrega_elex_raj_05_10 <- mnrega_elex_raj_05_10 |>
      mutate(
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
                   ~ {
@@ -35,7 +35,7 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_14")
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005")), data = mnrega_elex_raj_05_10))
 
 # Define the number of rows to sample and the number of iterations
@@ -51,8 +51,8 @@ results <- data.frame(
 )
 
 for (i in 1:num_iterations) {
-     stratified_sample <- mnrega_elex_raj_05_10 %>%
-          group_by(female_res_2005) %>%
+     stratified_sample <- mnrega_elex_raj_05_10 |>
+          group_by(female_res_2005) |>
           sample_n(min(ifelse(female_res_2005 == 1, round(sample_size * 1/3), round(sample_size * 2/3)), n()))
      
      # Male

@@ -16,16 +16,16 @@ library(stringi)
 source(here("scripts/00_utils.R"))
 
 # Read dat
-mnrega_elex_raj_05_20 <- read_parquet(here("data/raj/mnrega_elex_raj_05_20.parquet")) %>% 
+mnrega_elex_raj_05_20 <- read_parquet(here("data/raj/mnrega_elex_raj_05_20.parquet")) |> 
      dplyr::rename(match_name = match_name.x)
 
 # Social Audit Read and transform
 mnrega_raj_sa <- read_csv(here("data/mnrega/final_audit_results_translit.csv.gz"))
 
-mnrega_raj_sa <- mnrega_raj_sa %>%
-     filter(state == 'RAJASTHAN') %>%
-     clean_names() %>%
-     filter(!is.na(panchayat)) %>%
+mnrega_raj_sa <- mnrega_raj_sa |>
+     filter(state == 'RAJASTHAN') |>
+     clean_names() |>
+     filter(!is.na(panchayat)) |>
      mutate(
           diff_works = (total_works - works_verified == 0),
           diff_households = (total_households - households_verified == 0),
@@ -49,8 +49,8 @@ mnrega_raj_sa <- mnrega_raj_sa %>%
                TRUE ~ NA_real_
           ),
           match_name = normalize_string(gsub(" ", "", paste0(district, block, plain_transliteration)))
-     ) %>%
-     group_by(match_name) %>%
+     ) |>
+     group_by(match_name) |>
      summarise(
           diff_works                   = mean(diff_works, na.rm = TRUE),
           diff_households              = mean(diff_households, na.rm = TRUE),
@@ -65,7 +65,7 @@ bases <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad"
 components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
 column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
 
-mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
+mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 |>
      mutate(
           # Create columns for the 2011 to 2014 range
           map_dfc(set_names(column_groups, paste0(column_groups, "_tot_11_14")), 
@@ -77,8 +77,8 @@ mnrega_elex_raj_05_20 <- mnrega_elex_raj_05_20 %>%
      )
 
 # Join the two
-mnrega_raj_sa_elex <- mnrega_elex_raj_05_20 %>% 
-     select(female_res_2005, paste0(column_groups, "_tot_11_14"), female_res_2010, female_res_2015, female_res_2020, match_name) %>%
+mnrega_raj_sa_elex <- mnrega_elex_raj_05_20 |> 
+     select(female_res_2005, paste0(column_groups, "_tot_11_14"), female_res_2010, female_res_2015, female_res_2020, match_name) |>
      inner_join(mnrega_raj_sa, by = c("match_name" = "match_name"))
 
 # Run mods
@@ -152,12 +152,12 @@ model_names <- paste0("lm_", column_groups)
 mod_cols <- paste0(column_groups, "_tot_11_14")
 
 # Actual 
-main_models <- set_names(mod_cols, mod_cols) %>% 
+main_models <- set_names(mod_cols, mod_cols) |> 
      map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), 
               data = mnrega_raj_sa_elex[mnrega_raj_sa_elex$diff_works > .31, ]))
 
 # Print
-map(main_models, ~ tidy(.x) %>% mutate(across(where(is.numeric), ~ round(.x, 3))))
+map(main_models, ~ tidy(.x) |> mutate(across(where(is.numeric), ~ round(.x, 3))))
 map(main_models, glance)
 proportion_significant_pvalues(main_models)
 
