@@ -1,0 +1,32 @@
+# Mechanisms the coders left as "other", assigned a type by hand after reading
+# each claim. Matched on study key and the opening words of the claim.
+- {key: banRao2008, claim_start: "Unlike Chattopadhyay and Duflo", new_type: small_preference_gap}
+- {key: banRao2008, claim_start: "Reservation does not raise women's gram sabha", new_type: context_baseline}
+- {key: bardhanMookherjeeParra2005, claim_start: "Women Pradhans in villages with a strong landed elite", new_type: elite_capture}
+- {key: bardhanMookherjeeParra2005, claim_start: "Interactions with SC/ST poverty", new_type: identity_caste}
+- {key: bardhanMookherjeeParra2005, claim_start: "The IRDP gain comes from", new_type: contact_networks}
+- {key: bardhanMookherjeeParra2010, claim_start: "Local landed elites overpowering", new_type: elite_capture}
+- {key: beamanEtAl2011, claim_start: "Within-village before/after designs", new_type: persistence}
+- {key: bhalotraClotsFigueras2014, claim_start: "Women politicians run information campaigns", new_type: implementation_effort}
+- {key: bhalotraClotsFigueras2014, claim_start: "Same claim as in dp2013", new_type: implementation_effort}
+- {key: brownMitraSingh2025, claim_start: "In water-scarce villages", new_type: implementation_effort}
+- {key: brownMitraSingh2025, claim_start: "Shifting employment out of agriculture", new_type: fundamentals_need}
+- {key: cassanVandewalle2021, claim_start: "The caste result is not class", new_type: identity_caste}
+- {key: cassanVandewalle2021, claim_start: "Maintenance does not respond", new_type: identity_caste}
+- {key: chattopadhyayDuflo2004, claim_start: "Rival explanation, tested and rejected: women act differently as lame ducks", new_type: electoral_incentives}
+- {key: chaturvediDasMahajan2025, claim_start: "Muslim share may change GP political dynamics", new_type: identity_caste}
+- {key: das2015TownHall, claim_start: "Information aggregation", new_type: voice_demand}
+- {key: das2015TownHall, claim_start: "Auditing the leader's effort", new_type: voice_demand}
+- {key: deiningerJinNagarajanSingh2022, claim_start: "Leaders improved NREGS implementation", new_type: implementation_effort}
+- {key: deiningerJinNagarajanSingh2022, claim_start: "Improved NREGS governance", new_type: implementation_effort}
+- {key: deiningerJinNagarajanSingh2022, claim_start: "Effects are larger for married women", new_type: income_bargaining}
+- {key: dufloTopolova2004, claim_start: "Rival explanation: women invest in the wrong kinds", new_type: implementation_effort}
+- {key: nilekani2010, claim_start: "Positive findings come mostly from West Bengal", new_type: context_baseline}
+- {key: pakhtigianPattanayak2024, claim_start: "Expectations about what the group", new_type: voice_demand}
+- {key: priebe2017, claim_start: "More politically active women expect more", new_type: perception_bias}
+- {key: raabeSekherBirner2009, claim_start: "Service delivery and governance are driven", new_type: fundamentals_need}
+- {key: raabeSekherBirner2009, claim_start: "Women presidents may simply carry out", new_type: discretion_institutions}
+- {key: raabeSekherBirner2009, claim_start: "De facto power may rest with the vice president", new_type: proxy_husband}
+- {key: rajaramanGupta2008, claim_start: "Water spending follows", new_type: fundamentals_need}
+- {key: rajaramanGupta2008, claim_start: "A reserved woman sarpanch who hopes", new_type: electoral_incentives}
+- {key: rajaramanGupta2008, claim_start: "Reserved women heads may copy", new_type: other}

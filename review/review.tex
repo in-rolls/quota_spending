@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=1.2in, bottom=1.2in, left=1.25in, right=1.25in]{geometry}
+\usepackage{setspace}
+\setstretch{1.1}
+\usepackage{natbib}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage{makecell}
+\usepackage{ragged2e}
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, hidelinks, breaklinks=true]{hyperref}
+\graphicspath{{figs/}}
+
+\title{Women's Reservations in Rural India:\\What the Literature Claims and What It Shows}
+\author{Donald P. Green, Manu Singh, and Gaurav Sood}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reserving the headship of India's village councils for women is often cited as proof that who governs changes what government does. We review 23 studies of these reservations and code, from every version we could obtain, what each claims about quota policy, what mechanism it offers, how it measures what women and men want, and what it estimates. Read precisely, the literature makes five claims: that women leaders do better at everything; that they provide what women want; that their priorities match women citizens'; that they respond more to women's demands; and that provision follows local gender gaps. Pooling one estimate per study, the first two are not supported: the average effect on public goods is near zero, and outside the original study, effects take the sign women's preferences predict about half the time. The third is never measured, the fourth is contested, and the fifth rests on moderators that are not randomly assigned. Large effects come only from studies of fewer than about 200 councils. The literature's normative case for quotas does not depend on these results, and its explanations have multiplied as its central finding has failed to travel.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In 1993 the 73rd Amendment required that a third of village council (Gram Panchayat, GP) headships be reserved for women, and many states choose the reserved councils by lottery or rotation. \citet{chattopadhyay2004women} used this to show that women-led councils in West Bengal and Rajasthan invested more in the goods women had asked for. The finding became a standard citation for the claim that descriptive representation produces substantive representation.
+
+This review asks what the literature since then actually claims and whether its evidence supports those claims. Its scope is rural India and reservation of GP headships. We read 23 studies, including every working-paper and published version we could obtain, and coded five things from each, with a verbatim quote and page for every claim: the versions; any normative claim about quotas; the mechanisms offered; how preferences and outcomes are measured; and the main estimates. Of 265 coded quotes, a separate script found 236 in the papers' text; the rest straddle page breaks or come from scanned pages. Code and data are in \texttt{review/} and \texttt{lit/coding/}.
+
+Existing reviews are organized by barriers and consequences \citep{hessami2020female}, by the normative case and then outcomes \citep{pande2011gender}, or by research design \citep{clotsfigueras2025gender}. They summarize studies largely on the studies' own terms. We do not. We start from the policy case, make the positive claims precise enough to test, pool the evidence against each, and then examine the inferential steps by which the literature learns. Appendix~\ref{app:meta} discusses what this literature's history suggests about how a field proceeds when its core finding is rarely re-tested directly.
+
+\section{The case for quotas}
+\label{sec:normative}
+
+There are four arguments for reserving seats for women. The first is equity: women are half the population, and a council without them is unrepresentative whatever it does. The second is substantive representation: women leaders change policy toward what women want. The third is quality: women govern better, or at least differently from the entrenched men they replace, for example with less corruption. The fourth is dynamic: reservations change norms, provide role models, and bring women into politics in later, unreserved elections.
+
+Only the second and third depend on what women leaders do in office, and only those are tested by the studies reviewed here. Table~\ref{tab:normative-summary} records what each study says about quota policy. Almost none argue against reservation; \citet{bardhan2005impact} come closest, finding that reservation worsened targeting to the poor. The common position is conditional support: reservation is right but needs something else to work, whether training and integration into local networks \citep{gajwani2015gender, bose2018political, ban2008tokenism, raabe2009effects}, longer terms \citep{sathe2013can}, time for voters' views of women to change \citep{duflo2004unappreciated}, or policies that help women voters speak up \citep{chaturvedi2025gender}.
+
+Two features of these claims matter for what follows. The stance tracks the finding: \citet{gajwani2008gender}, finding no difference between women and men, wrote that this ``would seem to support India's reservation policies''; their published version, finding fewer schools and roads under women, says the system ``may be falling short'' \citep{gajwani2015gender}. And null results still lead to support, on the ground that representation is a goal in itself \citep{raabe2009effects, nilekani2010reservation}. The policy conclusions are not hostage to the allocative evidence. That is defensible if the case rests on equity. It is not if it rests on substantive representation, which is the claim most often attributed to this literature.
+
+\input{tabs/normative_summary}
+
+\section{The positive claims, made precise}
+\label{sec:claims}
+
+``Women leaders change policy'' is not one claim. Read precisely, the literature makes five, which predict different things (Table~\ref{tab:claims}).
+
+\begin{description}
+  \item[C1. Women do better at everything.] Women leaders provide more public goods in general. Predicts positive average effects across goods.
+  \item[C2. Women do what women want.] Women leaders shift provision toward goods women want more than men do. Predicts positive effects on women's goods and zero or negative effects on men's, which requires knowing which goods are which. This is the claim \citet{chattopadhyay2004women} are cited for.
+  \item[C3. Women leaders share women citizens' priorities.] The reason for C2 is that women leaders' own preferences resemble women citizens' \citep[p.~1434]{chattopadhyay2004women}.
+  \item[C4. Women leaders respond more to women.] Women leaders act more on the demands women raise. \citet{chattopadhyay2004women} test this and report that it does not hold.
+  \item[C5. Provision follows local gaps.] Where women's and men's preferences differ more, reservation shifts provision more \citep{cassan2021identities, das2015townhall, chaturvedi2025gender}. Predicts an interaction between reservation and a locally measured gap.
+\end{description}
+
+C1 and C2 are claims about average effects; C5 is a claim about interactions. A study can support C5 while the average effects in C2 are zero, if gaps point in different directions in different places.
+
+\paragraph{What the designs identify.} Reservation does not compare a random woman with a random man. It compares the women who win reserved seats with whoever wins open seats, who are mostly but not only men. The women who win reserved seats are a selected group: less educated and less experienced than open-seat winners, more often from political families, and sometimes acting for husbands \citep{chattopadhyay2004women, ban2008tokenism}. Reservation also changes the politics around the seat. So the effect of reservation bundles gender with the pool of candidates and the local response to the quota. It is the right estimand for evaluating the policy. It is not, by itself, an estimate of what women want or how women govern.
+
+\input{tabs/claims}
+
+\section{Mechanisms}
+\label{sec:mechanisms}
+
+Table~\ref{tab:mechanism-summary} gives each study's headline mechanism and how its claims are supported; Appendix Table~\ref{tab:mechanisms} lists every claim by version with its page. Of 189 coded mechanism claims, 96 rest on an estimate bearing on the mechanism, 30 are asserted, and 63 are offered as possibilities.
+
+The explanations change with the findings. \citet{gajwani2008gender} found women in reserved GPs ``perform very similarly to men'' and explained this by women acquiring ability from their husbands; low scores on a knowledge test and weak contact with officials were read as evidence that husbands helped. After a data-entry correction changed which GPs were coded as reserved, \citet{gajwani2015gender} find fewer schools and roads under women; the husbands disappear, and the same low knowledge and weak contact explain the shortfall. \citet{bose2014womens} report a role-model effect on women's employment; the published version finds ``no evidence of a role-model effect'' \citep{bose2018political}. \citet{deininger2022addressing} move their lead explanation from preferences to role models between working paper and journal.
+
+The explanations for weak effects are mostly institutional. Under the rural employment and infrastructure program studied by \citet{rajaraman2012public}, funds were allotted by formula, and water spending follows need and funding, not the head's gender; their working paper adds that a woman hoping to keep the seat once it is no longer reserved should move toward the median voter \citep{rajaraman2009further}. \citet{raabe2009effects} point to tied funds. Experience is scarce on both sides: in Gajwani and Zhang's Tamil Nadu sample, 4 of 46 women and 12 of 98 men were incumbents (p.~249). Each explanation is plausible. Few are tested, and together they can account for any pattern of results.
+
+\input{tabs/mechanism_summary}
+
+\section{Do women and men want different things?}
+\label{sec:prefs}
+
+C2 needs to know which goods women want more. Studies learn this in very different ways (Table~\ref{tab:what-women-want}).
+
+\citet{chattopadhyay2004women} infer it from the issues women and men raised in meetings and with the president, testing only whether the overall distributions differ (p.~1429). \citet{beaman2011political} use the share of words on each issue spoken by women in meeting transcripts. Both measures depend on who speaks, and men do most of it: in South Indian gram sabhas, ``Men appear to dominate, taking up 81 percent of the discussions'' \citep[p.~14]{ban2008deliberation}.
+
+When villagers are asked directly, gaps shrink (Figure~\ref{fig:gaps}). \citet{ban2008tokenism} find no differences in their household survey once village fixed effects are included (p.~513); \citet{gajwani2015gender} ``cannot reject the null hypothesis that men's and women's preferences are drawn from the same distribution'' (p.~250); \citet{raabe2009effects} find a gap only for health; \citet{das2015townhall}, with tens of thousands of respondents, finds gaps of 1 to 8 percentage points. The direction is broadly consistent (women rank water, sanitation, and health higher; men rank roads and irrigation higher) but one measure reverses even the water gap: in \citet{deininger2011does}, women are 14 points less willing than men to contribute to drinking water. Many studies measure nothing and assume, from the literature, that water and sanitation are women's goods \citep{bose2018political, bhalotra2014health}.
+
+The literature's view of the gap has also changed (Figure~\ref{fig:timeline}). Early survey studies estimate or assume one gap. Later studies make it local: by village \citep{das2015townhall}, by GP \citep{pathak2017women}, by district \citep{cassan2021identities}, by religion \citep{chaturvedi2025gender}. If the gap is local, C2 is the wrong test of the theory and C5 the right one, and testing C5 requires measuring preferences where provision is measured.
+
+\input{../tabs/01_table_what_women_want}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{pref_gaps}
+\caption{Women-minus-men gaps in stated priorities, by good and measure.}
+\label{fig:gaps}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{timeline}
+\caption{Studies by year of first public version: how they measure preferences, where they let the gap vary, where outcomes come from, and the headline mechanism.}
+\label{fig:timeline}
+\end{figure}
+
+\section{What the evidence supports}
+\label{sec:evidence}
+
+To compare estimates reported in counts, shares, logs, indices, and logit coefficients, we convert each to a partial correlation, $r = t/\sqrt{t^2 + df}$, where $t$ is the estimate over its standard error and $df$ the number of independently assigned units \citep{stanley2012meta}. We take one estimate per study and outcome family (the preferred specification in the latest version), sign outcomes so that positive means more of the good, and pool with random effects. Seventeen estimates have no standard error, three no sample size, and three studies are outside the pooled question; all are listed with reasons in \texttt{review/output/meta\_provision\_inputs.csv}.
+
+\paragraph{C1.} Pooled across 41 estimates from 13 studies, the effect of reservation on provision is $r = -0.014$ (95\% CI $-0.062$ to $0.034$), and no outcome family differs from the others. By family (Table~\ref{tab:pooled}, Figure~\ref{fig:forest}), every pooled effect is close to zero with an interval that includes zero. Heterogeneity is large for water, roads, and schools: studies disagree about direction, not just size.
+
+\paragraph{C2.} We sign each provision effect by whether women's preferences predict more or less of the good, and ask whether effects line up (Table~\ref{tab:alignment}, Figure~\ref{fig:alignment}). Using each study's own codes from Table~\ref{tab:what-women-want}, most effects line up, but this test is dominated by \citet{chattopadhyay2004women}, whose codes come from their own data; without them, nine estimates remain and their pooled aligned effect is indistinguishable from zero. Using the literature's working classification (water, sanitation, and health as women's goods; roads and irrigation as men's), effects outside the original study take the predicted sign 53 percent of the time; three are significant in the predicted direction and four against it. The pooled aligned effect is $r = 0.005$ ($-0.033$ to $0.043$).
+
+\paragraph{C3 and C4.} No study in our set measures leaders' own priorities and sets them against citizens'; C3 is inferred from C2 holding while C4 fails. C4's rejection is itself fragile: the interaction \citet{chattopadhyay2004women} report as insignificant is significant in their Rajasthan column ($-0.37$, SE $0.169$; Table~VI), and \citet{beaman2011political} find that women leaders do respond to the needs women voice ($0.560$, SE $0.195$), without noting the conflict.
+
+\paragraph{C5.} Interactions between reservation and a local gap are positive in \citet{chattopadhyay2004women}, \citet{cassan2021identities}, and \citet{chaturvedi2025gender}. Cassan and Vandewalle's interaction loses significance when the own village is left out of the gap measure. In every case the moderator (a village's complaints, a district's survey gap, a village's Muslim share) is observed, not assigned, so the interaction may reflect anything else that varies with it.
+
+\paragraph{Design.} Every estimate larger than about $r = 0.15$ comes from a study with fewer than 200 GPs; studies with more than a thousand GPs find effects near zero (Figure~\ref{fig:design}). Many significant estimates from small studies sit near the smallest effect their designs could detect, the pattern expected when significant results are selected from underpowered designs \citep{ioannidis2008inflated}. For roads, the pooled effect predicts 0.7 significant estimates; there are 3 ($p = 0.02$; \citealp{ioannidis2007exploratory}).
+
+\paragraph{Versions.} Four of nine studies we could compare across versions changed substantively between working paper and publication (\texttt{lit/version\_diffs/}). \citet{gajwani2015gender} reversed their conclusion; \citet{bose2018political} lost a role-model effect and gained a water-works effect; several secondary results in \citet{deininger2022addressing} gained or lost significance; \citet{rajaraman2012public} dropped the working paper's only significant result.
+
+\input{tabs/pooled}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{forest_provision}
+\caption{Effects of women's reservation on provision, by outcome family.}
+\label{fig:forest}
+\end{figure}
+
+\input{tabs/alignment}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{alignment}
+\caption{Effects signed by the direction women's preferences predict.}
+\label{fig:alignment}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{design_diagnostics}
+\caption{Size of each estimate against the number of independently assigned units.}
+\label{fig:design}
+\end{figure}
+
+\section{How the literature learns}
+\label{sec:learning}
+
+Each study moves from data to a claim by steps that need assumptions. Table~\ref{tab:moves} lists the recurring steps. Four deserve emphasis.
+
+Complaints and speech are read as preferences, though they also measure who gets to speak. Preferences found in two districts around 2000 are assumed to hold elsewhere, though surveys find small and variable gaps. Mechanisms are read off heterogeneity by moderators that are not assigned: Muslim share, groundwater depth, land inequality. And many outcomes are tested one at a time, with significant ones reported as findings; we found text that overstates its own tables in several studies, including the original.
+
+None of these steps is unusual, and each can be defended in a single study. Their accumulation is the problem. A literature that infers preferences from speech, mechanisms from observed moderators, and effects from the significant subset of many outcomes can support almost any story about women leaders, and it has.
+
+\input{tabs/moves}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Read precisely, the literature on women's reservations in rural India claims more than it shows. Women leaders do not, on average, provide more public goods, and outside the original study their effects do not line up with what women are said to want. The claims that remain (that provision follows local preferences, that leaders respond to women's voice) rest on moderators that are not assigned and on findings that conflict. Large effects come from small studies, and several findings changed between versions. Whether women and men want different things depends on how one asks.
+
+None of this undermines the equity case for quotas, which the studies themselves mostly rely on. It does undermine the claim that reservations are known to change what village governments do. Testing that claim properly needs what the literature mostly lacks: preferences measured where provision is measured, designs large enough to detect modest effects, pre-specified outcomes, and direct replications of the original finding. Appendix~\ref{app:meta} considers why the field has so few of the last.
+
+\clearpage
+\appendix
+
+\section{How the field proceeds}
+\label{app:meta}
+
+This appendix is a first draft of an argument we intend to develop separately.
+
+\paragraph{The core was re-tested, but not as replication.} Nine later studies estimate the effect of reservation on drinking water or roads on data independent of \citet{chattopadhyay2004women}, three of them in Chattopadhyay and Duflo's states (Table~\ref{tab:census}). None presents itself as a replication. Each presents a new setting, a new outcome, or a new mechanism, and when it finds nothing, it explains the difference rather than revising the core claim: South India differs \citep{ban2008tokenism}, discretion was limited \citep{rajaraman2012public, raabe2009effects}, women were new to office, gaps differ by place. Meanwhile most later studies add outcome families and mechanisms (Table~\ref{tab:census}).
+
+\paragraph{A protective belt.} This is the pattern \citet{lakatos1970falsification} described: a research programme protects its hard core by adjusting auxiliary hypotheses. Here the core is that women leaders change policy toward women's preferences. The belt includes experience, discretion, patriarchy and proxies, the maturity of local institutions, the locality of preferences, and the voice of women citizens. Lakatos's test is whether the adjustments predict new facts that are then confirmed, which makes a programme progressive, or only accommodate failures after the fact, which makes it degenerating. \citet{meehl1990appraising} adds that a theory which can absorb any result by such adjustments has stopped risking anything. Most auxiliaries in this literature are introduced after the fact to explain a null in one setting, and few are tested in the next.
+
+\paragraph{Why replication is rare.} Incentives reward novelty: a new state, a new outcome, a new mechanism is publishable where a re-estimate of water and roads in Rajasthan is not. Data are expensive; most early studies collected their own surveys in one or two districts. Administrative data that make large-sample re-tests cheap arrived only after 2010. And the normative case does not update: authors support quotas whatever they find (Section~\ref{sec:normative}), so a null carries no policy cost and invites explanation rather than revision.
+
+\paragraph{Theory and normative claims as substitutes for replication.} The literature's energy goes into refining why women leaders matter, and for whom, more than into establishing that they do. Normative claims move from substantive representation to equity, role models, and long-run norms, which do not depend on allocative effects. Mechanism claims multiply. The core finding is cited throughout, in the form most favorable to it, while direct tests that fail are read as context.
+
+\paragraph{What a progressive programme would look like.} Pre-registered, direct re-estimates of the original effects on new data, at a scale that can detect modest effects; preferences measured locally, alongside provision, so that C5 can be tested; outcomes fixed in advance; and a running pooled estimate that each new study updates.
+
+\input{tabs/census}
+
+\clearpage
+\section{Study summary}
+\input{../tabs/02_table_literature_summary}
+
+\clearpage
+\section{Mechanisms by study and version}
+\input{tabs/mechanisms}
+
+\clearpage
+\section{Normative claims by study and version}
+\input{tabs/normative}
+
+\bibliographystyle{chicago}
+\bibliography{../ms/quota_bib,review_bib}
+
+\end{document}

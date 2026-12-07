@@ -1,0 +1,43 @@
+# Inferential moves the literature makes, what each must assume, where it is
+# used, and why the assumption is fragile. Hand-authored from lit/coding and
+# SI Table A1.
+- move: Issues raised in meetings or complaints read as preferences
+  assumes: Who raises an issue reflects who wants it, net of who speaks
+  used_by: Chattopadhyay & Duflo; Beaman et al.
+  fragile: Men take up 81% of gram sabha discussion (Ban & Rao 2008, p. 14); counts are not normalized for how much each group speaks
+- move: Preferences assumed from earlier studies
+  assumes: Women everywhere want what women in two districts reported wanting around 2000
+  used_by: Bose & Das; Bhalotra & Clots-Figueras; Rajaraman & Gupta; Nilekani; Pathak & Macours; Deininger et al.
+  fragile: Survey gaps are small and vary by place and group (Section 5)
+- move: One gender gap applied to all places
+  assumes: The gap is constant across districts and villages
+  used_by: Most survey and assumed-preference studies
+  fragile: Cassan & Vandewalle find gaps vary widely by district
+- move: Heterogeneity by an observed moderator read as mechanism
+  assumes: The moderator is as good as random given reservation
+  used_by: Chaturvedi et al. (Muslim share); Brown et al. (groundwater); Bardhan et al. (land inequality); Cassan & Vandewalle (local gap)
+  fragile: Moderators correlate with many other village traits; only reservation is assigned
+- move: A mediator added as a control
+  assumes: Controlling for a post-treatment variable isolates a channel
+  used_by: Priebe (participation index)
+  fragile: Post-treatment controls bias both the direct and the indirect effect
+- move: "Villagers' perceptions as outcomes"
+  assumes: Ratings reflect provision, not views of women
+  used_by: Duflo & Topalova; Raabe et al.; Deininger et al. (2011); Priebe
+  fragile: Duflo & Topalova show villagers rate similar provision lower under women
+- move: Early vs late exposure as treatment
+  assumes: Timing of reservation is the treatment of interest
+  used_by: Pathak & Macours
+  fragile: All GPs are eventually reserved; the contrast is 47 GPs reserved in 1995 vs 2006
+- move: Many outcomes, tested one by one
+  assumes: Significant results are not selected from many tests
+  used_by: Most studies (Table A1)
+  fragile: Few studies correct; excess significance for roads (Section 6)
+- move: Text read in place of tables
+  assumes: The text describes the estimates
+  used_by: Chattopadhyay & Duflo (Table VI); Duflo & Topalova; Beaman et al.; Bose & Das
+  fragile: Coders found text that contradicts the paper's own tables in each
+- move: Working papers cited for their findings
+  assumes: The finding survives to publication
+  used_by: Citing literature (Section 6)
+  fragile: Gajwani & Zhang and Bose & Das reversed headline findings between versions

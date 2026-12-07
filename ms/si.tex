@@ -1,0 +1,107 @@
+\section{Literature Review}
+
+\input{tabs/02_table_literature_summary}
+\clearpage
+\newpage
+\section{Preferences of Men and Women}
+
+Table~\ref{tab:what-women-want} records, for each study of local government in rural India, which public goods it treats as relatively more important to women (\texttt{F}) or to men (\texttt{M}). The studies measure ``what women want'' in very different ways, and the codes are only as good as the measure behind them. We group the studies by measure.
+
+\paragraph{Issues raised in meetings or to the president.} \citet{chattopadhyay2004women} classify goods by how often women and men raise them in village meetings or in requests to the president. Their test is whether the overall distribution of men's and women's issues differs: ``A chi-square test rejects the hypothesis that the distributions of men's and women's complaints are the same (at less than 1\% in West Bengal, and 9\% in Rajasthan)'' (p.~1429). No test is done issue by issue, so an \texttt{F} or \texttt{M} in their rows reflects the direction of an untested gap, which can be a few percentage points. The data come from one district in each state, and ``The data for men in West Bengal comes from a subsample of 48 villages'' (Table~4 notes, p.~1430). \citet{beaman2011political} measure the ``female friendliness'' of an issue as the share of words on it spoken by women in gram sabha transcripts (Table~A-4, p.~189). We code issues above the median share as women's issues (water .163, public works .163, health .151) and those below as men's (school .122); again there is no test.
+
+These measures depend on who speaks, and men do most of the speaking. In gram sabha transcripts from South India, ``Men appear to dominate, taking up 81 percent of the discussions'' \citep[p.~14]{ban2008deliberation}. Counts of issues by speaker therefore mix what people want with who gets to talk, and they are not normalized for how much each group speaks.
+
+\paragraph{Surveys of villagers.} When preferences are asked directly, gender gaps are smaller and often absent. \citet{ban2008tokenism} find that women give higher priority to drinking water and sanitation in participatory village appraisals, but in their household survey, ``When we control for village fixed effects, however, no differences remain'' (p.~513). \citet{gajwani2015gender} report that ``we cannot reject the null hypothesis that men's and women's preferences are drawn from the same distribution'' (p.~250); the only significant item-level difference is veterinary services. \citet{raabe2009effects} find that ``Male and female household respondents do not significantly differ in the importance assigned to almost all sampled services,'' the exception being health facilities (p.~41); we code their ``drainage facility'' item as sanitation. \citet{das2015townhall} uses the 2006 Rural Economic and Demographic Survey, coding each public good 1 if a respondent names it among their top three; the gaps are significant and modest, 3 to 8 percentage points in household fixed-effects specifications. \citet{cassan2021identities} use the same survey to estimate preferences district by district and describe ``certain tendencies,'' such as men having ``a more pronounced preference for water and roads than women'' (p.~4), without a test.
+
+\paragraph{Other measures.} \citet{pakhtigian2024social} elicit willingness to pay for sanitation in an incentivized public-goods game and find higher contributions in women-only groups. \citet{deininger2011does} measure stated willingness to contribute to a matched fund, grouping 14 goods into broad categories, one of which is ``water, schools, health, and sanitation'' (p.~11).
+
+\paragraph{Supporting studies.} The last five rows come from studies that do not measure preferences by gender but treat certain domains as women's issues. \citet{bose2018political} examine projects ``that directly benefit women, such as water control and harvesting'' (p.~203); an earlier draft names ``rural drinking water, sanitation and water bodies.'' \citet{chaturvedi2025gender} measure the gender gap in toilet use, which is larger among Muslims than Hindus, and treat toilets as a women's issue where that gap is larger. \citet{bhalotra2014health} study child health on the grounds, drawn from the household-economics literature, that women invest more in children (p.~165, n.~1). \citet{rajaraman2012public} study water spending without surveying households.
+
+Taken together, most \texttt{F} and \texttt{M} codes rest on descriptive or untested gaps, and studies that test for differences in surveys of villagers mostly do not find them. Table~\ref{tab:what-women-want} is therefore best read as a map of where the literature \emph{claims} a gender gap in priorities.
+
+\input{tabs/01_table_what_women_want}
+\clearpage
+\newpage
+\section{Are GP Reservations for Women Random?}
+
+The bivariate distribution of 2005 and 2010 reservations for women in Rajasthan look as expected under independent random assignment. The corresponding test for Uttar Pradesh shows larger and statistically significant departures from the expected bivariate distribution.
+
+\input{tabs/rand_or_not_2010_on_2005_raj}
+\input{tabs/rand_or_not_2010_on_2005_up}
+
+\clearpage
+\newpage
+
+
+\clearpage
+\newpage
+\section{Robustness Checks}
+\label{si:robustness}
+
+
+
+Results are substantively unchanged when we include district fixed effects, allow for interactions between reservations from different years, consider reservations only in GPs reserved for Scheduled Tribes, examine a longer range of reservation years, or estimate the effects of the cumulative number of reservations.
+
+\input{tabs/mnrega_raj_05_10_main_fe}
+\input{tabs/mnrega_raj_05_10_main_interaction}
+\input{tabs/mnrega_raj_05_10_main_phase_1_2}
+\input{tabs/mnrega_raj_05_10_main_st}
+\input{tabs/mnrega_raj_05_20_main_additive}
+\input{tabs/mnrega_raj_05_20_main_dosage}
+\clearpage
+
+\section{Effect of One Reservation by Election Year}
+\input{tabs/mnrega_raj_10_main}
+\input{tabs/mnrega_raj_15_main}
+\input{tabs/mnrega_raj_20_main}
+
+\clearpage
+\section{Additional Outcomes}
+
+MNREGA outcomes may be measured in many alternative ways, but the results seem to be unchanged substantively when we use either the number of completed projects, the number of ongoing projects, or corresponding expenditures.
+\label{si:addl_outcomes}
+\input{tabs/mnrega_raj_05_10_main_ongoing}
+\input{tabs/mnrega_raj_05_10_main_comp_expenditure}
+\input{tabs/shrug_raj_05_10_schemes}
+
+\clearpage
+\newpage
+\section{Uttar Pradesh}
+\label{si:up_res}
+\input{tabs/balance_table_up}
+\input{tabs/mnrega_up_05_10_main}
+\input{tabs/mnrega_up_05_10_main_bd_districts}
+\input{tabs/mnrega_up_05_10_main_compliers}
+\input{tabs/shrug_up_05_10_children}
+\input{tabs/shrug_up_05_10_schooling}
+\input{tabs/shrug_up_05_10_health}
+\input{tabs/shrug_up_05_10_other}
+\input{tabs/shrug_up_05_10_schemes}
+\input{tabs/mnrega_up_05_10_main_bose}
+\input{tabs/mnrega_up_05_10_main_bose_phase_1_2_bd}
+
+\clearpage
+\newpage
+\section{Assessing the Relationship between Caste Reservations and the Number of MNREGA Projects in Rajasthan}
+\label{si:caste_raj}
+To check whether MNREGA allocations reflect substantive realities, we regress the variables we use for our main table on the caste reservation status of the panchayat. The proportion of significant coefficients increases from 0.02 (when we use women's reservations as an explanatory variable) to 0.28 (when we use caste). Most of the change is concentrated among ST; we do not attach a causal interpretation here (ST seats being non-random) but find it consistent with the idea that MNREGA is allocated differently in poorer GPs.
+
+\input{tabs/mnrega_caste_raj_05_10_main}
+%\input{tabs/shrug_caste_raj_05_10_health}
+
+\clearpage
+\newpage
+\section{Over Time Correlation in MNREGA Projects By Area}
+\label{si:overtime_corr_mnrega}
+Another way to assess the reliability of MNREGA allocations is to examine whether MNREGA allocations are consistent over time, using outcome measures from Table~\ref{main_mnrega}. There is a substantial overtime correlation in the number of ongoing projects ($r = 0.50-0.71$). When one splits the data by spending domain, the correlations remain substantial for major areas of focus: connectivity, water conservation, and projects to do traditional water. The total number of sanitation projects has very little correlation.   
+\input{tabs/mnrega_corr_over_time}
+\clearpage
+\newpage
+\section{Do Women's Reservations Explain Performance on Audits?}
+\label{si:audit_raj}
+
+Finally, we consider the audit reports that revisit recorded MNREGA expenditures in selected villages.  These public reports are conducted by named auditors using a standardized audit protocol.  We see no evidence that women's reservations affect the auditors' findings, implying that data quality does not differ by reservation status.
+
+\input{tabs/mnrega_raj_05_20_audit}
+
+\input{tabs/mnrega_audit_raj_05_10_main}

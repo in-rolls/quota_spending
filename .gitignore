@@ -26,3 +26,10 @@ review/*.fls
 review/*.out
 # Python bytecode
 __pycache__/
+
+# Raw MNREGA dumps archived on Dataverse (see DATAVERSE.md)
+data/mnrega/r1/*.csv.gz
+data/mnrega/r3/*.csv.gz
+data/mnrega/r5/*.csv.gz
+data/mnrega/r6/*.csv.gz
+output/reds/

@@ -1,0 +1,28 @@
+# Analytic choices for the meta-analysis (meta.R), kept out of code so they can
+# be read and disputed in one place.
+
+# Outcomes where a higher value means less provision; flipped so that a
+# positive estimate always means more of the good.
+reverse_coded:
+  - {key: gajwaniZhang2015, outcome_pattern: distance}
+  - {key: deiningerJinNagarajan2012, outcome_pattern: teacher days absent}
+  - {key: raabeSekherBirner2009, outcome_pattern: insufficient}
+
+# Coded for the note but outside the pooled question (reservation of GP heads
+# and GP-level provision).
+out_of_scope:
+  - {key: bhalotraClotsFigueras2014, reason: "state legislators elected in close races, not GP reservation"}
+  - {key: pakhtigianPattanayak2024, reason: "lab-in-field game; no reservation"}
+  - {key: brownMitraSingh2025, reason: "estimates are interactions with groundwater depth, not average effects"}
+
+# The literature's working classification, as used by studies that assume
+# rather than measure preferences. Schools are coded both ways across studies
+# (M in CD, F in Beaman et al.) and are left out.
+consensus_codes:
+  - {outcome_family: drinking_water, code: F}
+  - {outcome_family: sanitation, code: F}
+  - {outcome_family: health, code: F}
+  - {outcome_family: roads, code: M}
+  - {outcome_family: irrigation, code: M}
+
+provision_families: [drinking_water, roads, schools, sanitation, health, irrigation]

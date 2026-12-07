@@ -1,0 +1,27 @@
+# The positive claims the literature makes, what each predicts, and the
+# evidence. Placeholders in braces are filled from the analysis (tables.R).
+- id: C1
+  claim: Women leaders provide more of everything
+  predicts: Positive average effect across goods
+  evidence: "Pooled across {c1_k} estimates from {c1_studies} studies, r = {c1_ci}; no outcome family differs from the others (moderator p = {c1_mod_p})."
+  verdict: Not supported
+- id: C2
+  claim: Women leaders provide what women want
+  predicts: Positive effects on goods women prefer, negative on goods men prefer
+  evidence: "Outside CD, {c2_share} of effects have the predicted sign under the literature's consensus coding; {c2_sig_for} are significant in the predicted direction and {c2_sig_against} against it; pooled aligned r = {c2_ci}. Using each study's own codes (excluding CD): {c2_own_k} estimates, r = {c2_own_ci}."
+  verdict: Not supported outside CD
+- id: C3
+  claim: "Women leaders' own priorities match women citizens'"
+  predicts: "Leaders' stated priorities track women's, not men's"
+  evidence: "Inferred, not measured: CD conclude it because C2 holds while C4 fails. In the studies reviewed here, leaders' own priorities are not measured and set against citizens'."
+  verdict: Untested
+- id: C4
+  claim: "Women leaders respond more to women's demands"
+  predicts: Reservation raises responsiveness to issues women raise
+  evidence: "CD report no effect, but their Rajasthan interaction is significant (-0.37, SE 0.169, Table VI). Beaman et al. find women leaders respond to women's voiced needs (0.560, SE 0.195)."
+  verdict: Contested
+- id: C5
+  claim: Provision follows the local gender gap
+  predicts: Reservation x local gap interaction
+  evidence: "Positive interactions in CD (Table VI), Cassan and Vandewalle (loses significance when the own village is left out of the gap), Chaturvedi et al. (by Muslim share). Every moderator is observed, not assigned."
+  verdict: Suggestive; moderators not random

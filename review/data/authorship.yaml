@@ -1,0 +1,11 @@
+# Studies whose authors overlap with Chattopadhyay & Duflo (2004), or that use
+# CD's own data. Used by replication_census.R.
+- key: chattopadhyayDuflo2004
+  overlaps_cd_authors: true
+  uses_cd_data: true
+- key: dufloTopolova2004
+  overlaps_cd_authors: true
+  uses_cd_data: false
+- key: beamanEtAl2011
+  overlaps_cd_authors: true
+  uses_cd_data: true
