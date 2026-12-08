@@ -131,3 +131,26 @@ split_r6_cells <- function(cdf) {
      }
      cdf
 }
+
+# Aggregate annual MNREGA outcome columns across named year windows.
+MNREGA_OUTCOME_BASES <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad", "drinking_water")
+MNREGA_COMPONENTS    <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
+MNREGA_COLUMN_GROUPS <- as.vector(outer(MNREGA_OUTCOME_BASES, MNREGA_COMPONENTS, paste, sep = "_"))
+MNREGA_MAIN_FIVE     <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad")
+
+add_mnrega_period_totals <- function(df, windows, column_groups = MNREGA_COLUMN_GROUPS) {
+  for (suffix in names(windows)) {
+    year_regex <- windows[[suffix]]
+    totals <- purrr::map_dfc(
+      purrr::set_names(column_groups, paste0(column_groups, "_", suffix)),
+      \(grp) rowSums(dplyr::select(df, dplyr::matches(paste0(grp, "_", year_regex))), na.rm = TRUE)
+    )
+    df <- dplyr::bind_cols(df, totals)
+  }
+  df
+}
+
+fit_mnrega_models <- function(data, outcomes, rhs) {
+  purrr::set_names(outcomes) |>
+    purrr::map(\(y) lm(as.formula(paste(y, "~", rhs)), data = data))
+}

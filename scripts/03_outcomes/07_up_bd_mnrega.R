@@ -1,137 +1,117 @@
-# Load libs
+# Effects of women's reservations on MNREGA demand for work and women's
+# employment (Bose & Das outcomes), Uttar Pradesh, 2011--2014.
+#
+# Outputs:
+#   - tabs/mnrega_up_05_10_main_bose.tex
+#   - tabs/mnrega_up_05_10_main_bose_phase_1_2_bd.tex
+
+library(arrow)
+library(cli)
+library(dplyr)
 library(here)
 library(purrr)
-library(arrow)
-library(readr)
-library(estimatr)
 library(stargazer)
-library(dplyr)
-library(broom)
-library(ggthemes)
 
-# Source utils
 source(here("scripts/lib/utils.R"))
+source(here("scripts/lib/mnrega.R"))
 
-# Load dat
-mnrega_elex_up_05_10 <- read_parquet(here("data/up/mnrega_elex_up_05_10.parquet"))
+cli_h1("Uttar Pradesh MNREGA Bose & Das outcomes (2011--2014)")
 
-mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 |> 
-     mutate(female_res_2005 = grepl("Female", gp_res_status_fin_eng_2005),
-            female_res_2010 = grepl("Female", gp_res_status_fin_eng_2010)
-     )
+# ---------------------------------------------------------------------------
+# 1. Load data and aggregate 2011--2014 outcomes
+# ---------------------------------------------------------------------------
 
-# Outcomes
-bases <- c("total", "connectivity", "sanitation", "water_conserve", "water_trad", "drinking_water")
-components <- c("comp_project", "comp_expenditure", "ongoing_project", "ongoing_expenditure")
-column_groups <- as.vector(outer(bases, components, paste, sep = "_"))
-column_groups_append <- c(column_groups, c("number_of_jobcards_issued", 
-                                           "registered_workers_total_workers",
-                                           "registered_workers_women"))
+bd_outcomes <- c(
+  "number_of_jobcards_issued",
+  "registered_workers_total_workers",
+  "registered_workers_women"
+)
 
-mnrega_elex_up_05_10 <- mnrega_elex_up_05_10 |>
-     mutate(
-          map_dfc(set_names(column_groups_append, paste0(column_groups_append, "_tot_11_14")), 
-                  ~ {
-                       col_pattern <- paste0(.x, "_201[1-4]$")
-                       new_col <- rowSums(select(mnrega_elex_up_05_10, matches(col_pattern)), na.rm = TRUE)
-                       return(new_col)
-                  })
-     )
+mnrega_up <- read_parquet(here("data/up/mnrega_elex_up_05_10.parquet")) |>
+  mutate(
+    female_res_2005 = grepl("Female", gp_res_status_fin_eng_2005),
+    female_res_2010 = grepl("Female", gp_res_status_fin_eng_2010)
+  ) |>
+  add_mnrega_period_totals(
+    windows       = list(tot_11_14 = "201[1-4]$"),
+    column_groups = bd_outcomes
+  )
 
-# Model Names
-model_names <- paste0("lm_", column_groups_append)
-mod_cols <- paste0(column_groups_append, "_tot_11_14")
+cli_inform("Loaded {format(nrow(mnrega_up), big.mark = ',')} Uttar Pradesh GPs")
 
-# Apply the model fitting function across all specified column groups
-models <- set_names(mod_cols, mod_cols) |> 
-     map(~ lm(as.formula(paste(.x, "~ female_res_2005 + female_res_2010")), data = mnrega_elex_up_05_10))
+# ---------------------------------------------------------------------------
+# 2. All-UP level and log(+1) specifications
+# ---------------------------------------------------------------------------
 
-# Tidy and Glance
-map(models, tidy)
-map(models, glance)
+mod_cols <- paste0(bd_outcomes, "_tot_11_14")
+rhs      <- "female_res_2005 + female_res_2010"
 
-# Number of projects
-# All Rural Roads Sanitation Water Conservation Traditional Water
-selected_model_names <- paste0(c("number_of_jobcards_issued", 
-                                 "registered_workers_total_workers",
-                                 "registered_workers_women"), "_tot_11_14")
+fit_log_bd <- function(df) {
+  set_names(mod_cols) |>
+    map(\(y) lm(as.formula(paste("log(", y, "+ 1) ~", rhs)), data = df))
+}
 
-# Filter clean_models to only include the specified models
-selected_models <- models[names(models) %in% selected_model_names]
+level_models <- fit_mnrega_models(mnrega_up, mod_cols, rhs)
+log_models   <- fit_log_bd(mnrega_up)
 
-# Get the logged DV
-models <- set_names(mod_cols, mod_cols) |> 
-     map(~ {
-          # Fit the linear model with the log-transformed dependent variable
-          lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
-             data = mnrega_elex_up_05_10)
-     })
-
-# Tidy and Glance/Editor view
-model_tidies  <- map(models, tidy)
-model_glances <- map(models, glance)
-
-# B/D Outcomes
-selected_log_model_names <- paste0(c("number_of_jobcards_issued", 
-                                     "registered_workers_total_workers",
-                                     "registered_workers_women"), "_tot_11_14")
-
-selected_log_models <- models[names(models) %in% selected_log_model_names]
-
-custom_stargazer(list(selected_models, selected_log_models),
-          title = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011--2014 (UP)",
-          covariate.labels = c("2005", "2010", "Constant"),
-          column.labels = c("Tot. Jobcards", "Reg. Workers", "Reg. Women",
-                            "Log Tot. Jobcards", "Log Reg. Workers", "Log Reg. Women"),
-          add.lines = list(c("Covariates", rep("No", 6))),
-          label = "mnrega_main_up",
-          notes = paste(cons_term, "The outcomes are from administrative data for MNREGA for years 2011--2014. The outcomes are: 
+custom_stargazer(
+  list(level_models, log_models),
+  title            = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011--2014 (UP)",
+  covariate.labels = c("2005", "2010", "Constant"),
+  column.labels    = c(
+    "Tot. Jobcards", "Reg. Workers", "Reg. Women",
+    "Log Tot. Jobcards", "Log Reg. Workers", "Log Reg. Women"
+  ),
+  add.lines        = list(c("Covariates", rep("No", 6))),
+  label            = "mnrega_main_up",
+  notes            = paste(
+    cons_term,
+    "The outcomes are from administrative data for MNREGA for years 2011--2014. The outcomes are: 
                      (i) The number of Jobcards; 
                      (ii) The number of registered workers;
-                     (iii) The number of registered workers who are women."),
-          out = "tabs/mnrega_up_05_10_main_bose.tex",
-          float.env = "sidewaystable")
+                     (iii) The number of registered workers who are women."
+  ),
+  out              = "tabs/mnrega_up_05_10_main_bose.tex",
+  float.env        = "sidewaystable"
+)
 
-# Limit to BD Phase 1 districts
-p1_bd <- mnrega_elex_up_05_10 |>
-          filter(phase_1_bose_2005 == 1)
-p2_bd <- mnrega_elex_up_05_10 |>
-     filter(phase_2_bose_2005 == 1)
+# ---------------------------------------------------------------------------
+# 3. Bose & Das Phase 1 and Phase 2 district subsamples
+# ---------------------------------------------------------------------------
 
-p1_models <- set_names(mod_cols, mod_cols) |> 
-     map(~ {
-          # Fit the linear model with the log-transformed dependent variable
-          lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
-             data = p1_bd)
-     })
+p1_bd <- filter(mnrega_up, phase_1_bose_2005 == 1)
+p2_bd <- filter(mnrega_up, phase_2_bose_2005 == 1)
 
-map(p1_models, tidy)
-map(p1_models, glance)
+cli_inform(
+  "Phase 1: {format(nrow(p1_bd), big.mark = ',')} GPs | Phase 2: {format(nrow(p2_bd), big.mark = ',')} GPs"
+)
 
-selected_p1_models <- p1_models[names(p1_models) %in% selected_log_model_names]
+p1_models <- fit_log_bd(p1_bd)
+p2_models <- fit_log_bd(p2_bd)
 
-p2_models <-  set_names(mod_cols, mod_cols) |> 
-     map(~ {
-          # Fit the linear model with the log-transformed dependent variable
-          lm(as.formula(paste("log(", .x, "+ 1) ~ female_res_2005 + female_res_2010")), 
-             data = p2_bd)
-     })
-
-selected_p2_models <- p2_models[names(p2_models) %in% selected_log_model_names]
-
-custom_stargazer(selected_p1_models, selected_p2_models,
-          title = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011-2014;
+custom_stargazer(
+  p1_models,
+  p2_models,
+  title            = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011-2014;
           Phase 1 and 2, Bose and Das Districts (UP)",
-          covariate.labels = c("2005", "2010", "Constant"),
-          column.labels = c("Ph. 1 Jobcards", "Ph. 1 Workers", "Ph. 1 Women",
-                            "Ph. 2 Jobcards", "Ph. 2 Workers", "Ph. 2 Women"),
-          add.lines = list(c("Covariates", rep("No", 6))),
-          label = "mnrega_main_up_bd",
-          digits = 2,
-          notes = paste(cons_term, "The outcomes are from administrative data for MNREGA for years 2011--2014. 
+  covariate.labels = c("2005", "2010", "Constant"),
+  column.labels    = c(
+    "Ph. 1 Jobcards", "Ph. 1 Workers", "Ph. 1 Women",
+    "Ph. 2 Jobcards", "Ph. 2 Workers", "Ph. 2 Women"
+  ),
+  add.lines        = list(c("Covariates", rep("No", 6))),
+  label            = "mnrega_main_up_bd",
+  digits           = 2,
+  notes            = paste(
+    cons_term,
+    "The outcomes are from administrative data for MNREGA for years 2011--2014. 
                      Phase 1 and 2 refer to the districts covered in the respective phases of MNREGA. The outcomes are: 
                      (i) The number of Jobcards; 
                      (ii) The number of registered workers;
-                     (iii) The number of registered workers who are women."),
-          out = "tabs/mnrega_up_05_10_main_bose_phase_1_2_bd.tex",
-          float.env = "sidewaystable")
+                     (iii) The number of registered workers who are women."
+  ),
+  out              = "tabs/mnrega_up_05_10_main_bose_phase_1_2_bd.tex",
+  float.env        = "sidewaystable"
+)
+
+cli_alert_success("Wrote UP Bose & Das tables")

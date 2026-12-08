@@ -1,71 +1,59 @@
-# Load libs.
-library(readr)
+# 06a_raj_elex_analysis.R
+# Tests whether 2005 women's reservation predicts 2010 women's reservation in
+# Rajasthan (all GPs, with district FE, Phase 1 & 2 districts, and within-district
+# significance count).
+#
+# Output: tabs/rand_or_not_2010_on_2005_raj.tex
+
 library(arrow)
-library(tidyverse)
-library(stringi)
-library(kableExtra)
-library(here)
-library(purrr)
-library(broom)
+library(dplyr)
 library(stargazer)
+library(cli)
+library(here)
 
-# Load dat
-mnrega_elex_raj_05_10 <- read_parquet(here("data/raj/mnrega_elex_raj_05_10.parquet"))
-mnrega_elex_raj_05_20 <- read_parquet(here("data/raj/mnrega_elex_raj_05_20.parquet"))
+source(here("scripts/lib/utils.R"))
 
-# Random or not
-#------------------
-with(mnrega_elex_raj_05_10, summary(lm(female_res_2010 ~ female_res_2005)))
-with(mnrega_elex_raj_05_10, chisq.test(table(female_res_2005, female_res_2010)))
+# 1. Load linked Rajasthan 2005-2010 MNREGA panel ------------------------------
 
-# Phase 1/2/1 and 2
-with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$phase_1 == 1, ], chisq.test(table(female_res_2005, female_res_2010)))
-with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$phase_2 == 1, ], chisq.test(table(female_res_2005, female_res_2010)))
-with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$phase_1 == 1 | mnrega_elex_raj_05_10$phase_2 == 1, ], chisq.test(table(female_res_2005, female_res_2010)))
+cli_h1("Rajasthan 2005 -> 2010 reservation independence check")
 
-# Output Table
-rand_or_not    <- with(mnrega_elex_raj_05_10, lm(female_res_2010 ~ female_res_2005))
-rand_or_not_p1 <- with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$phase_1 == 1  | mnrega_elex_raj_05_10$phase_2 == 1, ], lm(female_res_2010 ~ female_res_2005))
-rand_or_not_fe <- with(mnrega_elex_raj_05_10, lm(female_res_2010 ~ female_res_2005 + as.factor(dist_name_new_2010)))
+raj_05_10 <- read_parquet(here("data/raj/mnrega_elex_raj_05_10.parquet"))
 
-## Run within district regressions and calculate sig. p-values
+# 2. Fit pooled, district-FE, and Phase 1 & 2 regressions ----------------------
 
-get_p_value <- function(df) {
-     model <- lm(female_res_2010 ~ female_res_2005, data = df)
-     p_value <- summary(model)$coefficients["female_res_2005", "Pr(>|t|)"]
-     return(p_value)
-}
+rand_or_not    <- lm(female_res_2010 ~ female_res_2005, data = raj_05_10)
+rand_or_not_fe <- lm(female_res_2010 ~ female_res_2005 + as.factor(dist_name_new_2010), data = raj_05_10)
+rand_or_not_p1 <- lm(
+  female_res_2010 ~ female_res_2005,
+  data = filter(raj_05_10, phase_1 == 1 | phase_2 == 1)
+)
 
-p_values <- mnrega_elex_raj_05_10 |>
-     group_by(dist_name_new_2010) |>
-     summarize(p_value = get_p_value(pick(everything()))) |>
-     ungroup()
+within_district_p <- raj_05_10 |>
+  summarise(
+    p_value = summary(lm(female_res_2010 ~ female_res_2005))$coefficients["female_res_2005", "Pr(>|t|)"],
+    .by     = dist_name_new_2010
+  )
+n_sig <- sum(within_district_p$p_value < 0.05, na.rm = TRUE)
 
-count_below_threshold <- p_values |>
-     summarize(count = sum(p_value < 0.05))
+cli_inform(
+  "Rajasthan: N = {format(nrow(raj_05_10), big.mark = ',')} | coef = {sprintf('%.3f', coef(rand_or_not)[['female_res_2005']])} | {n_sig}/{nrow(within_district_p)} districts have p < 0.05"
+)
 
-custom_stargazer(list(rand_or_not, rand_or_not_fe, rand_or_not_p1),
-          title = "Predicting 2010 GP Reservation Status Using the 2005 Reservation Status in Rajasthan.",
-          covariate.labels = c("2005", "Constant"),
-          column.labels = c("All", "With District FE", "Phase 1 and 2"),
-          omit = "as\\.factor\\(dist_name_new_2010\\)",
-          add.lines = list(c("District FE", "No", "Yes", "No")),
-          label = "rand_or_no_raj",
-          digits = 2,
-          notes = c("Statistical significance symbols for the constant terms are suppressed.
+# 3. Export LaTeX table --------------------------------------------------------
+
+custom_stargazer(
+  list(rand_or_not, rand_or_not_fe, rand_or_not_p1),
+  title            = "Predicting 2010 GP Reservation Status Using the 2005 Reservation Status in Rajasthan.",
+  covariate.labels = c("2005", "Constant"),
+  column.labels    = c("All", "With District FE", "Phase 1 and 2"),
+  omit             = "as\\.factor\\(dist_name_new_2010\\)",
+  add.lines        = list(c("District FE", "No", "Yes", "No")),
+  label            = "rand_or_no_raj",
+  digits           = 2,
+  notes            = c("Statistical significance symbols for the constant terms are suppressed.
                      Phase 1 and 2 limits regression to districts covered in the first two phases of MNREGA.
                      Within district regressions yield 1 significant coefficient which is what we expect by chance."),
-          out = here("tabs/rand_or_not_2010_on_2005_raj.tex"))
+  out              = here("tabs/rand_or_not_2010_on_2005_raj.tex")
+)
 
-## Effect of Reservation on Women Being Elected When Seat is Unreserved
-elect_05_10    <- with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$female_res_2010 == 0, ], lm(I(sex_2010 == 'F')~ female_res_2005))
-elect_05_10_phase_1_2 <- with(mnrega_elex_raj_05_10[mnrega_elex_raj_05_10$female_res_2010 == 0 & (mnrega_elex_raj_05_10$phase_1 == 1  | mnrega_elex_raj_05_10$phase_2 == 1), ], lm(I(sex_2010 == 'F') ~ female_res_2005))
-elect_05_20 <- with(mnrega_elex_raj_05_20[mnrega_elex_raj_05_20$female_res_2015 == 0, ], lm(sex_2015 ~ female_res_2005 + female_res_2010))
-
-custom_stargazer(list(elect_05_10, elect_05_20),
-                 title = "Effect of Reserving GP For Women on the Probability of Women Being Elected.",
-                 covariate.labels = c("2005", "2010", "Constant"),
-                 column.labels = c("2010", "2015"),
-                 label = "unreserved_women",
-                 notes = "",
-                 out = here("tabs/elect_woman_unreserved_raj.tex"))
+cli_alert_success("Wrote {.path tabs/rand_or_not_2010_on_2005_raj.tex}")
