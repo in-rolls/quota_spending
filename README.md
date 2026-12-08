@@ -12,12 +12,12 @@
 
 ### UP compliance and CDM appendix tables
 
-Run `Rscript scripts/07b_up_main_mnrega_outcomes.R` for the
+Run `Rscript scripts/03_outcomes/03_up_main_mnrega.R` for the
 reservation regressions and `tabs/up_reservation_compliance.tex`. Compliance
 is the recorded female-winner percentage among reserved GPs with known winner
 sex in the linked MNREGA sample; missing sex is reported separately.
 
-Run `Rscript scripts/07d_up_cdm_fuzzy_rd.R` for
+Run `Rscript scripts/03_outcomes/05_up_cdm_fuzzy_rd.R` for
 `tabs/mnrega_up_cdm_fuzzy_rd.tex` and full-precision estimates in
 `output/cdm_mnrega_fuzzy_rd.csv`. This reproduces Table C15 of Chaturvedi,
 Das and Mahajan (September 2023), *When Do Gender Quotas Change Policy? Evidence
@@ -30,12 +30,12 @@ errors matching the source code. The tables use `knitr` and `kableExtra`.
 The source merge retains `runningvar2_norm_std` from `SBM_panel.dta`; the GP
 file contains a different version. The cache stores the panel version as
 `running_variable_cdm` for `07d`, alongside the GP version used by `07c`.
-Rebuild the cache with `Rscript scripts/06c_prepare_cdm.R`, setting
+Rebuild the cache with `Rscript scripts/01_data/06c_prepare_cdm.R`, setting
 `CDM_DATA_DIR` to the directory containing `SBM_panel.dta` and
 `final election caste sbm.dta` (default: `../tolet/data`). The extract is shared
 by both analyses; running the tables does not require the source files.
 
-`07c_up_cdm_mnrega_spending.R` supplies separate unadjusted, district-adjusted,
+`scripts/03_outcomes/04_up_cdm_spending.R` supplies separate unadjusted, district-adjusted,
 and local common-slope OLS associations; these are not the source paper's fuzzy
 RD. The main tables assume an absent spending category means zero expenditure
 when both total-expenditure components are recorded for that GP-year. Both category
@@ -64,7 +64,7 @@ results are in `cdm_mnrega_local_ols.csv` and `cdm_mnrega_ols.csv` under `output
 
 ### Linkage and validation
 
-`scripts/04_lgd_shrug_elex_join.R` links the Rajasthan and Uttar Pradesh
+`scripts/01_data/04_lgd_shrug_elex_join.R` links the Rajasthan and Uttar Pradesh
 reservation histories prepared by `02a` and `02b` to outcome geography.
 
 Each row in `data/{raj,up}/shrug_lgd_{raj,up}_elex_05_10.parquet` is one unique
@@ -136,8 +136,8 @@ To rebuild the linkage with the cached sources listed in `data/manifest.yaml`,
 run from the repository root:
 
 ```sh
-Rscript scripts/04_lgd_shrug_elex_join.R
-Rscript scripts/validate_linkage.R a8f5cca
+Rscript scripts/01_data/04_lgd_shrug_elex_join.R
+Rscript tests/testthat/test-linkage.R a8f5cca
 ```
 
 The validation script uses `testthat` (install it with

@@ -1,0 +1,143 @@
+# Long-term Mission Antyodaya (+ SECC) outcomes for Rajasthan and Uttar Pradesh.
+# Replaces scripts 09a-13b with a single declarative table specification.
+
+library(arrow)
+library(dplyr)
+library(here)
+library(purrr)
+library(readr)
+library(stargazer)
+
+source(here("scripts/lib/utils.R"))
+source(here("scripts/lib/antyodaya.R"))
+
+children_var <- list(
+  "total_childs_aged_0_to_3_years_i" = "Immunized",
+  "total_underweight_child_age_unde" = "Underweight",
+  "no_of_children_not_attending_sch" = "Truant",
+  "total_childs_aged_0_to_3_years_r" = "Anganwadi",
+  "total_minority_children_getting_" = "SC/ST"
+)
+
+school_var <- list(
+  "availability_of_primary_school" = "Primary School",
+  "availability_of_middle_school" = "Middle School",
+  "total_primary_school_students" = "Tot. Pri. School Students",
+  "availability_of_mid_day_meal_sch" = "Mid-day Meal"
+)
+
+health_var <- list(
+  "phc" = "Primary Health Ctr.",
+  "chc" = "Community Health Ctr.",
+  "availability_of_mother_child_hea" = "Maternal Health Ctr.",
+  "total_anemic_pregnant_women" = "Anemic Preg. Women",
+  "total_childs_categorized_non_stu" = "Non-Stunted Children"
+)
+
+other_var <- list(
+  "total_female_child_age_bw_0_6" = "Female Children",
+  "total_hhd_having_bpl_cards" = "BPL Cards",
+  "total_no_of_eligible_beneficiari" = "Maternity Benefit",
+  "wall_mat_solid_share" = "Solid Wall",
+  "roof_mat_solid_share" = "Solid Roof"
+)
+
+schemes_var <- list(
+  "total_hhd_having_bpl_cards" = "BPL",
+  "total_hhd_registered_under_pmjay" = "PMJAY",
+  "total_hhd_availing_pension_under" = "NSAP",
+  "total_hhd_availing_pmuy_benefits" = "PMUY",
+  "total_hhd_having_pmsbhgy_benefit" = "Saubhagya",
+  "total_no_of_eligible_beneficiari" = "PMMVY",
+  "total_hhd_have_got_pmay_house" = "PMAY",
+  "total_hhd_availing_pmjdy_bank_ac" = "PMJD"
+)
+
+housing_vars <- c("wall_mat_solid_share", "roof_mat_solid_share")
+
+for (state in c("raj", "up")) {
+  suffix <- if (state == "up") " (UP)" else ""
+
+  run_antyodaya_table(
+    state = state, vars = children_var,
+    title = paste0("Effects of Reservations on Long-term Outcomes Concerning Children", suffix),
+    label = paste0(state, "_shrug_children_05_10"),
+    notes = "The outcomes are from the Mission Antyodaya Survey from 2019.
+                   The village level outcomes have been aggregated to a GP level. The outcomes are:
+                    (i) Immunized: The number of 0--3 year old children who are immunized;
+                    (ii) Underweight: The number of underweight children under 6;
+                    (iii) Truant: The number of children not attending school;
+                    (iv) Anganwadi: The number of children under 6 registered in child care centers;
+                    (v) SC/ST: The number of SC/ST/OBC/minority children receiving school subsidies.",
+    out = paste0("tabs/shrug_", state, "_05_10_children.tex")
+  )
+
+  run_antyodaya_table(
+    state = state, vars = school_var,
+    title = paste0("Effects of Reservations on Long-term Outcomes Concerning Schooling", suffix),
+    label = paste0(state, "_shrug_schooling_05_10"),
+    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019.
+                     The village level outcomes have been aggregated to a GP level.
+                     The outcomes are:
+                         (i) Primary School: Is there a primary school?
+                         (ii) Middle School: Is there a middle school?
+                         (iii) Tot. Pri. School Students: The number of students enrolled in primary schools per 1000 people;
+                         (iv) Mid-day Meal: Is there is a mid-day meal facility for students in school?",
+    out = paste0("tabs/shrug_", state, "_05_10_schooling.tex")
+  )
+
+  run_antyodaya_table(
+    state = state, vars = health_var,
+    title = if (state == "raj") {
+      "Effects of Reservations on Long-term Outcomes Concerning Health"
+    } else {
+      "Effects of Reservations on Long-term Health Related Outcomes (UP)"
+    },
+    label = paste0(state, "_shrug_health_05_10"),
+    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated to a GP level. The outcomes are:
+                    (i) Primary Health Ctr.: Is there a primary health center?;
+                    (ii) Community Health Ctr.: Is there a community health center?;
+                    (iii) Maternal Health Ctr.: Is there a maternal health facility?;
+                    (iv) Anemic Preg. Women: The number of anemic pregnant women;
+                    (v) Non-Stunted Children: The number of children categorized as non-stunted as per ICDS.",
+    out = paste0("tabs/shrug_", state, "_05_10_health.tex"),
+    float.env = "sidewaystable"
+  )
+
+  run_antyodaya_table(
+    state = state, vars = other_var,
+    secc_weighted_vars = housing_vars,
+    digits = 3,
+    title = paste0("Effects of Reservations on Other Short- and Long-term Outcomes", suffix),
+    label = paste0(state, "_shrug_other_05_10"),
+    notes = "The first three outcomes are from the Mission Antyodaya Survey from
+    2019; housing shares are from SECC (2012). Counts are summed to GP
+    level; shares use SECC household counts as weights. A GP housing
+    share is missing if any linked village share is missing. The outcomes
+    are: (i) Female Children: The number of female children (0-6 years);
+    (ii) BPL Cards: The number of households with a BPL ration card;
+    (iii) Maternity Benefit: The number of eligible beneficiaries under
+    Pradhan Mantri Matru Vandana Yojana (PMMVY); (iv) Solid Wall: Share
+    of households with solid wall - wood/stone/sheets/burnt
+    brick/concrete; (v) Solid Roof: Share of households with solid roof -
+    stone/slate sheets/concrete burned brick.",
+    out = paste0("tabs/shrug_", state, "_05_10_other.tex")
+  )
+
+  run_antyodaya_table(
+    state = state, vars = schemes_var,
+    title = paste0("Effects of Reservations on Long-term Outcomes Concerning 8 Key Gov. Schemes", suffix),
+    label = paste0(state, "_shrug_schemes_05_10"),
+    notes = "The outcomes are from the Mission Antyodaya Survey from 2019.
+                   The village level outcomes have been aggregated to a GP level. The outcomes are:
+                   (i) BPL: The number of households with BPL Cards;
+                   (ii) PMJAY: The number of households registered under PM Jan Arogya Yojana;
+                   (iii) NSAP: The number of households with pensions under National Social Assistance Programme;
+                   (iv) PMUY: The number of households with LPG connection under PM Ujjwala Yojana;
+                   (v) Saubhagya: The number of households with electricity connection under Saubhagya;
+                   (vi) PMMVY: The number of beneficiaries under PM Matru Vandana Yojana;
+                   (vii) PMAY: HH receiving subsidies under PM Awaas Yojana;
+                   (viii) PMJD: HH with zero-balance bank account under PM Jan Dhan",
+    out = paste0("tabs/shrug_", state, "_05_10_schemes.tex")
+  )
+}
