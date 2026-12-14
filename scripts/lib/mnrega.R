@@ -143,7 +143,11 @@ add_mnrega_period_totals <- function(df, windows, column_groups = MNREGA_COLUMN_
     year_regex <- windows[[suffix]]
     totals <- purrr::map_dfc(
       purrr::set_names(column_groups, paste0(column_groups, "_", suffix)),
-      \(grp) rowSums(dplyr::select(df, dplyr::matches(paste0(grp, "_", year_regex))), na.rm = TRUE)
+      \(grp) {
+        mat <- dplyr::select(df, dplyr::matches(paste0(grp, "_", year_regex)))
+        # Keep incomplete/all-NA windows as NA rather than silently coercing them to zero.
+        rowSums(mat, na.rm = FALSE)
+      }
     )
     df <- dplyr::bind_cols(df, totals)
   }

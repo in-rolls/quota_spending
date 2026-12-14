@@ -90,8 +90,7 @@ p1_models <- fit_log_bd(p1_bd)
 p2_models <- fit_log_bd(p2_bd)
 
 custom_stargazer(
-  p1_models,
-  p2_models,
+  c(p1_models, p2_models),
   title            = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011-2014;
           Phase 1 and 2, Bose and Das Districts (UP)",
   covariate.labels = c("2005", "2010", "Constant"),

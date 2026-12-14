@@ -119,7 +119,7 @@ This is an illustrative review threshold, not a calibrated error probability or
 an exclusion rule. The validation script reproduces these counts. The analysis
 continues to run entirely in R.
 
-The linked files contain 3,411 panchayats / 12,637 SHRIDs in Rajasthan and
+The linked files contain 5,788 panchayats / 20,622 SHRIDs in Rajasthan and
 9,014 panchayats / 14,758 SHRIDs in Uttar Pradesh. Accepted exact-name links
 account for 1,803 and 2,084 panchayats, respectively. Of prepared election
 histories, the accepted proportions by sequence (2005, 2010) are:

@@ -71,9 +71,10 @@ cdf <- split_r6_cells(cdf)
 # mnrega_r6_wide$micro_irrigation_works_in_lakhs_completed_2011
 
 ## To wide
+n_years <- length(unique(cdf$year))
 mnrega_r6_wide <- cdf |>
      group_by(state_key) |>
-     filter(n() == length(unique(year))) |>  # Keep only ids with all years present
+     filter(n() == n_years) |>  # Keep only ids with all years present
      ungroup() |>
      pivot_wider(id_cols = c(state_key, state, district, block, panchayat),
                  names_from = year, 

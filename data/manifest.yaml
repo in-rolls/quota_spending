@@ -8,7 +8,7 @@
 # The checksums were taken from the copies that were in data/up/ when this file
 # was written, so a fetch that returns anything else proves the data moved.
 
-cache_dir: ~/data
+cache_dir: ../data
 
 upstream:
   local_elections_rajasthan:

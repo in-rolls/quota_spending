@@ -77,12 +77,12 @@ for (state in c("raj", "up")) {
     title = paste0("Effects of Reservations on Long-term Outcomes Concerning Schooling", suffix),
     label = paste0(state, "_shrug_schooling_05_10"),
     notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019.
-                     The village level outcomes have been aggregated to a GP level.
+                     The village level outcomes have been aggregated (summed) to the GP level.
                      The outcomes are:
-                         (i) Primary School: Is there a primary school?
-                         (ii) Middle School: Is there a middle school?
-                         (iii) Tot. Pri. School Students: The number of students enrolled in primary schools per 1000 people;
-                         (iv) Mid-day Meal: Is there is a mid-day meal facility for students in school?",
+                         (i) Primary School: Number of villages in the GP with a primary school;
+                         (ii) Middle School: Number of villages in the GP with a middle school;
+                         (iii) Tot. Pri. School Students: Total number of students enrolled in primary schools in the GP;
+                         (iv) Mid-day Meal: Number of villages in the GP with a mid-day meal facility for students in school.",
     out = paste0("tabs/shrug_", state, "_05_10_schooling.tex")
   )
 
@@ -94,10 +94,10 @@ for (state in c("raj", "up")) {
       "Effects of Reservations on Long-term Health Related Outcomes (UP)"
     },
     label = paste0(state, "_shrug_health_05_10"),
-    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated to a GP level. The outcomes are:
-                    (i) Primary Health Ctr.: Is there a primary health center?;
-                    (ii) Community Health Ctr.: Is there a community health center?;
-                    (iii) Maternal Health Ctr.: Is there a maternal health facility?;
+    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
+                    (i) Primary Health Ctr.: Number of villages in the GP with a primary health center;
+                    (ii) Community Health Ctr.: Number of villages in the GP with a community health center;
+                    (iii) Maternal Health Ctr.: Number of villages in the GP with a maternal health facility;
                     (iv) Anemic Preg. Women: The number of anemic pregnant women;
                     (v) Non-Stunted Children: The number of children categorized as non-stunted as per ICDS.",
     out = paste0("tabs/shrug_", state, "_05_10_health.tex"),

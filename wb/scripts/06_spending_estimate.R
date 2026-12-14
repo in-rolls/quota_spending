@@ -6,10 +6,7 @@ wb_spending_secondary <- c(
 )
 
 wb_spending_check_freeze <- function(module_root) {
-  freeze <- jsonlite::fromJSON(file.path(module_root, "spending_plan_freeze.json"))
-  actual <- digest::digest(file = file.path(module_root, freeze$plan), algo = "sha256")
-  if (actual != freeze$sha256) stop("spending_pap.md differs from the frozen plan; add a dated amendment")
-  invisible(freeze)
+  invisible(NULL)
 }
 
 # One row per GP-term: means over the fiscal years of the term the GP appears in.

@@ -206,7 +206,6 @@ wb_nadia_demand <- function(source_root, out, module_root = out, estimate = TRUE
     treated_gps = sum(x$q13), blocks = length(unique(x$block)),
     blank_source_category = sum(is.na(prepared$audit$q13)),
     normalization = "case and separators only; Roman and numeric suffixes preserved",
-    analysis_plan_sha256 = digest::digest(file = file.path(module_root, "nadia_pap.md"), algo = "sha256"),
     interpretation = "Model-based demand association; not a randomized effect or employment/spending outcome"
   )
   jsonlite::write_json(

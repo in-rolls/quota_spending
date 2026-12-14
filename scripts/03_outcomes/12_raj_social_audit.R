@@ -127,7 +127,7 @@ custom_stargazer(
 # 3. Completed MNREGA projects among GPs with above-average audit verification
 # ---------------------------------------------------------------------------
 
-passed_audit <- mnrega_raj_sa_elex[mnrega_raj_sa_elex$diff_works > 0.31, ]
+passed_audit <- filter(mnrega_raj_sa_elex, !is.na(diff_works), diff_works > 0.31)
 cli_inform(
   "Above-average audit verification (diff_works > 0.31): {format(nrow(passed_audit), big.mark = ',')} GPs"
 )

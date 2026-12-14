@@ -82,7 +82,8 @@ label_dict <- c(
   "water_trad_ongoing_project_tot_16_18"     = "Traditional Water Projects (2016-2018)",
   "water_trad_ongoing_project_tot_21_23"     = "Traditional Water Projects (2021-2023)",
   "drinking_water_ongoing_project_tot_11_13" = "Drinking Water Projects (2011-2013)",
-  "drinking_water_ongoing_project_tot_16_18" = "Drinking Water Projects (2016-2018)"
+  "drinking_water_ongoing_project_tot_16_18" = "Drinking Water Projects (2016-2018)",
+  "drinking_water_ongoing_project_tot_21_23" = "Drinking Water Projects (2021-2023)"
 )
 
 formatted_corr <- map_df(MNREGA_OUTCOME_BASES, compute_period_correlations) |>

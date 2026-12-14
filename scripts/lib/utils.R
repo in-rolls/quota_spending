@@ -61,12 +61,26 @@ proportion_significant
 library(stargazer)
 
 # Constant term 
-cons_term <- "Statistical significance symbols for the constant terms are suppressed."
+cons_term <- "HC2 heteroskedasticity-robust standard errors in parentheses. Statistical significance symbols for the constant terms are suppressed."
 
-custom_stargazer <- function(models, notes, digits = 2, float.env = "table", ..., out = NULL) {
+flatten_lm_list <- function(x) {
+     if (inherits(x, "lm")) return(list(x))
+     if (is.list(x)) return(unlist(lapply(x, flatten_lm_list), recursive = FALSE))
+     list()
+}
+
+custom_stargazer <- function(models, notes, digits = 2, float.env = "table", se_type = "HC2", ..., out = NULL) {
+     flat_models <- flatten_lm_list(models)
+     hc_se <- NULL
+     hc_p  <- NULL
+     if (!is.null(se_type) && length(flat_models) > 0L) {
+          hc_vcov <- lapply(flat_models, function(m) sandwich::vcovHC(m, type = se_type))
+          hc_se   <- lapply(hc_vcov, function(v) sqrt(diag(v)))
+          hc_p    <- Map(function(m, v) lmtest::coeftest(m, vcov. = v)[, "Pr(>|t|)"], flat_models, hc_vcov)
+     }
      stargazer_output <- capture.output(
           stargazer(
-               models,
+               if (length(flat_models) > 0L) flat_models else models,
                header = FALSE,
                type = "latex",
                model.names = FALSE,
@@ -80,6 +94,8 @@ custom_stargazer <- function(models, notes, digits = 2, float.env = "table", ...
                no.space = TRUE,
                single.row = FALSE,
                font.size = "scriptsize",
+               se = hc_se,
+               p = hc_p,
                notes.append = FALSE,
                notes = NULL,
                notes.align = "l",
@@ -163,7 +179,8 @@ custom_stargazer <- function(models, notes, digits = 2, float.env = "table", ...
 
 .cache_root <- function(man) {
      root <- Sys.getenv("INDIA_DATA_HOME", unset = man$cache_dir)
-     path.expand(root)
+     expanded <- path.expand(root)
+     if (grepl("^/", expanded)) expanded else here::here(expanded)
 }
 
 sibling_path <- function(file, source = "local_elections_up") {
