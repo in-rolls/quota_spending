@@ -37,7 +37,7 @@ run_census_balance <- function(shrug_elex_path, out_file, label, footnote_templa
                                balance_vars = CENSUS_VD_BALANCE_VARS,
                                seed = 31415L, n_permutations = 1000L) {
   elex_shrug <- arrow::read_parquet(shrug_elex_path)
-  vd_01      <- readr::read_csv(shrug_path("shrug-vd01-csv/pc01_vd_clean_shrid.csv.zip"), show_col_types = FALSE)
+  vd_01      <- read_shrug("shrug-vd01-csv/pc01_vd_clean_shrid.csv.zip", col_select = c("shrid2", names(balance_vars)))
 
   gp_df <- elex_shrug |>
     dplyr::inner_join(vd_01, by = "shrid2", relationship = "one-to-one") |>

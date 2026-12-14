@@ -33,10 +33,9 @@ stopifnot(
   !anyDuplicated(distinct(raj_elex_shrug, local_body_code, caste_res_2005, caste_res_2010)$local_body_code)
 )
 
-ay <- read_csv(
-  shrug_path("shrug-antyodaya-csv/antyodaya_shrid.csv.zip"),
-  col_select = any_of(c("shrid2", names(health_var))),
-  col_types  = cols(.default = col_double(), shrid2 = col_character())
+ay <- read_shrug(
+  "shrug-antyodaya-csv/antyodaya_shrid.csv.zip",
+  col_select = c("shrid2", names(health_var))
 )
 
 raj_elex_ay_total <- raj_elex_shrug |>
@@ -70,10 +69,10 @@ custom_stargazer(
   label            = "raj_caste_shrug_health_05_10",
   notes            = paste(
     cons_term,
-    "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated to a GP level. The outcomes are:
-                    (i) Primary Health Ctr.: Is there a primary health center?;
-                    (ii) Community Health Ctr.: Is there a community health center?;
-                    (iii) Maternal Health Ctr.: Is there a maternal health facility?;
+    "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
+                    (i) Primary Health Ctr.: Number of villages in the GP with a primary health center;
+                    (ii) Community Health Ctr.: Number of villages in the GP with a community health center;
+                    (iii) Maternal Health Ctr.: Number of villages in the GP with a maternal health facility;
                     (iv) Anemic Preg. Women: The number of anemic pregnant women;
                     (v) Non-Stunted Children: The number of children categorized as non-stunted as per ICDS."
   ),

@@ -257,4 +257,37 @@ reference_path <- function(rel, key = "shrug") {
 
 shrug_path <- function(rel) reference_path(rel, "shrug")
 
+# Read a SHRUG table from either the pinned CSV(.zip) or unpacked .dta twin in
+# the same cache directory (e.g., shrug-antyodaya-dta/antyodaya_shrid.dta).
+read_shrug <- function(rel_csv, col_select = NULL) {
+     man  <- .manifest()
+     spec <- man$reference[["shrug"]]
+     base <- file.path(.cache_root(man), spec$cache)
+     csv_path <- file.path(base, rel_csv)
+     dta_rel  <- sub("-csv/", "-dta/", sub("\\.csv(\\.zip)?$", ".dta", rel_csv))
+     dta_path <- file.path(base, dta_rel)
+
+     if (file.exists(csv_path)) {
+          p <- shrug_path(rel_csv)
+          if (is.null(col_select)) {
+               readr::read_csv(p, show_col_types = FALSE)
+          } else {
+               readr::read_csv(p, col_select = dplyr::any_of(col_select), show_col_types = FALSE)
+          }
+     } else if (file.exists(dta_path)) {
+          df <- if (is.null(col_select)) {
+               haven::read_dta(dta_path)
+          } else {
+               haven::read_dta(dta_path, col_select = dplyr::any_of(col_select))
+          }
+          df |>
+               dplyr::mutate(
+                    dplyr::across(where(haven::is.labelled), haven::zap_labels),
+                    dplyr::across(dplyr::any_of("shrid2"), as.character)
+               )
+     } else {
+          shrug_path(rel_csv)
+     }
+}
+
 raj_path <- function(file) sibling_path(file, source = "local_elections_rajasthan")

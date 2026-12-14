@@ -15,21 +15,17 @@ run_antyodaya_table <- function(state, vars, title, label, notes, out,
     )$local_body_code)
   )
 
-  ay <- readr::read_csv(
-    shrug_path("shrug-antyodaya-csv/antyodaya_shrid.csv.zip"),
-    col_select = dplyr::any_of(c("shrid2", names(vars))),
-    col_types = readr::cols(.default = readr::col_double(), shrid2 = readr::col_character()),
-    show_col_types = FALSE
+  ay <- read_shrug(
+    "shrug-antyodaya-csv/antyodaya_shrid.csv.zip",
+    col_select = c("shrid2", names(vars))
   )
   joined <- elex_shrug |>
     dplyr::inner_join(ay, by = "shrid2", relationship = "one-to-one")
 
   if (length(secc_weighted_vars) > 0L) {
-    secc <- readr::read_csv(
-      shrug_path("shrug-secc-mord-rural-csv/secc_rural_shrid.csv.zip"),
-      col_select = dplyr::all_of(c("shrid2", "secc_hh", secc_weighted_vars)),
-      col_types = readr::cols(.default = readr::col_double(), shrid2 = readr::col_character()),
-      show_col_types = FALSE
+    secc <- read_shrug(
+      "shrug-secc-mord-rural-csv/secc_rural_shrid.csv.zip",
+      col_select = c("shrid2", "secc_hh", secc_weighted_vars)
     )
     joined <- joined |>
       dplyr::inner_join(secc, by = "shrid2", relationship = "one-to-one")
