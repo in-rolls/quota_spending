@@ -33,7 +33,7 @@ wb_quantity <- function(gate, amount) {
 }
 
 wb_save <- function(x, stem, out) {
-  path <- file.path(out, "data", stem)
+  path <- file.path(out, "data", "wb", stem)
   arrow::write_parquet(x, paste0(path, ".parquet"))
   utils::write.csv(x, paste0(path, ".csv"), row.names = FALSE, na = "")
   stopifnot(isTRUE(all.equal(
@@ -62,16 +62,16 @@ wb_profile <- function(datasets, out) {
       )
     }
   }
-  utils::write.csv(dplyr::bind_rows(rows), file.path(out, "data", "source_dictionary.csv"),
+  utils::write.csv(dplyr::bind_rows(rows), file.path(out, "data", "wb", "source_dictionary.csv"),
     row.names = FALSE, na = ""
   )
 }
 
 wb_prepare <- function(source_root, out, shared_root) {
-  for (p in c("data", "tabs", "figs", "logs")) {
+  for (p in c("data/wb", "tabs/wb", "figs/wb")) {
     dir.create(file.path(out, p), recursive = TRUE, showWarnings = FALSE)
   }
-  manifest <- utils::read.csv(file.path(shared_root, "source_manifest.csv"),
+  manifest <- utils::read.csv(file.path(shared_root, "data", "wb", "source_manifest.csv"),
     colClasses = "character"
   )
   paths <- stats::setNames(file.path(source_root, manifest$path), manifest$role)
@@ -266,13 +266,13 @@ wb_estimate <- function(data, outcome, rhs, term, model, cluster = NULL, se_type
 }
 
 wb_table <- function(x, stem, out) {
-  utils::write.csv(x, file.path(out, "tabs", paste0(stem, ".csv")),
+  utils::write.csv(x, file.path(out, "tabs", "wb", paste0(stem, ".csv")),
     row.names = FALSE, na = ""
   )
   if (all(c("estimate", "conf.low", "conf.high", "outcome", "model") %in% names(x))) {
     show <- x[c("model", "outcome", "estimate", "conf.low", "conf.high", "n", "se_type")]
     text <- knitr::kable(show, format = "latex", booktabs = TRUE, digits = 3)
-    writeLines(text, file.path(out, "tabs", paste0(stem, ".tex")))
+    writeLines(text, file.path(out, "tabs", "wb", paste0(stem, ".tex")))
   }
 }
 
@@ -289,10 +289,10 @@ wb_plot <- function(x, stem, out, title, xlab) {
   if (length(unique(x$outcome)) > 1) {
     p <- p + ggplot2::facet_wrap(~outcome, scales = "free", ncol = 1)
   }
-  ggplot2::ggsave(file.path(out, "figs", paste0(stem, ".pdf")), p,
+  ggplot2::ggsave(file.path(out, "figs", "wb", paste0(stem, ".pdf")), p,
     width = 9, height = max(3, 0.32 * nrow(x) + 1.5)
   )
-  ggplot2::ggsave(file.path(out, "figs", paste0(stem, ".png")), p,
+  ggplot2::ggsave(file.path(out, "figs", "wb", paste0(stem, ".png")), p,
     width = 9, height = max(3, 0.32 * nrow(x) + 1.5), dpi = 160
   )
 }
@@ -376,7 +376,7 @@ wb_outcomes <- function(d, out) {
     sex_conflicts = sum(d$gp03$sex_conflict, na.rm = TRUE),
     pooled_with_official_data = FALSE
   )
-  jsonlite::write_json(counts, file.path(out, "data", "validation.json"),
+  jsonlite::write_json(counts, file.path(out, "data", "wb", "validation.json"),
     pretty = TRUE, auto_unbox = TRUE
   )
   missing <- dplyr::bind_rows(lapply(

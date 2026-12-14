@@ -14,7 +14,7 @@ wb_nadia_report <- function(result, out) {
     )
   }))
   wb_table(means, "nadia_demand_levels", out)
-  influence <- utils::read.csv(file.path(out, "tabs", "nadia_demand_influence.csv"))
+  influence <- utils::read.csv(file.path(out, "tabs", "wb", "nadia_demand_influence.csv"))
   ranges <- influence |>
     dplyr::group_by(model) |>
     dplyr::summarise(
@@ -27,7 +27,7 @@ wb_nadia_report <- function(result, out) {
   plot_data$outcome <- ifelse(grepl("household", plot_data$outcome),
     "Household-month work demand", "Person-month work demand"
   )
-  dir.create(file.path(out, "figs"), showWarnings = FALSE)
+  dir.create(file.path(out, "figs", "wb"), recursive = TRUE, showWarnings = FALSE)
   wb_plot(plot_data, "nadia_demand", out,
     "Nadia: 2013 Pradhan reservation and FY2014-15 work demand",
     "Women's-reservation association (HC2 95% interval)"

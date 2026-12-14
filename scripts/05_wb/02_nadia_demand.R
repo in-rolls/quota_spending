@@ -34,7 +34,7 @@ wb_nadia_months <- function(x, unit) {
 }
 
 wb_nadia_read_manifest <- function(source_root, module_root) {
-  manifest <- read.csv(file.path(module_root, "nadia_source_manifest.csv"),
+  manifest <- read.csv(file.path(module_root, "data", "wb", "nadia_source_manifest.csv"),
     colClasses = "character", check.names = FALSE
   )
   expected <- c("office_roster", "block_membership", "demand_2012", "demand_2014", "analysis_plan")
@@ -174,7 +174,7 @@ wb_nadia_fit <- function(data, outcome, rhs, model, cluster = NULL, se_type = NU
 
 wb_nadia_demand <- function(source_root, out, module_root = out, estimate = TRUE) {
   prepared <- wb_nadia_prepare(source_root, module_root)
-  for (folder in c("data", "tabs", "logs")) dir.create(file.path(out, folder), recursive = TRUE, showWarnings = FALSE)
+  for (folder in c("data/wb", "tabs/wb")) dir.create(file.path(out, folder), recursive = TRUE, showWarnings = FALSE)
   wb_save(prepared$audit, "nadia_demand_join_audit", out)
   wb_save(prepared$demand_panel, "nadia_demand_source_panel", out)
   x <- prepared$audit[prepared$audit$analysis_eligible, ]

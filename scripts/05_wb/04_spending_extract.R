@@ -58,7 +58,7 @@ wb_extract_report <- function(entry, out_dir) {
   utils::write.csv(keep, connection, row.names = FALSE, na = "")
   close(connection)
   list(
-    path = file.path("data", "spending_raw", basename(target)),
+    path = file.path("data", "wb", "spending_raw", basename(target)),
     sha256 = digest::digest(file = target, algo = "sha256"),
     report = report,
     file_year = year,
@@ -81,7 +81,7 @@ wb_spending_extract <- function(module_root) {
   )
   missing <- setdiff(wanted, files$path)
   if (length(missing)) stop("Not in the Dataverse dataset: ", paste(missing, collapse = ", "))
-  out_dir <- file.path(module_root, "data", "spending_raw")
+  out_dir <- file.path(module_root, "data", "wb", "spending_raw")
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   provenance <- lapply(wanted, function(path) {
     record <- wb_extract_report(files[files$path == path, ], out_dir)

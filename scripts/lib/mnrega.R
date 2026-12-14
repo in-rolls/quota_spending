@@ -3,7 +3,7 @@
 # r6 prints each category as one cell holding the number of works and their
 # expenditure in lakh rupees ("12 3.45"), under column names that are
 # transliterated Hindi in some years. The UP/Rajasthan prep (01c) and the West
-# Bengal spending analysis (wb/) both read it through these functions, so a
+# Bengal spending analysis (scripts/05_wb/) both read it through these functions, so a
 # rupee means the same thing in every state.
 
 library(dplyr)

@@ -1,5 +1,5 @@
 # 13_wb_mnrega_table.R
-# Formats the West Bengal MNREGA spending summary (from wb/tabs/spending_*.csv)
+# Formats the West Bengal MNREGA spending summary (from tabs/wb/spending_*.csv)
 # into a single manuscript-ready LaTeX appendix table.
 #
 # Output: tabs/mnrega_wb_main.tex
@@ -10,11 +10,11 @@ library(knitr)
 library(kableExtra)
 library(here)
 
-prim <- read_csv(here("wb/tabs/spending_primary.csv"), show_col_types = FALSE) |>
+prim <- read_csv(here("tabs/wb/spending_primary.csv"), show_col_types = FALSE) |>
   mutate(panel = "Primary (6 district-terms)")
-sec  <- read_csv(here("wb/tabs/spending_secondary.csv"), show_col_types = FALSE) |>
+sec  <- read_csv(here("tabs/wb/spending_secondary.csv"), show_col_types = FALSE) |>
   mutate(panel = "Spending categories & works")
-wth  <- read_csv(here("wb/tabs/spending_within.csv"), show_col_types = FALSE) |>
+wth  <- read_csv(here("tabs/wb/spending_within.csv"), show_col_types = FALSE) |>
   mutate(panel = "Within-GP (Nadia 2013 & 2018)")
 
 labels <- c(

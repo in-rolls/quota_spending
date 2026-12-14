@@ -36,7 +36,8 @@ wb_test_nadia_synthetic <- function() {
       )
     }, character(1))
   )
-  write.csv(manifest, file.path(scratch, "nadia_source_manifest.csv"), row.names = FALSE)
+  dir.create(file.path(scratch, "data", "wb"), recursive = TRUE, showWarnings = FALSE)
+  write.csv(manifest, file.path(scratch, "data", "wb", "nadia_source_manifest.csv"), row.names = FALSE)
   stopifnot(length(wb_nadia_read_manifest(scratch, scratch)) == 5)
   writeLines("changed evidence", file.path(scratch, files[1]))
   stopifnot(inherits(try(wb_nadia_read_manifest(scratch, scratch), silent = TRUE), "try-error"))
@@ -73,8 +74,8 @@ wb_test_nadia_contracts <- function(prepared) {
 }
 
 wb_test_nadia_rederivation <- function(root) {
-  x <- utils::read.csv(file.path(root, "data", "nadia_demand_analysis.csv"))
-  estimates <- utils::read.csv(file.path(root, "tabs", "nadia_demand.csv"))
+  x <- utils::read.csv(file.path(root, "data", "wb", "nadia_demand_analysis.csv"))
+  estimates <- utils::read.csv(file.path(root, "tabs", "wb", "nadia_demand.csv"))
   primary <- subset(estimates, model == "Primary baseline-adjusted")
   stopifnot(nrow(primary) == 2L)
   for (unit in c("household_months", "person_months")) {

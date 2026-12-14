@@ -20,7 +20,7 @@ wb_spending_districts <- c(
 wb_spending_windows <- list("2013" = 2013:2017, "2018" = 2018:2021)
 
 wb_spending_manifest <- function(source_root, module_root) {
-  manifest <- utils::read.csv(file.path(module_root, "spending_source_manifest.csv"),
+  manifest <- utils::read.csv(file.path(module_root, "data", "wb", "spending_source_manifest.csv"),
     colClasses = "character"
   )
   base <- ifelse(manifest$root == "local_elections", source_root, module_root)
@@ -33,7 +33,7 @@ wb_spending_manifest <- function(source_root, module_root) {
 
 wb_spending_read_raw <- function(module_root, report, year) {
   utils::read.csv(
-    gzfile(file.path(module_root, "data", "spending_raw", sprintf("%s_wb_%d.csv.gz", report, year))),
+    gzfile(file.path(module_root, "data", "wb", "spending_raw", sprintf("%s_wb_%d.csv.gz", report, year))),
     colClasses = "character", check.names = FALSE, na.strings = ""
   )
 }
@@ -98,7 +98,7 @@ wb_spending_validation <- function(r6, r3, module_root) {
       gp_rank_correlation = stats::cor(d$spend_total, d$person_months, method = "spearman", use = "complete.obs")
     )
   }))
-  utils::write.csv(table, file.path(module_root, "tabs", "spending_validation.csv"), row.names = FALSE)
+  utils::write.csv(table, file.path(module_root, "tabs", "wb", "spending_validation.csv"), row.names = FALSE)
   long <- rbind(
     data.frame(fy = table$fy, series = "r6 works expenditure (crore rupees)", value = table$spend_crore),
     data.frame(fy = table$fy, series = "r3 employment (million person-months)", value = table$person_months_million)
@@ -110,13 +110,13 @@ wb_spending_validation <- function(r6, r3, module_root) {
     ggplot2::labs(x = "Fiscal year", y = NULL, title = "West Bengal MNREGA, all GPs") +
     ggplot2::theme_bw(base_size = 10)
   for (ext in c("pdf", "png")) {
-    ggplot2::ggsave(file.path(module_root, "figs", paste0("spending_validation.", ext)), plot, width = 7, height = 5)
+    ggplot2::ggsave(file.path(module_root, "figs", "wb", paste0("spending_validation.", ext)), plot, width = 7, height = 5)
   }
   table
 }
 
 wb_spending_prepare <- function(source_root, module_root) {
-  source(file.path(module_root, "..", "scripts", "00_mnrega.R"))
+  source(file.path(module_root, "scripts", "lib", "mnrega.R"))
   inputs <- wb_spending_manifest(source_root, module_root)
   years <- 2013:2022
   r6 <- do.call(rbind, lapply(years, function(y) wb_spending_r6_year(module_root, y)))
@@ -167,7 +167,7 @@ wb_spending_prepare <- function(source_root, module_root) {
 if (sys.nframe() == 0) {
   invocation <- grep("^--file=", commandArgs(), value = TRUE)
   module_root <- dirname(dirname(normalizePath(sub("^--file=", "", invocation[1]))))
-  source(file.path(module_root, "scripts", "00_common.R"))
+  source(file.path(module_root, "scripts", "05_wb", "00_common.R"))
   source_root <- Sys.getenv("WB_LOCAL_ELECTIONS", unset = file.path(module_root, "../../local_elections"))
   result <- wb_spending_prepare(normalizePath(source_root), module_root)
   print(result$validation, row.names = FALSE)

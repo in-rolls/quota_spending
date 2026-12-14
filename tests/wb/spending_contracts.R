@@ -8,7 +8,8 @@ wb_test_spending_synthetic <- function() {
     role = "input", root = "module", path = "input.txt",
     sha256 = digest::digest(file = file.path(scratch, "input.txt"), algo = "sha256")
   )
-  utils::write.csv(manifest, file.path(scratch, "spending_source_manifest.csv"), row.names = FALSE)
+  dir.create(file.path(scratch, "data", "wb"), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(manifest, file.path(scratch, "data", "wb", "spending_source_manifest.csv"), row.names = FALSE)
   stopifnot(identical(unname(wb_spending_manifest(scratch, scratch)), file.path(scratch, "input.txt")))
   writeLines("tampered", file.path(scratch, "input.txt"))
   stopifnot(inherits(try(wb_spending_manifest(scratch, scratch), silent = TRUE), "try-error"))
