@@ -4,8 +4,16 @@
 library(here)
 library(yaml)
 
-tables <- read_yaml(here("lit/tables.yaml"))
-study_files <- list.files(here("lit/studies"), pattern = "\\.yaml$", full.names = TRUE)
+lit_root <- Sys.getenv(
+  "QUOTA_SPENDING_REVIEW_DIR",
+  unset = file.path(dirname(here()), "quota_spending_review")
+)
+lit_dir <- file.path(lit_root, "lit")
+if (!dir.exists(lit_dir)) {
+  stop("Missing sibling quota_spending_review/lit directory: ", lit_dir, call. = FALSE)
+}
+tables <- read_yaml(file.path(lit_dir, "tables.yaml"))
+study_files <- list.files(file.path(lit_dir, "studies"), pattern = "\\.yaml$", full.names = TRUE)
 studies <- setNames(lapply(study_files, read_yaml), sub("\\.yaml$", "", basename(study_files)))
 
 latex_escape <- function(x) {
