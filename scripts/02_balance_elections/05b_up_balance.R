@@ -2,7 +2,7 @@
 # 2001 Census Village Directory balance tests for Uttar Pradesh 2005-2010
 # women's reservation sequences (T-T, T-C, C-T, C-C).
 #
-# Output: tabs/balance_table_up.tex
+# Output: tabs/design_balance_up.tex
 
 library(here)
 library(cli)
@@ -24,7 +24,7 @@ footnote_up <- "T denotes GPs that were reserved for women and C denotes other G
 
 run_census_balance(
   shrug_elex_path   = here("data/up/shrug_lgd_up_elex_05_10.parquet"),
-  out_file          = here("tabs/balance_table_up.tex"),
+  out_file          = here("tabs/design_balance_up.tex"),
   label             = "balance_table_up",
   footnote_template = footnote_up,
   balance_vars      = up_balance_vars

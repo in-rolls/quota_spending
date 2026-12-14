@@ -3,7 +3,7 @@
 # Rajasthan (all GPs, with district FE, Phase 1 & 2 districts, and within-district
 # significance count).
 #
-# Output: tabs/rand_or_not_2010_on_2005_raj.tex
+# Output: tabs/design_rotation_raj.tex
 
 library(arrow)
 library(dplyr)
@@ -53,7 +53,7 @@ custom_stargazer(
   notes            = c("Statistical significance symbols for the constant terms are suppressed.
                      Phase 1 and 2 limits regression to districts covered in the first two phases of MNREGA.
                      Within district regressions yield 1 significant coefficient which is what we expect by chance."),
-  out              = here("tabs/rand_or_not_2010_on_2005_raj.tex")
+  out              = here("tabs/design_rotation_raj.tex")
 )
 
-cli_alert_success("Wrote {.path tabs/rand_or_not_2010_on_2005_raj.tex}")
+cli_alert_success("Wrote {.path tabs/design_rotation_raj.tex}")

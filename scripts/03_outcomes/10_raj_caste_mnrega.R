@@ -1,7 +1,7 @@
 # Effects of caste reservations on completed MNREGA projects, Rajasthan, 2011--2014.
 #
 # Output:
-#   - tabs/mnrega_caste_raj_05_10_main.tex
+#   - tabs/mnrega_raj_05_10_caste.tex
 
 library(arrow)
 library(cli)
@@ -64,7 +64,7 @@ custom_stargazer(
     "The outcomes are from MNREGA administrative data for years 2011--2014.",
     main_outcome_caption
   ),
-  out              = here("tabs/mnrega_caste_raj_05_10_main.tex")
+  out              = here("tabs/mnrega_raj_05_10_caste.tex")
 )
 
-cli_alert_success("Wrote tabs/mnrega_caste_raj_05_10_main.tex")
+cli_alert_success("Wrote tabs/mnrega_raj_05_10_caste.tex")

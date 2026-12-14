@@ -5,8 +5,7 @@
 # Outputs:
 #   - tabs/mnrega_up_05_10_main.tex
 #   - tabs/mnrega_up_05_10_main_bd_districts.tex
-#   - tabs/up_reservation_compliance.tex
-#   - output/up_reservation_compliance.csv
+#   - tabs/design_compliance_up.tex
 
 library(arrow)
 library(dplyr)
@@ -145,6 +144,6 @@ compliance |>
     general_title  = "",
     threeparttable = TRUE
   ) |>
-  save_kable(here("tabs/up_reservation_compliance.tex"))
+  save_kable(here("tabs/design_compliance_up.tex"))
 
 cli_alert_success("Wrote UP MNREGA tables and compliance summary")

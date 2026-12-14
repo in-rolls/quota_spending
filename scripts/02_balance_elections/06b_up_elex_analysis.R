@@ -3,7 +3,7 @@
 # Uttar Pradesh (all GPs, with district FE, Phase 1 & 2 districts, and
 # within-district significance count).
 #
-# Output: tabs/rand_or_not_2010_on_2005_up.tex
+# Output: tabs/design_rotation_up.tex
 
 library(arrow)
 library(dplyr)
@@ -57,7 +57,7 @@ custom_stargazer(
     " significant coefficients at the 5% level."
   ),
   omit             = "as.factor",
-  out              = here("tabs/rand_or_not_2010_on_2005_up.tex")
+  out              = here("tabs/design_rotation_up.tex")
 )
 
-cli_alert_success("Wrote {.path tabs/rand_or_not_2010_on_2005_up.tex}")
+cli_alert_success("Wrote {.path tabs/design_rotation_up.tex}")

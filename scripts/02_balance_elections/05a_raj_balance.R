@@ -2,7 +2,7 @@
 # 2001 Census Village Directory balance tests for Rajasthan 2005-2010
 # women's reservation sequences (T-T, T-C, C-T, C-C).
 #
-# Output: tabs/balance_table_raj.tex
+# Output: tabs/design_balance_raj.tex
 
 library(here)
 library(cli)
@@ -20,7 +20,7 @@ footnote_raj <- "T denotes GPs that were reserved for women and C denotes other 
 
 run_census_balance(
   shrug_elex_path   = here("data/raj/shrug_lgd_raj_elex_05_10.parquet"),
-  out_file          = here("tabs/balance_table_raj.tex"),
+  out_file          = here("tabs/design_balance_raj.tex"),
   label             = "balance_table_raj",
   footnote_template = footnote_raj
 )

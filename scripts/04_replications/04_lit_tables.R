@@ -144,5 +144,5 @@ render_literature_summary <- function(tab) {
      )
 }
 
-writeLines(render_what_women_want(tables$what_women_want), here("tabs/01_table_what_women_want.tex"))
-writeLines(render_literature_summary(tables$literature_summary), here("tabs/02_table_literature_summary.tex"))
+writeLines(render_what_women_want(tables$what_women_want), here("tabs/lit_what_women_want.tex"))
+writeLines(render_literature_summary(tables$literature_summary), here("tabs/lit_summary.tex"))

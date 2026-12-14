@@ -1,9 +1,6 @@
-.PHONY: paper si check
+.PHONY: paper check
 
 paper:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error ms.tex
+	cd ms && TEXINPUTS=..: latexmk -xelatex -interaction=nonstopmode -halt-on-error ms.tex
 
-si:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error si.tex
-
-check: paper si
+check: paper

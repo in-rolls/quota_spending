@@ -3,7 +3,7 @@
 #
 # Outputs:
 #   - tabs/mnrega_raj_05_20_audit.tex
-#   - tabs/mnrega_audit_raj_05_10_main.tex
+#   - tabs/mnrega_raj_05_10_audit.tex
 
 library(arrow)
 library(cli)
@@ -157,7 +157,7 @@ custom_stargazer(
     "The outcomes are from MNREGA administrative data for years 2011--2014.",
     main_outcome_caption
   ),
-  out              = here("tabs/mnrega_audit_raj_05_10_main.tex")
+  out              = here("tabs/mnrega_raj_05_10_audit.tex")
 )
 
 cli_alert_success("Wrote Rajasthan social audit tables")
