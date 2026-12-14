@@ -10,7 +10,7 @@ library(here)
 library(arrow)
 library(fuzzyjoin)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Let's load elex data
 elex_raj <- read_parquet(raj_path("data/release/sarpanch_source_records.parquet"))

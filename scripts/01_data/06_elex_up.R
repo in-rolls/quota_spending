@@ -3,7 +3,7 @@ library(dplyr)
 library(here)
 library(stringr)
 library(stringi)
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # MNREGA rollout groups are study-specific; election linkage lives upstream.
 phase_1 <- unlist(strsplit("Azamgarh, Banda, Barabanki, Chandauli, Chitrakoot, Fatehpur, Gorakhpur, Hamirpur, Hardoi, Jalaun, Jaunpur, Kaushambi, Kushinagar, Lakimpur Khiri, Lalitpur, Mahoba, Mirzapur, Pratapgarh, Rae bareli, Sitapur, Sonbhadra, Unnao", ", "))
@@ -20,6 +20,7 @@ for (name in names(panels)) {
   panel <- read_parquet(up_path(paste0("panels/gp_panel_", paste(years, collapse = "_"), ".parquet"))) |>
     filter(if_all(all_of(paste0("women_reserved_", years)), ~ !is.na(.x))) |>
     mutate(
+      # Kanpur Dehat was briefly renamed Ramabai Nagar (2010-2012), spanning the 2010 election.
       district_name_eng_2010 = recode(district_name_eng_2010, "Ramabai Nagar" = "Kanpur Dehat"),
       district_name_2010 = recode(district_name_2010, "रमाबाई नगर" = "कानपुर देहात")
     )

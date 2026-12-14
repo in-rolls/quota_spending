@@ -7,7 +7,7 @@ library(readr)
 library(stringr)
 library(tidyr)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 cdm_data <- read_parquet(here("data/cdm/up_gp_mnrega_2015.parquet"))
 stopifnot(!anyNA(cdm_data$eleid), !anyDuplicated(cdm_data$eleid))

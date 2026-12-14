@@ -17,8 +17,8 @@ library(kableExtra)
 library(cli)
 library(here)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 # 1. Load linked UP 2005-2010 MNREGA panel and compute period totals -----------
 

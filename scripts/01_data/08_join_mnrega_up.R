@@ -5,7 +5,7 @@ library(purrr)
 library(stringi)
 library(stringr)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Load dat
 mnrega_r1 <- read_parquet(here("data/mnrega/mnrega_r1.parquet"))

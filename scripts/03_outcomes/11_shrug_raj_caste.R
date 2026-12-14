@@ -12,7 +12,7 @@ library(stargazer)
 library(cli)
 library(here)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # 1. Load SHRUG-linked election panel and Mission Antyodaya health outcomes ----
 

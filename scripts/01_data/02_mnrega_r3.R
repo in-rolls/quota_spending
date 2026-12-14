@@ -10,7 +10,7 @@ library(purrr)
 library(here)
 library(arrow)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Filter, add year, clean names, 
 process_r3_files <- function(file_path) {

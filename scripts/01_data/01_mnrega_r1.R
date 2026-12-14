@@ -8,7 +8,7 @@ library(stringi)
 library(here)
 library(arrow)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Function to process each file
 process_r1_files <- function(file_path) {

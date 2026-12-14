@@ -25,8 +25,8 @@ library(stargazer)
 library(cli)
 library(here)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 # 1. Load linked Rajasthan MNREGA panels and compute period totals -------------
 

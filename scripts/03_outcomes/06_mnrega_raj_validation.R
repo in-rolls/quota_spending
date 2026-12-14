@@ -15,8 +15,8 @@ library(knitr)
 library(purrr)
 library(tidyr)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 cli_h1("Rajasthan MNREGA validation")
 

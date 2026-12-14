@@ -7,8 +7,8 @@
 library(here)
 library(cli)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/balance.R"))
+source(here("R/utils.R"))
+source(here("R/balance.R"))
 
 cli_h1("Uttar Pradesh 2001 Census balance table")
 

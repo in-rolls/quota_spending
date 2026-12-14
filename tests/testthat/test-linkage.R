@@ -1,7 +1,7 @@
 library(dplyr)
 library(here)
 library(testthat)
-source(here("scripts/lib/linkage.R"))
+source(here("R/linkage.R"))
 
 test_that("exact links beat competing fuzzy links without duplicate outcomes", {
   e <- tibble(
@@ -133,7 +133,7 @@ outcomes <- c(
   immunized_children = "total_childs_aged_0_to_3_years_i"
 )
 library(stringi)
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 ay <- readr::read_csv(
   shrug_path("shrug-antyodaya-csv/antyodaya_shrid.csv.zip"),
   col_select = all_of(c("shrid2", unname(outcomes))), show_col_types = FALSE

@@ -15,8 +15,8 @@ library(readr)
 library(stargazer)
 library(stringi)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 cli_h1("Rajasthan MNREGA social audits")
 

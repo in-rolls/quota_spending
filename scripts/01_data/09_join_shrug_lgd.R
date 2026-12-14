@@ -8,8 +8,8 @@ library(stringi)
 library(stringr)
 library(tidyr)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/linkage.R"))
+source(here("R/utils.R"))
+source(here("R/linkage.R"))
 
 # SHRIDs can contain multiple Census villages. Use the supplied crosswalk,
 # retaining missing constituent mappings until their completeness is checked.

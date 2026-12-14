@@ -61,8 +61,8 @@ replace_column_names <- function(df) {
      return(df)
 }
 
-## Custom function to parse the info in the columns - number of projects and expenditure are both mashed together into one observation.
-cleanup_function <- function(df, to_clean_name, new_name, type) {
+# Split one mashed "<project_count> <expenditure>" R6 cell into two numeric columns.
+split_r6_cell <- function(df, to_clean_name, new_name, type) {
      if (!to_clean_name %in% colnames(df)) {
           stop(paste("Column", to_clean_name, "does not exist in the dataframe."))
      }
@@ -123,7 +123,7 @@ split_r6_cells <- function(cdf) {
 
           # Check if the column exists in the dataframe
           if (to_clean_name %in% colnames(cdf)) {
-               cleaned_df <- cleanup_function(cdf, to_clean_name, new_name, type)
+               cleaned_df <- split_r6_cell(cdf, to_clean_name, new_name, type)
                cdf <- bind_cols(cdf, cleaned_df)
           } else {
                print(paste("Column", to_clean_name, "does not exist in the dataframe."))

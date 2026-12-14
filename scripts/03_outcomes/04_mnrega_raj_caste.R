@@ -10,8 +10,8 @@ library(here)
 library(purrr)
 library(stargazer)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 cli_h1("Rajasthan caste reservations on MNREGA (2011--2014)")
 

@@ -277,23 +277,24 @@ wb_table <- function(x, stem, out) {
 }
 
 wb_plot <- function(x, stem, out, title, xlab) {
+  source(file.path(out, "R", "theme.R"))
   x$label <- x$model
   p <- ggplot2::ggplot(x, ggplot2::aes(x = estimate, y = label)) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = conf.low, xmax = conf.high),
-      orientation = "y", width = 0.15
+    geom_zero() +
+    ggplot2::geom_pointrange(
+      ggplot2::aes(xmin = conf.low, xmax = conf.high),
+      shape = 16, size = 0.3, linewidth = 0.45, colour = paper_palette[["accent"]]
     ) +
-    ggplot2::geom_point(size = 2) +
-    ggplot2::theme_bw(base_size = 10) +
+    theme_paper() +
     ggplot2::labs(title = title, x = xlab, y = NULL)
   if (length(unique(x$outcome)) > 1) {
     p <- p + ggplot2::facet_wrap(~outcome, scales = "free", ncol = 1)
   }
-  ggplot2::ggsave(file.path(out, "figs", "wb", paste0(stem, ".pdf")), p,
-    width = 9, height = max(3, 0.32 * nrow(x) + 1.5)
-  )
-  ggplot2::ggsave(file.path(out, "figs", "wb", paste0(stem, ".png")), p,
-    width = 9, height = max(3, 0.32 * nrow(x) + 1.5), dpi = 160
+  save_figure(
+    p,
+    file.path(out, "figs", "wb", stem),
+    width = 9,
+    height = max(3, 0.32 * nrow(x) + 1.5)
   )
 }
 

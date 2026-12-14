@@ -8,7 +8,7 @@ library(kableExtra)
 library(here)
 library(haven)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Let's use the data joined to MNREGA
 up_10 <- read_dta(ref_path("nw_election10.dta.gz"))

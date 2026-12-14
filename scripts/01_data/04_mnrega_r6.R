@@ -10,8 +10,8 @@ library(purrr)
 library(here)
 library(arrow)
 
-source(here("scripts/lib/utils.R"))
-source(here("scripts/lib/mnrega.R"))
+source(here("R/utils.R"))
+source(here("R/mnrega.R"))
 
 # Filter, add year, clean names
 process_r6_files <- function(file_path, year) {

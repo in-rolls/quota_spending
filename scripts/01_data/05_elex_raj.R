@@ -6,7 +6,7 @@ library(stringi)
 library(here)
 
 # Load util
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Load dat
 

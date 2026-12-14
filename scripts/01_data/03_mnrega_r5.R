@@ -9,7 +9,7 @@ library(tidyr)
 library(purrr)
 library(here)
 
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Filter, add year, clean names, 
 process_r5_files <- function(file_path) {

@@ -116,7 +116,7 @@ wb_spending_validation <- function(r6, r3, module_root) {
 }
 
 wb_spending_prepare <- function(source_root, module_root) {
-  source(file.path(module_root, "scripts", "lib", "mnrega.R"))
+  source(file.path(module_root, "R", "mnrega.R"))
   inputs <- wb_spending_manifest(source_root, module_root)
   years <- 2013:2022
   r6 <- do.call(rbind, lapply(years, function(y) wb_spending_r6_year(module_root, y)))

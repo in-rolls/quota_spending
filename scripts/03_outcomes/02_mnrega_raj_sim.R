@@ -8,7 +8,7 @@ library(readr)
 library(stargazer)
 
 # Source utils
-source(here("scripts/lib/utils.R"))
+source(here("R/utils.R"))
 
 # Load dat
 mnrega_elex_raj_05_10 <- read_parquet(here("data/raj/mnrega_elex_raj_05_10.parquet"))
