@@ -451,8 +451,10 @@ main <- function() {
     # 3-level REML (Post level, plain block FE): random = ~ 1 | state / cycle
     mv_l <- rma.mv(yi = estimate, V = se^2, random = ~ 1 | state / cycle,
                    data = sub_l, method = "REML", test = "t")
-    # State-level REML + Knapp-Hartung (k = 7 states, block-clustered across cycles)
+    # State-level REML + Knapp-Hartung (k = 7 states, and k = 5 non-CD states)
     re_s <- rma(yi = sub_s$estimate, sei = sub_s$se, method = "REML", test = "knha")
+    sub_oth <- sub_s |> filter(!(.data$state %in% c("Rajasthan", "West Bengal")))
+    re_oth <- rma(yi = sub_oth$estimate, sei = sub_oth$se, method = "REML", test = "knha")
     fe_s <- rma(yi = sub_s$estimate, sei = sub_s$se, method = "FE")
 
     tibble(
@@ -475,6 +477,11 @@ main <- function() {
       re_lb = as.numeric(re_s$ci.lb[1]),
       re_ub = as.numeric(re_s$ci.ub[1]),
       re_p = as.numeric(re_s$pval[1]),
+      oth_est = as.numeric(re_oth$b[1]),
+      oth_se = as.numeric(re_oth$se[1]),
+      oth_lb = as.numeric(re_oth$ci.lb[1]),
+      oth_ub = as.numeric(re_oth$ci.ub[1]),
+      oth_p = as.numeric(re_oth$pval[1]),
       tau_s = sqrt(as.numeric(re_s$tau2)),
       i2_s = as.numeric(re_s$I2),
       fe_est = as.numeric(fe_s$b[1]),
@@ -610,7 +617,7 @@ main <- function() {
     facet_wrap(~ outcome_label, ncol = 3, scales = "free_x") +
     scale_colour_manual(values = c(Cycle = paper_palette[["ink"]], Pooled = paper_palette[["accent"]])) +
     labs(
-      title = "Women's Reservations and MNREGA Works Across 15 State-Election Cycles",
+      title = "Women's reservations and MNREGA works across 15 state-election cycles",
       subtitle = "Within-(district x block) DiD estimates and hierarchical REML 95% CIs on log(1 + annual output)",
       x = "Estimated effect of women's reservation (log points)",
       y = NULL,
@@ -624,7 +631,89 @@ main <- function() {
     theme(legend.position = "none")
 
   save_figure(p_forest, here("figs/mnrega_multistate_meta"), width = 9.8, height = 6.8)
-  cli_alert_success("Wrote tabs/mnrega_multistate_meta.tex, tabs/mnrega_multistate_diagnostics.tex, and figs/mnrega_multistate_meta.pdf")
+
+  # 9. Export compact short-term state-level forest plot (RJ & WB vs 5 other states)
+  st_labels <- c(
+    "Rajasthan" = "Rajasthan (2010, 15, 20)",
+    "West Bengal" = "West Bengal (2013, 18)",
+    "Uttar Pradesh" = "Uttar Pradesh (2010, 15, 21)",
+    "Tamil Nadu" = "Tamil Nadu (2011, 19)",
+    "Haryana" = "Haryana (2010, 16)",
+    "Uttarakhand" = "Uttarakhand (2014, 19)",
+    "Bihar" = "Bihar (2016)"
+  )
+  st_plot_states <- state_est |>
+    mutate(
+      label = st_labels[.data$state],
+      lower = .data$estimate - 1.96 * .data$se,
+      upper = .data$estimate + 1.96 * .data$se,
+      kind = "State"
+    ) |>
+    select("label", "outcome", "estimate", "lower", "upper", "kind")
+
+  st_plot_oth <- meta_rows |>
+    transmute(
+      label = "Pooled: 5 other states",
+      outcome = .data$outcome,
+      estimate = .data$oth_est,
+      lower = .data$oth_lb,
+      upper = .data$oth_ub,
+      kind = "Pooled"
+    )
+
+  st_plot_all <- meta_rows |>
+    transmute(
+      label = "Pooled: all 7 states",
+      outcome = .data$outcome,
+      estimate = .data$re_est,
+      lower = .data$re_lb,
+      upper = .data$re_ub,
+      kind = "Pooled"
+    )
+
+  st_order <- c(
+    "Rajasthan (2010, 15, 20)", "West Bengal (2013, 18)",
+    "Uttar Pradesh (2010, 15, 21)", "Tamil Nadu (2011, 19)",
+    "Haryana (2010, 16)", "Uttarakhand (2014, 19)", "Bihar (2016)",
+    "Pooled: 5 other states", "Pooled: all 7 states"
+  )
+  short_outcomes <- c(
+    log_spend = "Log(1 + spending)",
+    log_works = "Log(1 + works)",
+    log_roads = "Log(1 + roads)",
+    log_sanitation = "Log(1 + sanitation)",
+    log_water = "Log(1 + water)"
+  )
+  st_df <- bind_rows(st_plot_states, st_plot_oth, st_plot_all) |>
+    mutate(
+      outcome_label = factor(short_outcomes[.data$outcome], levels = unname(short_outcomes)),
+      label = factor(.data$label, levels = rev(st_order))
+    )
+
+  p_short <- ggplot(st_df, aes(x = .data$estimate, y = .data$label, colour = .data$kind)) +
+    geom_zero() +
+    geom_hline(yintercept = c(2.5, 7.5), colour = "grey85", linewidth = 0.35) +
+    geom_estimate() +
+    facet_wrap(~ outcome_label, nrow = 1) +
+    coord_cartesian(xlim = c(-0.18, 0.18)) +
+    scale_colour_manual(values = c(State = paper_palette[["ink"]], Pooled = paper_palette[["accent"]])) +
+    labs(
+      title = "Short-term effects of women's reservations on MNREGA works across seven states",
+      subtitle = "Chattopadhyay & Duflo states (top), five additional states (middle), and REML Knapp-Hartung meta-analyses (bottom)",
+      x = "Estimated effect of women's reservation (log points, 95% CI)",
+      y = NULL,
+      caption = paste0(
+        "Notes: Within-(district x block) DiD with district x block-clustered 95% CIs (West Bengal in block-FE levels). ",
+        "Pooled rows use REML Knapp-Hartung t-intervals. N = ",
+        format(max(meta_rows$n_total), big.mark = ","),
+        " GP-terms across 15 cycles."
+      )
+    ) +
+    theme_paper(base_size = 10) +
+    theme(legend.position = "none")
+
+  save_figure(p_short, here("figs/mnrega_multistate_short_term"), width = 10.2, height = 4.2)
+  cli_alert_success("Wrote tables, figs/mnrega_multistate_meta.pdf, and figs/mnrega_multistate_short_term.pdf")
 }
 
 if (sys.nframe() == 0L) main()
