@@ -19,15 +19,36 @@ CENSUS_VD_BALANCE_VARS <- list(
   "pc01_vd_app_mr"     = "Approach - mud road"
 )
 
+# Exact HC2 Wald F-statistic for y ~ factor(g): for one-way group indicators,
+# leverage h_i = 1/n_k so HC2 group-mean variance equals s_k^2 / n_k.
+hc2_oneway_f <- function(y, g, k) {
+  nk <- tabulate(g, nbins = k)
+  if (any(nk < 2L)) return(NA_real_)
+  s1 <- rowsum(y, g, reorder = FALSE)[, 1]
+  s2 <- rowsum(y * y, g, reorder = FALSE)[, 1]
+  ord <- unique(g)
+  s1 <- s1[match(seq_len(k), ord)]
+  s2 <- s2[match(seq_len(k), ord)]
+  m <- s1 / nk
+  v <- (s2 - nk * m * m) / (nk * (nk - 1))
+  if (any(!is.finite(v) | v <= 0)) return(NA_real_)
+  w <- 1 / v
+  mw <- sum(w * m) / sum(w)
+  sum(w * (m - mw)^2) / (k - 1)
+}
+
 calculate_ri_p_value <- function(var, df, n_permutations = 1000L) {
-  original_model  <- estimatr::lm_robust(as.formula(paste(var, "~ treat")), data = df)
-  observed_f_stat <- summary(original_model)$fstatistic["value"]
+  y <- df[[var]]
+  g <- as.integer(df$treat)
+  ok <- !is.na(y) & !is.na(g)
+  y <- y[ok]
+  g <- g[ok]
+  k <- max(g)
+  observed_f_stat <- hc2_oneway_f(y, g, k)
 
   permuted_f_stats <- numeric(n_permutations)
   for (i in seq_len(n_permutations)) {
-    df$shuffled_treat  <- sample(df$treat)
-    permuted_model     <- estimatr::lm_robust(as.formula(paste(var, "~ shuffled_treat")), data = df)
-    permuted_f_stats[i] <- summary(permuted_model)$fstatistic["value"]
+    permuted_f_stats[i] <- hc2_oneway_f(y, sample(g), k)
   }
 
   mean(permuted_f_stats >= observed_f_stat, na.rm = TRUE)

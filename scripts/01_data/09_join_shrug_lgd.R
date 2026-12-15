@@ -9,26 +9,26 @@ library(stringr)
 library(tidyr)
 
 source(here("R/utils.R"))
-source(here("R/linkage.R"))
 
 # SHRIDs can contain multiple Census villages. Use the supplied crosswalk,
 # retaining missing constituent mappings until their completeness is checked.
-census_keys <- read_csv(
-  shrug_path("shrug-pc-keys-csv/pc11r_shrid_key.csv"),
-  col_types = cols(.default = col_character())
-) |>
-  filter(pc11_state_id %in% c("08", "09")) |>
-  select(
-    shrid2, pc11_state_id, pc11_district_id,
-    pc11_subdistrict_id, pc11_village_id
+census_keys <- read_shrug(
+  "shrug-pc-keys-csv/pc11r_shrid_key.csv",
+  col_select = c(
+    "shrid2", "pc11_state_id", "pc11_district_id",
+    "pc11_subdistrict_id", "pc11_village_id"
   )
+) |>
+  mutate(across(everything(), as.character)) |>
+  filter(pc11_state_id %in% c("08", "09"))
 stopifnot(!anyDuplicated(census_keys[c("pc11_state_id", "pc11_village_id")]))
 
 # Retain the original analysis universe with observed Census 2001 data.
-census_2001 <- read_csv(
-  shrug_path("shrug-pca01-csv/pc01_pca_clean_shrid.csv.zip"),
-  col_select = shrid2, col_types = cols(shrid2 = col_character())
-)
+census_2001 <- read_shrug(
+  "shrug-pca01-csv/pc01_pca_clean_shrid.csv.zip",
+  col_select = "shrid2"
+) |>
+  mutate(shrid2 = as.character(shrid2))
 census_keys <- semi_join(census_keys, census_2001, by = "shrid2")
 
 for (state in c("raj", "up")) {
@@ -114,44 +114,34 @@ for (state in c("raj", "up")) {
       )
     unmatched_status <- "no_state_link"
   } else {
+    # UP's election-to-LGD links are built and reviewed in the state repository.
     elections <- read_parquet(here("data/up/up_05_10.parquet")) |>
       mutate(
         election_id = key_2010,
-        valid_election = if_all(
-          c(
-            district_name_eng_2010, block_name_eng_2010,
-            gp_name_eng_2010
-          ),
-          ~ !is.na(.x) & str_trim(.x) != ""
-        ),
         district_key = normalize_string(district_name_eng_2010),
         election_name = str_remove_all(normalize_string(str_c(
           district_name_eng_2010, block_name_eng_2010, gp_name_eng_2010
         )), " ")
       )
-  }
-  stopifnot(
-    !anyDuplicated(elections$election_id), !anyNA(elections$election_id)
-  )
-  if (state == "up") {
-    eligible_elections <- elections |>
-      filter(
-        valid_election, !is.na(election_name), election_name != "",
-        !is.na(district_key),
-        !is.na(female_res_2005), !is.na(female_res_2010)
+    up_bridge <- read_parquet(sibling_path(
+      "data/release/linkage/gp_lgd_bridge.parquet",
+      source = "local_elections_up_linkage"
+    )) |>
+      filter(panel == "2005_2010", !is.na(lgd_gp_code)) |>
+      add_count(lgd_gp_code) |>
+      filter(n == 1L) |>
+      select(-n)
+    matched <- elections |>
+      inner_join(up_bridge, by = c("election_id" = "key_2010"), relationship = "one-to-one") |>
+      transmute(
+        election_id,
+        local_body_code = as.character(as.integer(lgd_gp_code)),
+        dist_elex_lgd_match = match_distance,
+        match_status = gp_match_type
       )
-    matched <- eligible_elections |>
-      group_split(district_key) |>
-      map(function(district_elections) {
-        catalog <- filter(
-          gp_catalog, district_key == unique(district_elections$district_key)
-        )
-        match_panchayats(district_elections, catalog)
-      }) |>
-      list_rbind()
-    unmatched_status <- "missing_election_fields"
+    unmatched_status <- "no_state_link"
   }
-  accepted_status <- c("exact", "fuzzy", "exact_other_block")
+  accepted_status <- c("exact", "fuzzy", "exact_other_block", "reviewed")
   links <- elections |>
     select(
       election_id, key_2005, district_key, election_name,

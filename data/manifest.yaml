@@ -47,6 +47,13 @@ upstream:
       data/external/weaver/nw_election10.dta.gz: dca9d0c13040d40893f6557e7b8ace969c9780ac9867e9aea02949eda9b30d21
       data/external/weaver/nw_elections_analysis.dta.gz: be188ed096e8771836991534bafceb7429dcb5a13a9bb0a28de2790df5b4232c
       data/external/weaver/nw_up_nregs.dta.gz: 02401e2a879bbe5c887f4c6dc14c899e6aa684dc3f958695ffcc56ea76332fdf
+  local_elections_up_linkage:
+    repo: in-rolls/local_elections_up
+    ref: f9bea3b319b59c3ed4ee2ac07eaca2c9b75df58f
+    raw: https://raw.githubusercontent.com/in-rolls/local_elections_up
+    sibling: ../local_elections_up
+    files:
+      data/release/linkage/gp_lgd_bridge.parquet: 13ebbc2dd8b98ea9f2f98129b10f9ea09c7f856a39582044d80ac08b4f81d3f2
 
 reference:
   shrug:
