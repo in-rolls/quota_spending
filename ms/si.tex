@@ -90,6 +90,27 @@ To complement Rajasthan and Uttar Pradesh with the other state studied by \citet
 
 \clearpage
 \newpage
+\section{Multi-State MNREGA Evidence and Meta-Analysis}
+\label{si:multistate_mnrega}
+To test whether our null findings extend beyond Rajasthan, Uttar Pradesh, and West Bengal---and across multiple election cycles---we combine all available cycles in Rajasthan (2010, 2015, 2020), Uttar Pradesh (2010, 2015, 2021), and West Bengal (2013, 2018) with Gram Panchayat headship reservations from \texttt{local\_elections} linked to all-India MNREGA R6 reports (2010--2023) in four additional states: Tamil Nadu (2011, 2019), Haryana (2010, 2016), Uttarakhand (2014, 2019), and Bihar (2016). In total, the harmonized sample spans 112,351 GP-terms across 15 state-election cycles in seven states. Because average GP budgets differ several-fold across states, we harmonize outcomes on a scale-free $\log(1 + y)$ scale for five measures: mean annual completed expenditure, completed works, and completed works in rural roads, sanitation, and water (conservation plus traditional water bodies). To match the block fixed-effects design in the main text, all regressions condition on $\text{district} \times \text{block}$ fixed effects with standard errors clustered by $\text{district} \times \text{block}$.
+
+A key diagnostic finding in Table~\ref{tab:mnrega_multistate_diagnostics} is that four state-cycles exhibit statistically significant ($p < 0.01$) pre-existing level differences between women-reserved and unreserved GPs even within blocks. In Bihar (2016), reserved GPs had $+0.067$ ($\text{s.e.} = 0.013$) higher post-election log spending, but already had $+0.065$ ($\text{s.e.} = 0.015$, $p < 0.01$) higher spending in the prior term; similarly, Uttar Pradesh (2015) shows $+0.034$ post vs.\ $+0.040$ pre, Tamil Nadu (2011) shows $+0.039$ post vs.\ $+0.028$ pre, and Uttarakhand's pre-treatment difference flips sign between 2014 ($-0.103$) and 2019 ($+0.017$), consistent with population-ordered rotation. Differencing out each GP's pre-treatment level ($\text{post} - \text{pre}$ within blocks) removes these baseline imbalances: Bihar (2016) moves from $+0.067$ to $+0.003$ ($\text{s.e.} = 0.017$), Uttar Pradesh (2015) from $+0.034$ to $-0.007$ ($0.009$), and Tamil Nadu (2011) from $+0.039$ to $+0.011$ ($0.007$).
+
+Table~\ref{tab:mnrega_multistate_meta} and Figure~\ref{fig:mnrega_multistate_meta} report the harmonized DiD estimates for all 15 state-election cycles alongside hierarchical meta-analytic summaries that account for within-state and within-GP correlation across cycles: a three-level REML model (\texttt{metafor::rma.mv} with random intercepts for state and state-cycle) in both DiD and cross-sectional post-election levels (block FE), plus a state-level REML Knapp--Hartung model ($k = 7$) built from block-clustered within-state pooled DiD estimates. Across every outcome, both post-election levels and DiD yield tight nulls: in the three-level DiD model, $-0.001$ ($\text{s.e.} = 0.005$, 95\% CI $[-0.012, +0.010]$) for total spending (vs.\ $-0.002$, $\text{s.e.} = 0.014$, in post-election levels), $+0.008$ ($0.008$) for total works, $-0.006$ ($0.004$) for roads, $-0.003$ ($0.006$) for sanitation, and $+0.001$ ($0.003$) for water. Estimated between-state heterogeneity ($\hat{\tau}_{\text{state}}$) in the DiD model is zero on four of five outcomes, indicating that the null effect of women's seat reservations on MNREGA spending and works composition holds consistently across states.
+
+\input{tabs/mnrega_multistate_meta}
+
+\input{tabs/mnrega_multistate_diagnostics}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/mnrega_multistate_meta.pdf}
+  \caption{Within-($\text{district} \times \text{block}$) DiD estimates and hierarchical REML pooled 95\% confidence intervals for the effect of women's seat reservation on harmonized MNREGA R6 outcomes across 15 state-election cycles in seven Indian states ($N = 112{,}351$ GP-terms).}
+  \label{fig:mnrega_multistate_meta}
+\end{figure}
+
+\clearpage
+\newpage
 \section{Assessing the Relationship between Caste Reservations and the Number of MNREGA Projects in Rajasthan}
 \label{si:caste_raj}
 To check whether MNREGA allocations reflect substantive realities, we regress the variables we use for our main table on the caste reservation status of the panchayat. The proportion of significant coefficients increases from 0.02 (when we use women's reservations as an explanatory variable) to 0.28 (when we use caste). Most of the change is concentrated among ST; we do not attach a causal interpretation here (ST seats being non-random) but find it consistent with the idea that MNREGA is allocated differently in poorer GPs.

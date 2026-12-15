@@ -23,7 +23,7 @@ geom_zero <- function(xintercept = 0) {
 
 geom_estimate <- function(...) {
   ggplot2::geom_pointrange(
-    ggplot2::aes(xmin = rlang::.data$lower, xmax = rlang::.data$upper),
+    ggplot2::aes(xmin = .data$lower, xmax = .data$upper), # nolint: object_usage_linter.
     shape = 16,
     size = 0.3,
     linewidth = 0.45,

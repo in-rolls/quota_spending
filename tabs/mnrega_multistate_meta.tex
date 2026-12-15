@@ -1,0 +1,43 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:mnrega_multistate_meta}Multi-State Harmonized MNREGA DiD Estimates and Hierarchical Meta-Analysis Across 15 State-Election Cycles}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{8.5}{10.5}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lrccccc}
+\toprule
+State, Election Cycle & GP-Terms & Log(1 + Spending) & Log(1 + Works) & Log(1 + Roads) & Log(1 + Sanitation) & Log(1 + Water)\\
+\midrule
+Rajasthan 2010 & 4,315 & +0.022 (0.033) & -0.001 (0.027) & +0.021 (0.019) & -0.010 (0.026) & +0.006 (0.018)\\
+Rajasthan 2015 & 2,280 & -0.037 (0.038) & +0.016 (0.032) & -0.018 (0.023) & +0.031 (0.032) & -0.034 (0.021)\\
+Rajasthan 2020 & 2,321 & +0.070 (0.051) & +0.035 (0.035) & -0.016 (0.023) & +0.008 (0.014) & -0.006 (0.024)\\
+Uttar Pradesh 2010 & 24,003 & -0.002 (0.010) & -0.021 (0.013) & -0.001 (0.010) & -0.015 (0.013) & +0.008 (0.007)\\
+Uttar Pradesh 2015 & 18,060 & -0.007 (0.009) & +0.036** (0.011) & -0.014 (0.008) & -0.010 (0.014) & -0.006 (0.006)\\
+\addlinespace
+Uttar Pradesh 2021 & 18,055 & +0.018 (0.012) & +0.014 (0.010) & +0.001 (0.009) & -0.007 (0.007) & +0.014* (0.007)\\
+West Bengal 2013 & 333 & -0.072 (0.040) & -0.020 (0.045) & -0.119 (0.068) & -0.032 (0.093) & -0.061 (0.097)\\
+West Bengal 2018 & 731 & +0.030 (0.035) & +0.042 (0.031) & -0.055 (0.078) & +0.030 (0.039) & +0.146 (0.083)\\
+Tamil Nadu 2011 & 10,311 & +0.011 (0.007) & +0.016 (0.012) & +0.012 (0.008) & +0.011 (0.020) & +0.015 (0.008)\\
+Tamil Nadu 2019 & 7,875 & -0.010 (0.007) & -0.015 (0.016) & -0.010 (0.011) & -0.002 (0.028) & -0.006 (0.009)\\
+\addlinespace
+Haryana 2010 & 4,476 & -0.020 (0.025) & -0.000 (0.021) & -0.005 (0.014) & +0.000 (0.008) & -0.001 (0.012)\\
+Haryana 2016 & 4,652 & -0.047 (0.027) & -0.013 (0.018) & -0.029* (0.012) & +0.019 (0.010) & -0.011 (0.008)\\
+Uttarakhand 2014 & 4,203 & +0.052* (0.024) & +0.074** (0.026) & +0.022 (0.016) & -0.019 (0.024) & +0.013 (0.014)\\
+Uttarakhand 2019 & 3,765 & -0.034 (0.018) & -0.046* (0.018) & -0.014 (0.015) & -0.050* (0.025) & -0.009 (0.012)\\
+Bihar 2016 & 6,971 & +0.003 (0.017) & +0.024 (0.015) & -0.027 (0.016) & -0.024 (0.018) & +0.003 (0.013)\\
+\midrule
+\addlinespace
+\textbf{Pooled 3-level RE (DiD, 15 cycles)} & \textbf{112,351} & \textbf{-0.001 (0.005)} & \textbf{+0.008 (0.008)} & \textbf{-0.006 (0.004)} & \textbf{-0.003 (0.006)} & \textbf{+0.001 (0.003)}\\
+\textbf{Pooled 3-level RE (Post level, block FE)} & \textbf{112,351} & \textbf{-0.002 (0.014)} & \textbf{+0.008 (0.014)} & \textbf{-0.002 (0.007)} & \textbf{+0.000 (0.002)} & \textbf{+0.003 (0.004)}\\
+Pooled State RE (DiD, 7 states, KH) & 112,351 & +0.002 (0.003) & +0.008 (0.003) & -0.005 (0.004) & -0.004 (0.006) & +0.003 (0.002)\\
+Pooled State FE (inverse-variance) & 112,351 & +0.002 (0.004) & +0.008 (0.005) & -0.004 (0.003) & -0.004 (0.004) & +0.003 (0.003)\\
+DiD Heterogeneity ($\hat{\tau}_{\text{state}}$ / $\hat{\tau}_{\text{cycle}}$) & -- & 0.000 / 0.011 & 0.000 / 0.021 & 0.000 / 0.008 & 0.008 / 0.000 & 0.000 / 0.006\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Note: } 
+\item Each cycle row reports the within-(district x block) difference-in-differences (post-term minus pre-term) coefficient (district x block-clustered SE) for women's seat reservation on log(1 + mean annual MNREGA R6 output). West Bengal (2013, 2018) uses block FE levels because pre-term FYs are not in its panel (category columns use log spending). Pooled 3-level RE fits metafor::rma.mv with random intercepts for state and state-cycle (t-distribution CIs) for both DiD and cross-sectional post-election levels (block FE); Pooled State RE pools cycles within each state with district x block clustering before REML Knapp-Hartung meta-analysis across the 7 states. * p < 0.05, ** p < 0.01, *** p < 0.001.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
