@@ -293,15 +293,16 @@ and whether they are actively pursued.  One conjecture is that, in practice, the
   \fi}
 \makeatother
 
-\pagenumbering{arabic} % Ensures numbers are 1, 2, 3...
-\setcounter{page}{1}    % This restarts the counter at 1
-% 1. Standard Resets
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
 \setcounter{section}{0}
-\setcounter{table}{0}
-\setcounter{figure}{0}
-\renewcommand{\thesection}{A.\arabic{section}}
-\renewcommand{\thetable}{A\arabic{table}}
-\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thesection}{\Alph{section}}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\theHtable}{\thesection.\arabic{table}}
+\renewcommand{\theHfigure}{\thesection.\arabic{figure}}
 
 % 2. The Fix: Rebuild the Section Command
 % This forces LaTeX to print the number (\thesection) regardless of class settings
