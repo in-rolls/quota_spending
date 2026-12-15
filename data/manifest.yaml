@@ -25,35 +25,18 @@ upstream:
       data/reference/geography/raj_village_gp_mapping_2024.csv: 469888c02b619802be44933fdb9a4a14e4c921c46712d6d4f15f83dc784342b6
   local_elections_up:
     repo: in-rolls/local_elections_up
-    ref: 3ef1d56f278a2ca98a2b9a61027c130781fb236f
-    raw: https://raw.githubusercontent.com/in-rolls/local_elections_up
-    sibling: ../local_elections_up
-    files:
-      data/external/lgd/up_village_gp_mapping_2024.csv: 01ce35bbaed75b94dc4b8272e31ad986eb1527dd30f7cc7ce0114f462acbb344
-      data/release/panels/gp_adjacent_links.parquet: 16e7f28ebd926b2db6b0cecd0f767ab7335b63429a95dcb0dac25526f54df5e9
-      data/release/panels/gp_four_election_links.parquet: af379f5a584dffdcd8062d48c39c697c5dda4ab198632eb973f409b3623733b7
-      data/release/panels/gp_panel_2005_2010.parquet: 95b7578b6165206fdf3e8adfa1cdd201443ad424f5399fa907774521dbdf9af0
-      data/release/panels/gp_panel_2005_2010_2015_2021.parquet: 8b3999f2b7fd434142e3c33212e92de32e813b9a022e0a74b88525292d762e5a
-      data/release/panels/gp_panel_2010_2015.parquet: c0f4988fe080c78cbaabbb168b6729d52b40536c2612e162490b3b9e2a257d8b
-      data/release/panels/gp_panel_2015_2021.parquet: 43eb83b00dc0c564584ecde3b2b2dec811f894f1f589cc28f6eda604a940c989
-      data/release/weaver/weaver_20250302_wide.parquet: e7a6411af5b2980255c670d80af1c171baaef431515157ab35f1addac90eb695
-      data/release/weaver/weaver_20250317_wide.parquet: d2a3a0c5ee079850e83ef241d5ad9e5bb4198fa725c76ec9f0a4b520f7a46f85
-      data/release/gp/gp_head_winner_records_2005.parquet: f6b9087ab7c844b5eec6188e78ef1b29ca095db4c4c0530155e06b8a27a7fe2a
-      data/release/gp/gp_head_winner_records_2010.parquet: 5c9e0de7b58b84cc8c4a046e37ca50d939e9252dbd9b364aadc188e5d9093631
-      data/release/gp/gp_head_winner_records_2015.parquet: d1a064de88b5a80eef04a25bf77b6c26847c48ad7173565d25a29f41eecaabc2
-      data/release/gp/gp_head_candidates_2021.parquet: 3f6e3e1cba08bd6cc012a445369f2f360b20a67bce1e7a022657d06d8263e0bd
-      data/external/weaver/weaver_data.dta.gz: 1e561493bfda584b29f312080a91b0ff2a1580fea0081248e45614f7599dee11
-      data/external/weaver/weaver_data_2.dta.gz: 2a79036d7de6c1bfcfd17fdad7652caad58d70458a298eb1ad534fd383515aec
-      data/external/weaver/nw_election10.dta.gz: dca9d0c13040d40893f6557e7b8ace969c9780ac9867e9aea02949eda9b30d21
-      data/external/weaver/nw_elections_analysis.dta.gz: be188ed096e8771836991534bafceb7429dcb5a13a9bb0a28de2790df5b4232c
-      data/external/weaver/nw_up_nregs.dta.gz: 02401e2a879bbe5c887f4c6dc14c899e6aa684dc3f958695ffcc56ea76332fdf
-  local_elections_up_linkage:
-    repo: in-rolls/local_elections_up
     ref: f9bea3b319b59c3ed4ee2ac07eaca2c9b75df58f
     raw: https://raw.githubusercontent.com/in-rolls/local_elections_up
     sibling: ../local_elections_up
     files:
+      data/reference/lgd/up_village_gp_mapping_2024.csv: 01ce35bbaed75b94dc4b8272e31ad986eb1527dd30f7cc7ce0114f462acbb344
       data/release/linkage/gp_lgd_bridge.parquet: 13ebbc2dd8b98ea9f2f98129b10f9ea09c7f856a39582044d80ac08b4f81d3f2
+      data/release/linkage/gp_panel_2005_2010.parquet: 52466b1eca13bfb9fec8c1070d438b154622465abe47c9c224ee253bf0c442e9
+      data/release/linkage/gp_panel_2010_2015.parquet: 5d5c4969069526ef7a4f9fdf1ddd1a61884378c35f365ef97e76a4a9b934c126
+      data/release/linkage/gp_panel_2005_2010_2015_2021.parquet: 31bd3d6a5c93c95099b503413d1137f43799243bbb45cc6d048054b79d1b390a
+      data/reference/weaver/nw_election10.dta.gz: dca9d0c13040d40893f6557e7b8ace969c9780ac9867e9aea02949eda9b30d21
+      data/reference/weaver/nw_elections_analysis.dta.gz: be188ed096e8771836991534bafceb7429dcb5a13a9bb0a28de2790df5b4232c
+      data/reference/weaver/nw_up_nregs.dta.gz: 02401e2a879bbe5c887f4c6dc14c899e6aa684dc3f958695ffcc56ea76332fdf
 
 reference:
   shrug:

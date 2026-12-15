@@ -36,7 +36,7 @@ for (state in c("raj", "up")) {
   lgd_file <- if (state == "raj") {
     raj_path("data/reference/geography/raj_village_gp_mapping_2024.csv")
   } else {
-    sibling_path("data/external/lgd/up_village_gp_mapping_2024.csv")
+    sibling_path("data/reference/lgd/up_village_gp_mapping_2024.csv")
   }
   lgd <- read_csv(lgd_file, col_types = cols(.default = col_character())) |>
     clean_names() |>
@@ -123,10 +123,7 @@ for (state in c("raj", "up")) {
           district_name_eng_2010, block_name_eng_2010, gp_name_eng_2010
         )), " ")
       )
-    up_bridge <- read_parquet(sibling_path(
-      "data/release/linkage/gp_lgd_bridge.parquet",
-      source = "local_elections_up_linkage"
-    )) |>
+    up_bridge <- read_parquet(up_path("linkage/gp_lgd_bridge.parquet")) |>
       filter(panel == "2005_2010", !is.na(lgd_gp_code)) |>
       add_count(lgd_gp_code) |>
       filter(n == 1L) |>
