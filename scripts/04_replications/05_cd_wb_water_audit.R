@@ -131,6 +131,19 @@ main <- function() {
     mutate(road_good = as.integer(.data$vroad %in% c(1, 2)))
   road_tbl <- summarise_outcome(pd, "road_good", "Non-Pradhan: road good/moderate")
   print(bind_rows(full_tbl, road_tbl), width = 120)
+
+  cli_h2("4. Rajasthan road reversal exact test (C&D Tables I & V, N = 100 hamlets)")
+  # C&D Table V reports 0.90 (N = 40 reserved) vs 0.98 (N = 60 unreserved) -> 36/40 vs 59/60
+  raj_mat <- matrix(c(36L, 4L, 59L, 1L), nrow = 2L, byrow = TRUE,
+                    dimnames = list(c("Reserved", "Unreserved"), c("Good", "Bad")))
+  ft <- stats::fisher.test(raj_mat)
+  print(tibble(
+    outcome = "Rajasthan good road condition (Table V)",
+    res_good = "36/40 (0.900)",
+    unr_good = "59/60 (0.983)",
+    diff = 36 / 40 - 59 / 60,
+    fisher_p = ft$p.value
+  ), width = 120)
 }
 
 if (sys.nframe() == 0L) main()
