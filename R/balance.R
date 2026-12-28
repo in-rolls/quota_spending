@@ -51,7 +51,8 @@ calculate_ri_p_value <- function(var, df, n_permutations = 1000L) {
     permuted_f_stats[i] <- hc2_oneway_f(y, sample(g), k)
   }
 
-  mean(permuted_f_stats >= observed_f_stat, na.rm = TRUE)
+  stopifnot(is.finite(observed_f_stat), all(is.finite(permuted_f_stats)))
+  (1 + sum(permuted_f_stats >= observed_f_stat)) / (1 + n_permutations)
 }
 
 run_census_balance <- function(shrug_elex_path, out_file, label, footnote_template,
@@ -89,19 +90,26 @@ run_census_balance <- function(shrug_elex_path, out_file, label, footnote_templa
     tidyr::pivot_longer(cols = -treat, names_to = "Variable", values_to = "Value") |>
     tidyr::pivot_wider(names_from = treat, values_from = Value) |>
     dplyr::mutate(
-      f_stat   = c(round(f_stats, 2), ""),
+      f_stat   = c(sprintf("%.3f", f_stats), ""),
       Variable = dplyr::recode(Variable, !!!balance_vars)
     )
 
   # Multinomial likelihood-ratio omnibus test
   set.seed(seed)
   formula    <- as.formula(paste("treat ~", paste(names(balance_vars), collapse = " + ")))
-  full_model <- nnet::multinom(formula, data = gp_df, trace = FALSE)
+  scaled <- gp_df |>
+    dplyr::mutate(dplyr::across(dplyr::all_of(names(balance_vars)), ~ as.numeric(scale(.x))))
+  full_model <- nnet::multinom(formula, data = scaled, trace = FALSE, maxit = 1000L)
   null_model <- nnet::multinom(treat ~ 1, data = gp_df, trace = FALSE)
-  p_value    <- 1 - stats::pchisq(null_model$deviance - full_model$deviance, full_model$edf - null_model$edf)
+  stopifnot(full_model$convergence == 0, null_model$convergence == 0)
+  p_value <- stats::pchisq(
+    null_model$deviance - full_model$deviance, full_model$edf - null_model$edf,
+    lower.tail = FALSE
+  )
+  p_label <- if (p_value < 0.001) "$<0.001$" else sprintf("= %.3f", p_value)
 
   cli::cli_inform(
-    "{label}: N = {format(nrow(gp_df), big.mark = ',')} GPs | omnibus multinomial LRT p = {sprintf('%.3f', p_value)}"
+    "{label}: N = {format(nrow(gp_df), big.mark = ',')} GPs | omnibus multinomial LRT p {p_label}"
   )
 
   bal_table <- balance_long |>
@@ -121,7 +129,7 @@ run_census_balance <- function(shrug_elex_path, out_file, label, footnote_templa
     kableExtra::add_header_above(c(" " = 1L, "Means by Group" = 4L, " " = 1L)) |>
     kableExtra::row_spec(0L, bold = TRUE) |>
     kableExtra::footnote(
-      general        = sprintf(footnote_template, p_value),
+      general        = sprintf(footnote_template, p_label),
       escape         = FALSE,
       threeparttable = TRUE
     )

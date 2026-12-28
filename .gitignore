@@ -21,3 +21,7 @@ data/mnrega/r3/*.csv.gz
 data/mnrega/r5/*.csv.gz
 data/mnrega/r6/*.csv.gz
 output/reds/
+output/cdm_mnrega_*.csv
+output/up_reservation_compliance.csv
+tabs/mnrega_up_cdm_bw*.tex
+tabs/mnrega_up_cdm_ols*.tex

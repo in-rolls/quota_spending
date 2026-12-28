@@ -1,5 +1,5 @@
 # 11_raj_caste_antyodaya.R
-# Effects of 2005 and 2010 caste reservations on 2019 Mission Antyodaya health
+# Effects of 2005 and 2010 caste reservations on 2020 Mission Antyodaya health
 # outcomes in Rajasthan (GP-level SHRUG aggregation).
 #
 # Output: tabs/shrug_caste_raj_05_10_health.tex
@@ -69,7 +69,7 @@ custom_stargazer(
   label            = "raj_caste_shrug_health_05_10",
   notes            = paste(
     cons_term,
-    "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
+    "The outcomes are from the Mission Antyodaya Facilities Survey from 2020. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
                     (i) Primary Health Ctr.: Number of villages in the GP with a primary health center;
                     (ii) Community Health Ctr.: Number of villages in the GP with a community health center;
                     (iii) Maternal Health Ctr.: Number of villages in the GP with a maternal health facility;

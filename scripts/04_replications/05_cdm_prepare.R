@@ -4,7 +4,11 @@ library(dplyr)
 library(haven)
 library(here)
 
-source_dir <- Sys.getenv("CDM_DATA_DIR", here("../../tolet/data"))
+source_dir <- Sys.getenv("CDM_DATA_DIR", here("..", "quota_sanitation", "data"))
+panels <- file.path(source_dir, c("SBM_panel.dta", "SBM_panel.dta.gz"))
+if (!any(file.exists(panels))) {
+  stop("Set CDM_DATA_DIR to the directory with the CDM source files.")
+}
 spending_columns <- as.vector(outer(
   c(
     "water_Labour_exp_Lakhs", "water_Material_exp_Lakhs",
@@ -23,7 +27,7 @@ gp_data <- read_dta(
   )
 )
 panel_data <- read_dta(
-  file.path(source_dir, "SBM_panel.dta"),
+  panels[which(file.exists(panels))[1]],
   col_select = c(
     eleid, post, muslim_share, femalereservation, runningvar2_norm_std
   )

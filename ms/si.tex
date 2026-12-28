@@ -78,7 +78,10 @@ MNREGA outcomes may be measured in many alternative ways, but the results seem t
 \input{tabs/shrug_up_05_10_schooling}
 \input{tabs/shrug_up_05_10_health}
 \input{tabs/shrug_up_05_10_other}
+\begingroup
+\setlength{\tabcolsep}{4pt}
 \input{tabs/shrug_up_05_10_schemes}
+\endgroup
 \input{tabs/mnrega_up_05_10_main_bose}
 \input{tabs/mnrega_up_05_10_main_bose_phase_1_2_bd}
 
@@ -98,7 +101,7 @@ To test whether our null findings extend beyond Rajasthan, Uttar Pradesh, and We
 
 A key diagnostic finding in Table~\ref{tab:mnrega_multistate_diagnostics} is that four state-cycles exhibit statistically significant ($p < 0.01$) pre-existing level differences between women-reserved and unreserved GPs even within blocks. In Bihar (2016), reserved GPs had $+0.067$ ($\text{s.e.} = 0.013$) higher post-election log spending, but already had $+0.065$ ($\text{s.e.} = 0.015$, $p < 0.01$) higher spending in the prior term; similarly, Uttar Pradesh (2015) shows $+0.034$ post vs.\ $+0.040$ pre, Tamil Nadu (2011) shows $+0.039$ post vs.\ $+0.028$ pre, and Uttarakhand's pre-treatment difference flips sign between 2014 ($-0.103$) and 2019 ($+0.017$), consistent with population-ordered rotation. Differencing out each GP's pre-treatment level ($\text{post} - \text{pre}$ within blocks) removes these baseline imbalances: Bihar (2016) moves from $+0.067$ to $+0.003$ ($\text{s.e.} = 0.017$), Uttar Pradesh (2015) from $+0.034$ to $-0.007$ ($0.009$), and Tamil Nadu (2011) from $+0.039$ to $+0.011$ ($0.007$).
 
-Table~\ref{tab:mnrega_multistate_meta} and Figure~\ref{fig:mnrega_multistate_meta} report the harmonized DiD estimates for all 15 state-election cycles alongside hierarchical meta-analytic summaries that account for within-state and within-GP correlation across cycles: a three-level REML model (\texttt{metafor::rma.mv} with random intercepts for state and state-cycle) in both DiD and cross-sectional post-election levels (block FE), plus a state-level REML Knapp--Hartung model ($k = 7$) built from block-clustered within-state pooled DiD estimates. Across every outcome, both post-election levels and DiD yield tight nulls: in the three-level DiD model, $-0.001$ ($\text{s.e.} = 0.005$, 95\% CI $[-0.012, +0.010]$) for total spending (vs.\ $-0.002$, $\text{s.e.} = 0.014$, in post-election levels), $+0.008$ ($0.008$) for total works, $-0.006$ ($0.004$) for roads, $-0.003$ ($0.006$) for sanitation, and $+0.001$ ($0.003$) for water. Estimated between-state heterogeneity ($\hat{\tau}_{\text{state}}$) in the DiD model is zero on four of five outcomes, indicating that the null effect of women's seat reservations on MNREGA spending and works composition holds consistently across states.
+Table~\ref{tab:mnrega_multistate_meta} and Figure~\ref{fig:mnrega_multistate_meta} report the harmonized DiD estimates for all 15 state-election cycles alongside hierarchical meta-analytic summaries that account for within-state and within-GP correlation across cycles: a three-level REML model (\texttt{metafor::\allowbreak rma.mv} with random intercepts for state and state-cycle) in both DiD and cross-sectional post-election levels (block FE), plus a state-level REML Knapp--Hartung model ($k = 7$) built from block-clustered within-state pooled DiD estimates. Across every outcome, both post-election levels and DiD yield tight nulls: in the three-level DiD model, $-0.001$ ($\text{s.e.} = 0.005$, 95\% CI $[-0.012, +0.010]$) for total spending (vs.\ $-0.002$, $\text{s.e.} = 0.014$, in post-election levels), $+0.008$ ($0.008$) for total works, $-0.006$ ($0.004$) for roads, $-0.003$ ($0.006$) for sanitation, and $+0.001$ ($0.003$) for water. Estimated between-state heterogeneity ($\hat{\tau}_{\text{state}}$) in the DiD model is zero on four of five outcomes, indicating that the null effect of women's seat reservations on MNREGA spending and works composition holds consistently across states.
 
 \input{tabs/mnrega_multistate_meta}
 

@@ -1,8 +1,8 @@
 # ------------------------------------------------------------------------------
 # Main-text coefficient plots replacing Tables 2, 3, and 4 in ms/ms.tex:
 #   - figs/mnrega_raj_05_10_main.pdf       (MNREGA completed projects, 2011-2014)
-#   - figs/mnrega_raj_05_10_main_bose.pdf  (MNREGA work demand & women employment)
-#   - figs/shrug_raj_05_10_children.pdf    (2019 Mission Antyodaya child outcomes)
+#   - figs/mnrega_raj_05_10_main_bose.pdf  (MNREGA job cards and registrations)
+#   - figs/shrug_raj_05_10_children.pdf    (2020 Mission Antyodaya child outcomes)
 #
 # Follows visualize-evidence / R/theme.R (know_hidden/ grammar):
 #   - theme_paper(), geom_zero(), geom_estimate() (circles only)
@@ -77,6 +77,7 @@ make_coef_plot <- function(df, title, subtitle, caption, xlim = c(-0.20, 0.20)) 
   y_levels <- rev(unique(df$y_label))
   df$y_label <- factor(df$y_label, levels = y_levels)
 
+  xlim <- range(xlim, df$lower, df$upper)
   ggplot(df, aes(x = .data$estimate, y = .data$y_label)) +
     geom_zero() +
     geom_estimate(colour = paper_palette[["ink"]]) +
@@ -111,11 +112,11 @@ main <- function() {
     df_main,
     title = "Effects of reservations on completed MNREGA projects, 2011-2014",
     subtitle = "Rajasthan GP-level OLS estimates standardized by control-group SD (N = 4,315 GPs)",
-    caption = "Notes: Circles show point estimates; horizontal bars show 95% HC2 CIs. Full regression results in Appendix Table D.1."
+    caption = "Bars show 95% HC2 intervals. See Appendix Table D.1."
   )
   save_figure(p_main, here("figs/mnrega_raj_05_10_main"), width = 7.4, height = 3.8)
 
-  # 2. MNREGA demand for work & women employment (replaces Table 3) ------------
+  # 2. MNREGA job cards and registrations (replaces Table 3) ------------
   bd_outcomes <- c(
     "number_of_jobcards_issued",
     "registered_workers_total_workers",
@@ -141,9 +142,9 @@ main <- function() {
   )
   p_bd <- make_coef_plot(
     df_bd,
-    title = "Effects of reservations on MNREGA work demand and women's employment",
+    title = "Effects of reservations on MNREGA job cards and worker registrations",
     subtitle = "Rajasthan GP-level OLS estimates, 2011-2014, standardized by control-group SD (N = 4,315 GPs)",
-    caption = "Notes: Circles show point estimates; horizontal bars show 95% HC2 CIs. Full regression results in Appendix Table D.2."
+    caption = "Bars show 95% HC2 intervals. See Appendix Table D.2."
   )
   save_figure(p_bd, here("figs/mnrega_raj_05_10_main_bose"), width = 7.4, height = 4.2)
 
@@ -151,9 +152,9 @@ main <- function() {
   children_vars <- c(
     total_childs_aged_0_to_3_years_i = "Immunized (0-3 yrs)",
     total_underweight_child_age_unde = "Underweight (<6 yrs)",
-    no_of_children_not_attending_sch = "Truant children",
-    total_childs_aged_0_to_3_years_r = "Anganwadi enrollment",
-    total_minority_children_getting_ = "SC/ST/OBC subsidies"
+    no_of_children_not_attending_sch = "Out of school",
+    total_childs_aged_0_to_3_years_r = "Anganwadi (0-3 yrs)",
+    total_minority_children_getting_ = "Scholarships"
   )
   elex_shrug <- read_parquet(here("data/raj/shrug_lgd_raj_elex_05_10.parquet"))
   ay <- read_shrug(
@@ -170,9 +171,9 @@ main <- function() {
   df_child <- fit_std_coef(gp_child, children_vars)
   p_child <- make_coef_plot(
     df_child,
-    title = "Effects of reservations on long-term child outcomes, 2019",
-    subtitle = "Rajasthan Mission Antyodaya GP-level OLS estimates standardized by control-group SD (N = 4,878 GPs)",
-    caption = "Notes: Circles show point estimates; horizontal bars show 95% HC2 CIs. Full regression results in Appendix Table D.3."
+    title = "Effects of reservations on long-term child outcomes, 2020",
+    subtitle = "Rajasthan, Mission Antyodaya standardized estimates (N = 4,878 GPs)",
+    caption = "Bars show 95% HC2 intervals. See Appendix Table D.3."
   )
   save_figure(p_child, here("figs/shrug_raj_05_10_children"), width = 7.4, height = 3.8)
 

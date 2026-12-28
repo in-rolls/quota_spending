@@ -10,23 +10,23 @@
 \cmidrule(l{3pt}r{3pt}){2-5}
 \textbf{Variable} & \textbf{T-T} & \textbf{T-C} & \textbf{C-T} & \textbf{C-C} & \textbf{\textit{p}(F-stat.)}\\
 \midrule
-Total population & 2248.11 & 2259.72 & 2351.44 & 2413.83 & 0\\
-Total population (Female) & 1066.94 & 1072.75 & 1113.59 & 1143.87 & 0\\
-Total SC (Female) & 260.78 & 236.45 & 283.28 & 267.7 & 0\\
-Total ST (Female) & 0.61 & 1.31 & 0.5 & 0.97 & 0.09\\
-Number of medical facilities & 0.45 & 0.43 & 0.47 & 0.46 & 0\\
+Total population & 2248.11 & 2259.72 & 2351.44 & 2413.83 & 0.001\\
+Total population (Female) & 1066.94 & 1072.75 & 1113.59 & 1143.87 & 0.001\\
+Total SC (Female) & 260.78 & 236.45 & 283.28 & 267.7 & 0.001\\
+Total ST (Female) & 0.61 & 1.31 & 0.5 & 0.97 & 0.088\\
+Number of medical facilities & 0.45 & 0.43 & 0.47 & 0.46 & 0.001\\
 \addlinespace
-Number of maternity homes & 0.03 & 0.03 & 0.04 & 0.03 & 0.43\\
-Number Of Family Welfare Centres & 0.17 & 0.16 & 0.18 & 0.18 & 0\\
-Number of Primary Schools & 1.48 & 1.44 & 1.5 & 1.5 & 0\\
-Number of Middle Schools & 0.35 & 0.34 & 0.37 & 0.38 & 0\\
-Handpumps & 1.62 & 1.6 & 1.63 & 1.61 & 0.2\\
+Number of maternity homes & 0.03 & 0.03 & 0.04 & 0.03 & 0.435\\
+Number Of Family Welfare Centres & 0.17 & 0.16 & 0.18 & 0.18 & 0.001\\
+Number of Primary Schools & 1.48 & 1.44 & 1.5 & 1.5 & 0.001\\
+Number of Middle Schools & 0.35 & 0.34 & 0.37 & 0.38 & 0.002\\
+Handpumps & 1.62 & 1.6 & 1.63 & 1.61 & 0.201\\
 \addlinespace
-Tap water & 0.8 & 0.78 & 0.77 & 0.78 & 0.59\\
-Wells & 1.23 & 1.19 & 1.25 & 1.27 & 0\\
-Banking facility & 0.08 & 0.08 & 0.1 & 0.1 & 0\\
-Power supply & 1.17 & 1.15 & 1.19 & 1.19 & 0.02\\
-Approach - mud road & 1.07 & 1.09 & 1.1 & 1.08 & 0.25\\
+Tap water & 0.8 & 0.78 & 0.77 & 0.78 & 0.592\\
+Wells & 1.23 & 1.19 & 1.25 & 1.27 & 0.001\\
+Banking facility & 0.08 & 0.08 & 0.1 & 0.1 & 0.001\\
+Power supply & 1.17 & 1.15 & 1.19 & 1.19 & 0.017\\
+Approach - mud road & 1.07 & 1.09 & 1.1 & 1.08 & 0.255\\
 \addlinespace
 N & 4857 & 10269 & 5931 & 11408 & \\
 \bottomrule
@@ -34,10 +34,10 @@ N & 4857 & 10269 & 5931 & 11408 & \\
 \begin{tablenotes}
 \item \textit{Note: } 
 \item T denotes GPs that were reserved for women and C denotes other GPs. All the covariates were taken from the 2001 Census Village Directory.
-            N indicates the number of Gram Panchayats. The p-value of the F-statistic is derived from regressions using randomization inference. 
-            We also fit a null model and a multinomial model that used all the above covariates to predict the assigned reservation sequence, e.g., T-T, T-C, etc. 
-            The p-value of the Likelihood Ratio test is 0.00, which suggests that, inconsistent with random assignment, the complete multinomial model, fits
-            better than a null model with no predictors.
+            N indicates the number of Gram Panchayats. Each F-test compares one covariate
+            across the four reservation sequences using 1,000 random permutations.
+            The multinomial likelihood-ratio test compares all covariates jointly with
+            an intercept-only model ($p$ $<0.001$).
 \end{tablenotes}
 \end{threeparttable}}
 \end{table}

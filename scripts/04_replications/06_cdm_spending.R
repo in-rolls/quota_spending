@@ -7,6 +7,8 @@ library(readr)
 library(stringr)
 library(tidyr)
 
+dir.create(here("output"), recursive = TRUE, showWarnings = FALSE)
+
 source(here("R/utils.R"))
 
 cdm_data <- read_parquet(here("data/cdm/up_gp_mnrega_2015.parquet"))
@@ -108,7 +110,7 @@ labels_all <- c(
   "Sanit. Pre", "Water Pre", "Total Pre"
 )
 common_notes <- c(
-  "Outcomes: MNREGA spending in thousands of rupees per person.",
+  "MNREGA spending in thousands of rupees per person. HC2 standard errors in parentheses.",
   "Pre = FY 2012--13 through 2015--16; Post = FY 2016--17 through 2018--19.",
   "FY 2015--16 spans the October 2015 election.",
   "Absent categories are set to zero when both total spending components",
@@ -117,6 +119,13 @@ common_notes <- c(
   "These associations do not implement the source paper's fuzzy RD.",
   "Data: Chaturvedi, Das \\& Mahajan (2023)."
 )
+
+# Use the same HC2 uncertainty for the CSVs and the LaTeX tables.
+tidy_hc2 <- function(model) {
+  test <- lmtest::coeftest(model, vcov. = sandwich::vcovHC(model, type = "HC2"))
+  stopifnot(all(is.finite(test[, 2])))
+  tidy(test, conf.int = TRUE)
+}
 
 local_results <- list()
 ols_results <- list()
@@ -134,7 +143,7 @@ for (coding_assumption in c("absent_category_zero", "recorded_only")) {
     })
     local_results[[paste(coding_assumption, bandwidth)]] <- map2_dfr(
       models, outcomes_post, \(model, outcome) {
-        tidy(model, conf.int = TRUE) |>
+        tidy_hc2(model) |>
           mutate(
             assumption = coding_assumption, bandwidth, outcome,
             n = nobs(model), .before = 1
@@ -172,11 +181,19 @@ for (coding_assumption in c("absent_category_zero", "recorded_only")) {
       if (specification == "ols_fe") "factor(district)"
     )
     models <- map(outcomes_all, \(outcome) {
-      lm(reformulate(predictors, outcome), data = assumption_data)
+      data <- assumption_data
+      if (specification == "ols_fe") {
+        # A singleton district has leverage one. Its fixed effect fits its
+        # outcome exactly and the row contributes no within-district comparison.
+        data <- data |>
+          drop_na(all_of(c(outcome, "femalereservation", "district"))) |>
+          filter(n() > 1L, .by = district)
+      }
+      lm(reformulate(predictors, outcome), data = data)
     })
     ols_results[[paste(coding_assumption, specification)]] <- map2_dfr(
       models, outcomes_all, \(model, outcome) {
-        tidy(model, conf.int = TRUE) |>
+        tidy_hc2(model) |>
           filter(term == "femalereservation") |>
           mutate(
             assumption = coding_assumption, specification, outcome,
@@ -196,7 +213,7 @@ for (coding_assumption in c("absent_category_zero", "recorded_only")) {
       label = paste0("tab:mnrega_up_cdm_", specification),
       notes = c(
         if (specification == "ols_fe") {
-          "OLS with district fixed effects."
+          "District fixed effects. Districts with a single complete case are excluded."
         } else {
           "Unadjusted OLS."
         },
