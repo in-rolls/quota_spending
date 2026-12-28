@@ -54,3 +54,16 @@ reference:
       shrug-pca11-csv/pc11_pca_clean_shrid.csv: 2f0e57667641dfbf731cbc9bfad8d8bd3690873a556ed01cb38bc467280c8ff2
       shrug-secc-mord-rural-csv/secc_rural_shrid.csv.zip: a9437371528c31efe5fd0dc14bc9848b43b4c537ecd1cc777590fbc4d0c03606
       shrug-vd01-csv/pc01_vd_clean_shrid.csv.zip: 9fad32229b93db35639732c6e1c64489038735e01758e548ce73ba8f3a3f7c95
+
+# Provider archives for scripts/04_replications/08_shrug_tables.R.
+# The provider READMEs identify these as SHRUG 2.2.
+shrug_22:
+  shrug-antyodaya-dta.zip:
+    member: antyodaya_shrid.dta
+    sha256: 5355c66905d22002a2fd8fe1dda9b22cb0440db3286146c22d352f2e5b01a149
+  shrug-secc-mord-rural-dta.zip:
+    member: secc_rural_shrid.dta
+    sha256: d46d2013d0f1e5ee3724828696e9d648730f2aca68457a4a667b9d56ab7b83ed
+  shrug-vd01-dta.zip:
+    member: pc01_vd_clean_shrid.dta
+    sha256: bdf9977f2abc5cb738a001cdffb41162b200a03c43b56457d688d97a2bd36e49

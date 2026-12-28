@@ -1,5 +1,5 @@
-# Effects of women's reservations on MNREGA demand for work and women's
-# employment (Bose & Das outcomes), Rajasthan, 2011--2014.
+# Effects of women's reservations on MNREGA job cards and worker
+# registrations (Bose & Das outcomes), Rajasthan, 2011--2014.
 #
 # Output:
 #   - tabs/mnrega_raj_05_10_main_bose.tex
@@ -47,7 +47,7 @@ log_models   <- set_names(mod_cols) |>
 
 custom_stargazer(
   list(level_models, log_models),
-  title            = "Effects of Reservations on Demand for Work and Women Employment via MNREGA, 2011--2014",
+  title            = "Effects of Reservations on MNREGA Job Cards and Worker Registrations, 2011--2014",
   covariate.labels = c("2005", "2010", "Constant"),
   column.labels    = c(
     "Tot. Jobcards", "Reg. Workers", "Reg. Women",
@@ -57,11 +57,7 @@ custom_stargazer(
   label            = "mnrega_main_raj_bose",
   notes            = paste(
     cons_term,
-    "The outcomes are from administrative data for MNREGA for years 2011--2014. 
-                           The outcomes are: 
-                     (i) The number of Jobcards; 
-                     (ii) The number of registered workers;
-                     (iii) The number of registered workers who are women."
+    "Each measure sums annual counts of job cards, registered workers, or registered women in 2011--2014. The same worker can appear in multiple years. Columns 4--6 show log(one plus the sum)."
   ),
   out              = "tabs/mnrega_raj_05_10_main_bose.tex",
   float.env        = "sidewaystable"

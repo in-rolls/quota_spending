@@ -1,4 +1,4 @@
-# 03_up_main_mnrega.R
+# 07_mnrega_up.R
 # Main Uttar Pradesh MNREGA completed-project regressions (2011-2014),
 # Bose & Das districts subset, and female-reservation compliance table.
 #
@@ -16,6 +16,8 @@ library(stargazer)
 library(kableExtra)
 library(cli)
 library(here)
+
+dir.create(here("output"), recursive = TRUE, showWarnings = FALSE)
 
 source(here("R/utils.R"))
 source(here("R/mnrega.R"))

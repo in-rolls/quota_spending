@@ -26,6 +26,7 @@ latex_escape <- function(x) {
      x <- gsub("[‘’]", "'", x, perl = TRUE)
      x <- gsub("–", "--", x, fixed = TRUE)
      x <- gsub("—", "---", x, fixed = TRUE)
+     x <- gsub("…", "\\ldots{}", x, fixed = TRUE)
      x <- gsub(" ", "~", x, fixed = TRUE)
      x <- gsub("\\.\\.\\.", "\\\\ldots{}", x, perl = TRUE)
      x
@@ -77,7 +78,7 @@ render_what_women_want <- function(tab) {
           "\\begin{table}[p]",
           "\\centering",
           "\\scriptsize",
-          "\\setlength{\\tabcolsep}{1.5pt}",
+          "\\setlength{\\tabcolsep}{1.2pt}",
           "\\renewcommand{\\arraystretch}{1.15}",
           "\\begin{threeparttable}",
           sprintf("\\caption{%s}", latex_escape(tab$caption)),

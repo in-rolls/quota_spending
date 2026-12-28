@@ -89,9 +89,9 @@ run_antyodaya_table <- function(state, vars, title, label, notes, out,
 children_var <- list(
   "total_childs_aged_0_to_3_years_i" = "Immunized",
   "total_underweight_child_age_unde" = "Underweight",
-  "no_of_children_not_attending_sch" = "Truant",
+  "no_of_children_not_attending_sch" = "Out of school",
   "total_childs_aged_0_to_3_years_r" = "Anganwadi",
-  "total_minority_children_getting_" = "SC/ST"
+  "total_minority_children_getting_" = "Scholarships"
 )
 
 school_var <- list(
@@ -137,13 +137,13 @@ for (state in c("raj", "up")) {
     state = state, vars = children_var,
     title = paste0("Effects of Reservations on Long-term Outcomes Concerning Children", suffix),
     label = paste0(state, "_shrug_children_05_10"),
-    notes = "The outcomes are from the Mission Antyodaya Survey from 2019.
+    notes = "The outcomes are from the Mission Antyodaya Survey from 2020.
                    The village level outcomes have been aggregated to a GP level. The outcomes are:
                     (i) Immunized: The number of 0--3 year old children who are immunized;
                     (ii) Underweight: The number of underweight children under 6;
-                    (iii) Truant: The number of children not attending school;
-                    (iv) Anganwadi: The number of children under 6 registered in child care centers;
-                    (v) SC/ST: The number of SC/ST/OBC/minority children receiving school subsidies.",
+                    (iii) Out of school: The number of children not attending school;
+                    (iv) Anganwadi: The number of children aged 0--3 registered in Anganwadis;
+                    (v) Scholarships: The number of SC/ST/OBC/minority children receiving scholarships.",
     out = paste0("tabs/shrug_", state, "_05_10_children.tex")
   )
 
@@ -151,7 +151,7 @@ for (state in c("raj", "up")) {
     state = state, vars = school_var,
     title = paste0("Effects of Reservations on Long-term Outcomes Concerning Schooling", suffix),
     label = paste0(state, "_shrug_schooling_05_10"),
-    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019.
+    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2020.
                      The village level outcomes have been aggregated (summed) to the GP level.
                      The outcomes are:
                          (i) Primary School: Number of villages in the GP with a primary school;
@@ -169,7 +169,7 @@ for (state in c("raj", "up")) {
       "Effects of Reservations on Long-term Health Related Outcomes (UP)"
     },
     label = paste0(state, "_shrug_health_05_10"),
-    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2019. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
+    notes = "The outcomes are from the Mission Antyodaya Facilities Survey from 2020. The village level outcomes have been aggregated (summed) to the GP level. The outcomes are:
                     (i) Primary Health Ctr.: Number of villages in the GP with a primary health center;
                     (ii) Community Health Ctr.: Number of villages in the GP with a community health center;
                     (iii) Maternal Health Ctr.: Number of villages in the GP with a maternal health facility;
@@ -186,7 +186,7 @@ for (state in c("raj", "up")) {
     title = paste0("Effects of Reservations on Other Short- and Long-term Outcomes", suffix),
     label = paste0(state, "_shrug_other_05_10"),
     notes = "The first three outcomes are from the Mission Antyodaya Survey from
-    2019; housing shares are from SECC (2012). Counts are summed to GP
+    2020; housing shares are from SECC (2012). Counts are summed to GP
     level; shares use SECC household counts as weights. A GP housing
     share is missing if any linked village share is missing. The outcomes
     are: (i) Female Children: The number of female children (0-6 years);
@@ -203,7 +203,7 @@ for (state in c("raj", "up")) {
     state = state, vars = schemes_var,
     title = paste0("Effects of Reservations on Long-term Outcomes Concerning 8 Key Gov. Schemes", suffix),
     label = paste0(state, "_shrug_schemes_05_10"),
-    notes = "The outcomes are from the Mission Antyodaya Survey from 2019.
+    notes = "The outcomes are from the Mission Antyodaya Survey from 2020.
                    The village level outcomes have been aggregated to a GP level. The outcomes are:
                    (i) BPL: The number of households with BPL Cards;
                    (ii) PMJAY: The number of households registered under PM Jan Arogya Yojana;

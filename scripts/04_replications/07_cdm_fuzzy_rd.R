@@ -9,6 +9,8 @@ library(purrr)
 library(readr)
 library(tidyr)
 
+dir.create(here("output"), recursive = TRUE, showWarnings = FALSE)
+
 cdm_data <- read_parquet(here("data/cdm/up_gp_mnrega_2015.parquet")) |>
   transmute(
     gp_id = eleid,
@@ -105,7 +107,7 @@ summary_rows <- results |>
   transmute(
     column,
     Bandwidth = sprintf("%.3f", bandwidth),
-    `Control mean` = sprintf("%.4f", control_mean),
+    `Mean at or below cutoff` = sprintf("%.4f", control_mean),
     Panchayats = format(n, big.mark = ",", trim = TRUE)
   ) |>
   pivot_longer(-column, names_to = "label") |>
@@ -134,7 +136,7 @@ bind_rows(coefficient_rows, summary_rows) |>
       "share. These columns include Muslim share and its interactions with",
       "both slopes; the reservation coefficient is the effect at zero",
       "Muslim share. The running variable follows the source analysis.",
-      "Missing outcomes are excluded. Control means are",
+      "Missing outcomes are excluded. The reported means are",
       "unweighted means below or at the cutoff in each estimation sample.",
       "Heteroskedasticity-robust (HC0) standard errors in parentheses;",
       "one observation per panchayat. Source: Chaturvedi, Das and Mahajan",
