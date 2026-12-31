@@ -192,3 +192,7 @@ panels are not duplicated here. `02b` adds MNREGA rollout flags and study variab
 `03b` and `04` join the resulting election histories to outcomes. Unknown
 reservation is excluded after linkage. Weaver vintages remain separate upstream;
 `99_narasimhan_weaver.R` retains its explicitly pinned earlier source vintage.
+
+## UP reservation sensitivity
+
+[Separate UP reservation corrections from changes in spending links](audits/up_returns/README.md)
