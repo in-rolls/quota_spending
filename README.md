@@ -193,6 +193,8 @@ panels are not duplicated here. `02b` adds MNREGA rollout flags and study variab
 reservation is excluded after linkage. Weaver vintages remain separate upstream;
 `99_narasimhan_weaver.R` retains its explicitly pinned earlier source vintage.
 
-## UP reservation sensitivity
+## Sensitivity to Uttar Pradesh reservation records
 
-[Separate UP reservation corrections from changes in spending links](audits/up_returns/README.md)
+On the same 23,688 council and spending matches, the 2005 quota estimate moves from −0.259 to −0.333 completed projects per council. With all 23,917 matches it is −0.382 (standard error 0.641).
+
+[Compare the original coding, five verified corrections and all linked returns](audits/up_returns/README.md).

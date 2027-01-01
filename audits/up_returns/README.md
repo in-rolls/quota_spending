@@ -1,4 +1,4 @@
-# Separate UP reservation corrections from changes in spending links
+# Completed projects on common and expanded samples
 
 The 2005 quota coefficient for completed projects moves from −0.293 to −0.382 projects per council. On 23,688 common observations it moves from −0.259 to −0.333. The full-sample standard error is about 0.64 in each run.
 
@@ -27,5 +27,5 @@ It checks the [comparison](comparison.csv) against the aggregate tables
 for the [original](results/base), [five checked](results/five) and
 [broader](results/all) runs using base R.
 
-The [shared replay](https://github.com/in-rolls/quota_spending_review/tree/2acfc526f05a3773f1fb4e3d8c758fdc008554aa/audits/up_returns) records the source versions, input requirements
+The [shared replay](https://github.com/in-rolls/quota_spending_review/tree/a7f9967ee130747893183c0874ebee2f6b23eb20/audits/up_returns) records the source versions, input requirements
 and commands for rebuilding the estimates from the study snapshots.
