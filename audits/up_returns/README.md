@@ -27,5 +27,5 @@ It checks the [comparison](comparison.csv) against the aggregate tables
 for the [original](results/base), [five checked](results/five) and
 [broader](results/all) runs using base R.
 
-The [shared replay](https://github.com/in-rolls/quota_spending_review/tree/a7f9967ee130747893183c0874ebee2f6b23eb20/audits/up_returns) records the source versions, input requirements
+The [shared replay](https://github.com/in-rolls/quota_spending_review/tree/d3a9c9dfd7c354e6b2b666cccc6f5a575d68342f/audits/up_returns) records the source versions, input requirements
 and commands for rebuilding the estimates from the study snapshots.
