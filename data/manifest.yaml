@@ -11,6 +11,17 @@
 cache_dir: ../data
 
 upstream:
+  # The last commit before the seven-state table was built; data/master has since moved.
+  local_elections:
+    repo: in-rolls/local_elections
+    ref: d1bd84bdd0a6f4096c648c11e4abb311c469854f
+    raw: https://raw.githubusercontent.com/in-rolls/local_elections
+    sibling: ../local_elections
+    files:
+      data/master/master_bihar.parquet: 7d2ecebdad014abfd0db80861f1205d8ba85800dfa927d65420c4e303bacb673
+      data/master/master_haryana.parquet: 82aab1c25b7c08cc607a089f90c9c592579b887dcbb213e3ed82d4701ca8383c
+      data/master/master_tamil_nadu.parquet: 254491875de9f729cf3751c2ccbb571d2b5793dbca00466e7f5896ec35178378
+      data/master/master_uttarakhand.parquet: 856c533acc27c5d9847979c9079784f5e074e6aa7c089b0e4d54cb065ecc0a01
   local_elections_rajasthan:
     repo: in-rolls/local_elections_rajasthan
     ref: 854c415c9a4bf3beef393c170419b1bf8f41b189

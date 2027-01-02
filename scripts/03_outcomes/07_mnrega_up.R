@@ -117,6 +117,7 @@ for (i in seq_len(nrow(compliance))) {
   )
 }
 
+dir.create(here("output"), showWarnings = FALSE)
 write_csv(compliance, here("output/up_reservation_compliance.csv"))
 
 compliance |>

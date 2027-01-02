@@ -145,6 +145,7 @@ add_mnrega_period_totals <- function(df, windows, column_groups = MNREGA_COLUMN_
       purrr::set_names(column_groups, paste0(column_groups, "_", suffix)),
       \(grp) {
         mat <- dplyr::select(df, dplyr::matches(paste0(grp, "_", year_regex)))
+        if (ncol(mat) == 0L) stop("No yearly columns for ", grp, call. = FALSE)
         # Keep incomplete/all-NA windows as NA rather than silently coercing them to zero.
         rowSums(mat, na.rm = FALSE)
       }

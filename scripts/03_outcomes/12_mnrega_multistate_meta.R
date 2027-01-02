@@ -40,8 +40,7 @@ suppressPackageStartupMessages({
 })
 
 source(here("R/theme.R"))
-
-LE_MASTER_DIR <- "/Users/soodoku/Documents/GitHub/in-rolls/local_elections/data/master"
+source(here("R/utils.R"))
 
 norm_name <- function(x) {
   x <- as.character(x)
@@ -80,7 +79,7 @@ match_within_parent <- function(elex_vals, mn_vals, max_dist = 0.14) {
 }
 
 link_state_mnrega <- function(state_slug, mn_state, cycles, mn_all) {
-  el_path <- file.path(LE_MASTER_DIR, paste0("master_", state_slug, ".parquet"))
+  el_path <- sibling_path(paste0("data/master/master_", state_slug, ".parquet"), source = "local_elections")
   el_raw <- read_parquet(el_path) |>
     filter(.data$tier == "gp_head", .data$year %in% as.integer(names(cycles))) |>
     filter(!is.na(.data$reserved_woman))
@@ -336,8 +335,8 @@ main <- function() {
 
   # 1. Rajasthan (2010, 2015, 2020) -------------------------------------------
   r10_raw <- read_parquet(here("data/raj/mnrega_elex_raj_05_10.parquet"))
-  r15_raw <- read_parquet(here("data/raj/mnrega_elex_raj_15_strict.parquet"))
-  r20_raw <- read_parquet(here("data/raj/mnrega_elex_raj_20_strict.parquet"))
+  r15_raw <- read_parquet(here("data/raj/mnrega_elex_raj_15.parquet"))
+  r20_raw <- read_parquet(here("data/raj/mnrega_elex_raj_20.parquet"))
   raj_panel <- bind_rows(
     prep_wide_cycle(r10_raw, "Rajasthan", 2010L, 2011:2014, 2009:2010,
                     "treat_2010", r10_raw$dist_samiti_2010, "reserved_caste_2010",

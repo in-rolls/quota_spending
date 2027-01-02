@@ -88,6 +88,11 @@ geographic exclusions so an unusable target does not redirect an election to
 its second-best candidate. The `_strict.parquet` files contain accepted exact
 normalized-name matches.
 
+MNREGA reports are linked to elections separately, by `uv run scripts/01_data/07_link_mnrega.py`.
+It uses [gp_match](https://github.com/in-rolls/gp_match), the matcher the state repositories
+use, and writes `gp_links.parquet`, `block_links.csv` and `gp_links_to_review.csv` to
+`data/mnrega/`. `08_join_mnrega.R` joins the reports on those links.
+
 These are conservative linkage choices, not verified identities. In particular,
 2024 LGD geography need not equal election-year boundaries. Exact-name estimates
 are a sensitivity analysis on a different sample, not a validation of fuzzy links.
@@ -194,6 +199,8 @@ reservation is excluded after linkage. Weaver vintages remain separate upstream;
 `99_narasimhan_weaver.R` retains its explicitly pinned earlier source vintage.
 
 ## Sensitivity to Uttar Pradesh reservation records
+
+These estimates use the earlier, smaller set of spending links.
 
 On the same 23,688 council and spending matches, the 2005 quota estimate moves from −0.259 to −0.333 completed projects per council. With all 23,917 matches it is −0.382 (standard error 0.641).
 
