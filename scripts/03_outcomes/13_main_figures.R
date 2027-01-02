@@ -110,7 +110,10 @@ main <- function() {
   p_main <- make_coef_plot(
     df_main,
     title = "Effects of reservations on completed MNREGA projects, 2011-2014",
-    subtitle = "Rajasthan GP-level OLS estimates standardized by control-group SD (N = 4,315 GPs)",
+    subtitle = paste0(
+      "Rajasthan GP-level OLS estimates standardized by control-group SD (N = ",
+      format(max(df_main$n), big.mark = ","), " GPs)"
+    ),
     caption = "Notes: Circles show point estimates; horizontal bars show 95% HC2 CIs. Full regression results in Appendix Table D.1."
   )
   save_figure(p_main, here("figs/mnrega_raj_05_10_main"), width = 7.4, height = 3.8)
@@ -142,7 +145,10 @@ main <- function() {
   p_bd <- make_coef_plot(
     df_bd,
     title = "Effects of reservations on MNREGA work demand and women's employment",
-    subtitle = "Rajasthan GP-level OLS estimates, 2011-2014, standardized by control-group SD (N = 4,315 GPs)",
+    subtitle = paste0(
+      "Rajasthan GP-level OLS estimates, 2011-2014, standardized by control-group SD (N = ",
+      format(max(df_bd$n), big.mark = ","), " GPs)"
+    ),
     caption = "Notes: Circles show point estimates; horizontal bars show 95% HC2 CIs. Full regression results in Appendix Table D.2."
   )
   save_figure(p_bd, here("figs/mnrega_raj_05_10_main_bose"), width = 7.4, height = 4.2)
