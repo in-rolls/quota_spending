@@ -124,7 +124,11 @@ custom_stargazer(
 )
 
 custom_stargazer(
-  fit_mnrega_models(raj_05_10, comp_cols("tot_11_14"), "female_res_2005 + female_res_2010 + ds_bl"),
+  # A block with one panchayat says nothing about differences within blocks, and
+  # leaves the robust standard errors undefined.
+  raj_05_10 |>
+    filter(n() > 1, .by = ds_bl) |>
+    fit_mnrega_models(comp_cols("tot_11_14"), "female_res_2005 + female_res_2010 + ds_bl"),
   title            = "Effects of Reservations on the Number of Completed MNREGA Projects, 2011--2014 (With District-Block Fixed Effects)",
   covariate.labels = c("2005", "2010", "Constant"),
   column.labels    = COL_LABELS,

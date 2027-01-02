@@ -34,8 +34,11 @@ recode_audit_band <- function(x) {
   )
 }
 
+# The audits name panchayats exactly as the works report does.
+audit_name <- function(...) gsub("\\s+", " ", tolower(paste(..., sep = "|")))
+
 mnrega_raj_05_20 <- read_parquet(here("data/raj/mnrega_elex_raj_05_20.parquet")) |>
-  rename(match_name = match_name.x) |>
+  mutate(works_name = audit_name(district, block, panchayat)) |>
   add_mnrega_period_totals(windows = list(tot_11_14 = "201[1-4]$"))
 
 mnrega_raj_sa <- read_csv(
@@ -57,11 +60,9 @@ mnrega_raj_sa <- read_csv(
       gpc_mgnregs_administration_is_rozgar_diwas_was_held_every_month == "No"  ~ 0,
       TRUE                                                                     ~ NA_real_
     ),
-    match_name                    = normalize_string(
-      gsub(" ", "", paste0(district, block, plain_transliteration))
-    )
+    works_name                    = audit_name(district, block, panchayat)
   ) |>
-  group_by(match_name) |>
+  group_by(works_name) |>
   summarise(
     diff_works                    = mean(diff_works, na.rm = TRUE),
     diff_households               = mean(diff_households, na.rm = TRUE),
@@ -77,9 +78,9 @@ mnrega_raj_sa_elex <- mnrega_raj_05_20 |>
   select(
     female_res_2005, female_res_2010, female_res_2015, female_res_2020,
     all_of(comp_outcomes),
-    match_name
+    works_name
   ) |>
-  inner_join(mnrega_raj_sa, by = "match_name")
+  inner_join(mnrega_raj_sa, by = "works_name")
 
 cli_inform(
   "Matched {format(nrow(mnrega_raj_sa_elex), big.mark = ',')} Rajasthan GPs with social audit records"

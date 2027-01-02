@@ -116,13 +116,18 @@ cli_alert_success("Wrote tabs/mnrega_corr_over_time.tex ({nrow(formatted_corr)} 
 # 3. 100-GP random sample for manual online social audit comparison
 # ---------------------------------------------------------------------------
 
-set.seed(31415)
-sampled_df <- mnrega_raj_05_20[sample(nrow(mnrega_raj_05_20), size = 100), ]
-cols_2022  <- colnames(mnrega_raj_05_20)[grepl("2022", colnames(mnrega_raj_05_20))]
+# The sampled panchayats were compared with the audits by hand, so a sample that
+# exists is kept.
+audit_sample <- here("data/mnrega/audit_mnrega_2022.csv")
+if (!file.exists(audit_sample)) {
+  set.seed(31415)
+  sampled_df <- mnrega_raj_05_20[sample(nrow(mnrega_raj_05_20), size = 100), ]
+  cols_2022  <- colnames(mnrega_raj_05_20)[grepl("2022", colnames(mnrega_raj_05_20))]
 
-write.csv(
-  sampled_df[, c("district_2020", "ps_2020", "gp_2020", cols_2022)],
-  file = here("data/mnrega/audit_mnrega_2022.csv")
-)
+  write.csv(
+    sampled_df[, c("district_2020", "ps_2020", "gp_2020", cols_2022)],
+    file = audit_sample
+  )
 
-cli_alert_success("Wrote data/mnrega/audit_mnrega_2022.csv (100 sampled GPs)")
+  cli_alert_success("Wrote data/mnrega/audit_mnrega_2022.csv (100 sampled GPs)")
+}

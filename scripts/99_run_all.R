@@ -16,8 +16,8 @@ stages <- list(
     "scripts/01_data/04_mnrega_r6.R",
     "scripts/01_data/05_elex_raj.R",
     "scripts/01_data/06_elex_up.R",
-    "scripts/01_data/07_join_mnrega_raj.R",
-    "scripts/01_data/08_join_mnrega_up.R",
+    "scripts/01_data/07_link_mnrega.py",
+    "scripts/01_data/08_join_mnrega.R",
     "scripts/01_data/09_join_shrug_lgd.R"
   ),
   design = c(
@@ -49,7 +49,11 @@ stages <- list(
 
 run_script <- function(path) {
   message("\n>>> ", path)
-  status <- system2("Rscript", c("--vanilla", path))
+  status <- if (endsWith(path, ".py")) {
+    system2("uv", c("run", path))
+  } else {
+    system2("Rscript", c("--vanilla", path))
+  }
   if (status != 0L) stop("Script failed (", status, "): ", path, call. = FALSE)
 }
 

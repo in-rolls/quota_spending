@@ -1,4 +1,5 @@
 # Load libs
+library(ggplot2)
 library(arrow)
 library(broom)
 library(dplyr)
